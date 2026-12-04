@@ -279,7 +279,7 @@ the site describes the version that is about to exist. Then:
 npm publish --dry-run --workspace @shakuf-widget/widget
 ```
 
-Confirm the payload before the real publish — expect **10 files, ~168 kB** (0.4.1 measured 167.9 kB): the
+Confirm the payload before the real publish — expect **10 files, ~172 kB** (0.4.2 measured 172.4 kB; 0.4.1 was 167.9 kB, the maps grow with the source): the
 two bundles **and their two `.map` files**, `dist/index.d.ts`, `package.json`,
 and `LICENSE` / `NOTICE` / `DISCLAIMER.md` / `README.md` copied in by
 `prepack`. The README joined on 2026-10-10 so the npm page shows it; notes

@@ -292,7 +292,9 @@ body.has-motion #motion-toggle { display: inline-flex; }
   padding: 26px 26px 70px; box-shadow: 10px 10px 0 var(--blue); min-height: 330px; font-size: 16px; line-height: 1.6;
   animation: demo-page 16s infinite;
 }
-.demo-page .demo-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--faint); direction: ltr; display: block; text-align: end; }
+/* The label follows the page into the dark steps of the loop: left at --faint
+   it measured 3.39:1 on the black page. */
+.demo-page .demo-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--faint); direction: ltr; display: block; text-align: end; animation: demo-tag 16s infinite; }
 .demo-page .demo-title { font-size: 1.6em; font-weight: 800; line-height: 1.15; margin: 8px 0 10px; color: inherit; animation: none; }
 .demo-page p { font-size: 1em; color: var(--dim); margin: 0 0 10px; animation: demo-text 16s infinite; }
 .demo-page .demo-link { color: var(--blue); text-decoration: underline; animation: demo-link 16s infinite; }
@@ -314,6 +316,7 @@ body.has-motion #motion-toggle { display: inline-flex; }
   75%, 95% { font-size: 19px; background: #000; color: #fff;    line-height: 1.95; letter-spacing: .06em; word-spacing: .16em; }
   100%     { font-size: 16px; background: #fff; color: #0e0f12; line-height: 1.6;  letter-spacing: 0;     word-spacing: 0; }
 }
+@keyframes demo-tag  { 0%, 47% { color: #5c6170; } 50%, 95% { color: #c9c9c9; } 100% { color: #5c6170; } }
 @keyframes demo-text { 0%, 47% { color: #454a55; } 50%, 95% { color: #fff; } 100% { color: #454a55; } }
 @keyframes demo-link { 0%, 47% { color: #1e4fd8; } 50%, 95% { color: #ffe600; } 100% { color: #1e4fd8; } }
 /* The state caption: a pill on the card's top edge holding a reel of four
