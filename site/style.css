@@ -89,6 +89,13 @@
 /* The sticky header is ~72px; without this every in-page link hid its target
    heading underneath it. */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
+/* Keeps a control reached by Tab clear of the fixed widget launcher in the
+   bottom corner (WCAG 2.4.11, focus not obscured). Measured: a footer link
+   focused while under the launcher stayed there without this, at 1024 and
+   375; with it the browser scrolls the link clear. Mid-scroll the launcher
+   covers whatever passes under it, as any fixed button does; this is what
+   makes that harmless for keyboard users. */
+html { scroll-padding-bottom: 96px; }
 
 /* A column that fills the viewport, so a short page (the 404) still puts its
    footer at the bottom instead of mid-screen. */
@@ -166,10 +173,9 @@ section    { padding-block: clamp(56px, 8vw, 112px); position: relative; }
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 30px; height: 30px; flex: none; }
 .brand b { font-size: 26px; font-weight: 900; letter-spacing: 0; }
-/* Source order is brand, tools, nav; on wide screens the nav is moved between
-   them so the install button stays at the far end of the bar. */
-.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; order: 1; }
-.header-tools { display: flex; align-items: center; gap: 10px; order: 2; }
+/* Source order is brand, menu toggle, nav, install, which is the order Tab
+   follows; the bar shows them in that order too. */
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .site-nav a {
   display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px;
@@ -189,6 +195,8 @@ body.has-motion #motion-toggle { display: inline-flex; }
   .brand b { font-size: 22px; }
   .brand-mark { width: 26px; height: 26px; }
   .header-cta { min-height: 44px; padding: 0 16px; }
+  /* Toggle and install share the end of the first row; the nav opens below. */
+  .nav-toggle { margin-inline-start: auto; }
   /* The checkbox stays in the tab order, visually hidden; its label is the
      visible toggle and shows the ring. On wide screens both are display:none,
      so no unnamed control is ever reachable there. */
@@ -196,8 +204,10 @@ body.has-motion #motion-toggle { display: inline-flex; }
   .nav-toggle {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
     border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink);
-    font-weight: 700; font-size: 15px; cursor: pointer; user-select: none; box-shadow: 4px 4px 0 var(--ink);
+    font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; user-select: none; box-shadow: 4px 4px 0 var(--ink);
   }
+  /* The JS upgrade is a <button>; it shows its own ring. */
+  .nav-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .nav-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   html:has(#nav-open:focus-visible) .nav-toggle { outline: 3px solid var(--blue); outline-offset: 3px; }
   html:has(#nav-open:checked) .nav-toggle { background: var(--ink); color: #fff; }

@@ -130,6 +130,44 @@
     select(0, false);
   });
 
+  // ---- Phone menu ----------------------------------------------------------
+  //
+  // Without JS the menu is a checkbox and its label (pure CSS, see the header
+  // partial). A screen reader announces that as "Menu, checkbox, not checked",
+  // with no expanded state and no link to what it opens. Here the label becomes
+  // a real button with aria-expanded and aria-controls; it still drives the
+  // same checkbox, so every CSS rule keyed on #nav-open:checked keeps working.
+  // The checkbox leaves the tab order so there is one control, not two.
+  (function () {
+    var state = document.getElementById('nav-open');
+    var label = document.querySelector('label.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    if (!state || !label || !nav) return;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = label.className;
+    btn.setAttribute('aria-controls', nav.id);
+    while (label.firstChild) btn.appendChild(label.firstChild);
+    label.parentNode.replaceChild(btn, label);
+    state.tabIndex = -1;
+    state.setAttribute('aria-hidden', 'true');
+
+    function set(open) {
+      state.checked = open;
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    set(state.checked);
+    btn.addEventListener('click', function () { set(!state.checked); });
+    // Escape closes an open menu from anywhere inside it, and hands focus back.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !state.checked) return;
+      if (e.target !== btn && !nav.contains(e.target)) return;
+      set(false);
+      btn.focus();
+    });
+  })();
+
   // ---- Open the real widget ------------------------------------------------
   //
   // Wired from shakuf:ready rather than window.shakuf, because the event fires

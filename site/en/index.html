@@ -38,7 +38,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=74e7a27a">
+<link rel="stylesheet" href="/style.css?v=f6eadab4">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -56,22 +56,20 @@
       </svg>
       <b>Shakuf</b>
     </a>
-    <div class="header-tools">
-      <a class="btn btn-sm btn-solid header-cta" href="#install">Install</a>
-      <input type="checkbox" id="nav-open" class="nav-state">
-      <label for="nav-open" class="nav-toggle">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-        Menu
-      </label>
-    </div>
-    <nav class="site-nav" aria-label="Main">
+    <input type="checkbox" id="nav-open" class="nav-state">
+    <label for="nav-open" class="nav-toggle">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      Menu
+    </label>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="/en/" aria-current="page">English</a></li>
         <li><a href="/" hreflang="he" lang="he">עברית</a></li>
-        <li><a href="/setup/" hreflang="he">Setup guide <span class="tag" aria-hidden="true">HE</span><span class="sr-only">(Hebrew)</span></a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">Source code<span class="sr-only"> (GitHub, external link)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="/setup/" hreflang="he">Setup <span class="tag" aria-hidden="true">HE</span><span class="sr-only">(Hebrew setup guide)</span></a></li>
+        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">Code<span class="sr-only"> (source on GitHub, external link)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
     </nav>
+    <a class="btn btn-sm btn-solid header-cta" href="#install">Install</a>
   </div>
 </header>
 
@@ -193,7 +191,7 @@
         <li><a href="/terms/" hreflang="he">Terms</a></li>
         <li><a href="/accessibility/" hreflang="he">Accessibility statement</a></li>
         <li><a href="/changelog/" hreflang="he">Changelog</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">Source code<span class="sr-only"> (GitHub, external link)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">Code<span class="sr-only"> (source on GitHub, external link)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
         <li><a class="ext" href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">Apache 2.0 licence<span class="sr-only"> (external link)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
     </nav>
@@ -208,7 +206,7 @@
   </div>
 </footer>
 
-<script src="/app.js?v=cdc085b6" defer></script>
+<script src="/app.js?v=f9478d54" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#1e4fd8" defer></script>
 </body>
 </html>

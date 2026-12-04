@@ -6,10 +6,17 @@
   built, so the partial itself never carries one. There is a home link in the
   list, not only the brand, so every page has a highlighted item.
 
+  Source order is brand, menu toggle, nav, install: the order Tab follows.
+  It matches what is on screen at both widths (the toggle is hidden on wide
+  screens; on phones the nav opens below the bar). The install button used to
+  come second in the source while sitting last on screen.
+
   The menu toggle and the motion pause are both native checkboxes read by CSS,
-  so the header works with JavaScript off. On phones the nav list is hidden
-  until #nav-open is checked; on wider screens the toggle is hidden and the
-  list is always visible. The motion pause only shows on pages whose <body>
+  so the header works with JavaScript off. With JavaScript, app.js swaps the
+  toggle's label for a real <button aria-expanded aria-controls>, because a
+  screen reader announces the checkbox as "Menu, checkbox" with no expanded
+  state. On phones the nav list is hidden until #nav-open is checked; on wider
+  screens the toggle is hidden and the list is always visible. The motion pause only shows on pages whose <body>
   carries class="has-motion", because it only has loops to pause there.
 -->
 <header class="site-header">
@@ -23,15 +30,12 @@
       </svg>
       <b>שקוף</b>
     </a>
-    <div class="header-tools">
-      <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
-      <input type="checkbox" id="nav-open" class="nav-state">
-      <label for="nav-open" class="nav-toggle">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-        תפריט
-      </label>
-    </div>
-    <nav class="site-nav" aria-label="ניווט ראשי">
+    <input type="checkbox" id="nav-open" class="nav-state">
+    <label for="nav-open" class="nav-toggle">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      תפריט
+    </label>
+    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
       <ul>
         <li><a href="/">ראשי</a></li>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -43,5 +47,6 @@
         עצירת תנועה
       </label>
     </nav>
+    <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
   </div>
 </header>

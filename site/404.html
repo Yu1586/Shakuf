@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=74e7a27a">
+<link rel="stylesheet" href="/style.css?v=f6eadab4">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -43,15 +43,12 @@
       </svg>
       <b>שקוף</b>
     </a>
-    <div class="header-tools">
-      <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
-      <input type="checkbox" id="nav-open" class="nav-state">
-      <label for="nav-open" class="nav-toggle">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-        תפריט
-      </label>
-    </div>
-    <nav class="site-nav" aria-label="ניווט ראשי">
+    <input type="checkbox" id="nav-open" class="nav-state">
+    <label for="nav-open" class="nav-toggle">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      תפריט
+    </label>
+    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
       <ul>
         <li><a href="/">ראשי</a></li>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -63,6 +60,7 @@
         עצירת תנועה
       </label>
     </nav>
+    <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
   </div>
 </header>
 <!-- HEADER:END -->
