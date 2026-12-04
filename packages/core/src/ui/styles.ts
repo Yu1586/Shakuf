@@ -102,8 +102,11 @@ button {
 }
 .launcher:hover { transform: scale(1.06); }
 /* Two-tone, because this ring is painted on the HOST page, whose background we
-   cannot know: white ring plus a dark halo clears 3:1 on any backdrop. */
-.launcher:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #1a1a1a; }
+   cannot know: a 3px white band against the button, then a 3px dark band
+   outside it, so one of the two clears 3:1 on any backdrop. The outline sits
+   at offset 0: at the old 2px offset it covered most of the 6px halo and
+   left about 1px of dark showing, which was faint on a light page. */
+.launcher:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #1a1a1a; }
 .launcher svg { width: 32px; height: 32px; display: block; }
 
 /* ---- Panel ------------------------------------------------------------- */
