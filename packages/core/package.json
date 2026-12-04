@@ -51,10 +51,14 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "size": "node ../../scripts/size.mjs"
+    "size": "node ../../scripts/size.mjs",
+    "//test": "Builds first, because test/node-import.test.ts imports dist/index.js, the file people actually install. The size gate runs last so a test failure is reported before a budget failure. Tests are not typechecked by tsc: they need Node types, and adding those to tsconfig would let src/** typecheck against Node globals the widget will never have (see tsconfig //include).",
+    "test": "npm run build && vitest run && npm run size"
   },
   "devDependencies": {
+    "jsdom": "^31.0.1",
     "tsup": "^8.3.5",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.1"
   }
 }
