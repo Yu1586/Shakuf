@@ -73,7 +73,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=576b6aee">
+<link rel="stylesheet" href="/style.css?v=74e7a27a">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body class="has-motion">
@@ -147,27 +147,34 @@
       </div>
 
       <!-- The demo: a sample page with the widget panel open on it, cycling
-           through three visitor choices. Everything inside .stage is a drawing
-           of the real panel (same strings, same layout, no behaviour), so it is
-           hidden from assistive tech; the caption below it is the readable
-           description, and the real panel is one click away. -->
+           through three visitor choices. The pill, the sample copy and the
+           panel are a drawing of the real thing (same strings, same layout, no
+           behaviour), so each is hidden from assistive tech; the caption below
+           is the readable description. The one live element is the launcher in
+           the card's corner: a real button that opens the real panel, so the
+           page never shows a blue accessibility button that does nothing. It
+           stays hidden until the widget is there to open (app.js), and sits
+           outside every aria-hidden subtree so it is never a ghost tab stop. -->
       <div class="demo rise rise-3">
-        <div class="stage" aria-hidden="true">
-          <div class="demo-state"><div class="demo-reel">
+        <div class="stage">
+          <div class="demo-state" aria-hidden="true"><div class="demo-reel">
             <span>העמוד כפי שהוא</span>
             <span>המבקר הגדיל את הטקסט</span>
             <span>והפעיל ניגודיות גבוהה</span>
             <span>והרחיב את המרווחים</span>
           </div></div>
           <div class="demo-page">
-            <span class="demo-tag">sample page</span>
-            <p class="demo-title">תפריט הצהריים של השבוע</p>
-            <p>מנות יומיות משתנות. אפשר להזמין מראש בטלפון או דרך <span class="demo-link">הטופס באתר</span>.</p>
-            <p>שעות פעילות: ימים א׳ עד ה׳, 11:30 עד 16:00.</p>
-            <span class="demo-launcher"><svg viewBox="0 0 32 32"><circle cx="16" cy="7.5" r="3.2" fill="currentColor"/><path d="M6.5 12.5h19M16 12.5v8.5l-5 8.5M16 21l5 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div aria-hidden="true">
+              <span class="demo-tag">sample page</span>
+              <p class="demo-title">תפריט הצהריים של השבוע</p>
+              <p>מנות יומיות משתנות. אפשר להזמין מראש בטלפון או דרך <span class="demo-link">הטופס באתר</span>.</p>
+              <p>שעות פעילות: ימים א׳ עד ה׳, 11:30 עד 16:00.</p>
+            </div>
+            <button type="button" class="demo-launcher" data-shakuf-open hidden aria-label="פתיחת תפריט נגישות"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="7.5" r="3.2" fill="currentColor"/><path d="M6.5 12.5h19M16 12.5v8.5l-5 8.5M16 21l5 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
-          <div class="mp">
+          <div class="mp" aria-hidden="true">
             <div class="mp-head"><span>תפריט נגישות</span><span class="mp-x"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
+            <div class="mp-chips"><span>טקסט</span><span>צבע</span><span>תנועה</span><span>ניווט</span><span>באתר</span></div>
             <div class="mp-group">
               <div class="mp-title">טקסט</div>
               <div class="mp-stepper">
@@ -183,10 +190,12 @@
             </div>
             <div class="mp-group">
               <div class="mp-title">צבע וניגודיות</div>
-              <div class="mp-stepper">
-                <span class="mp-label">ניגודיות</span>
-                <div class="mp-ctl"><span class="mp-btn">−</span><span class="mp-reel r-con"><span>רגיל</span><span>ניגודיות גבוהה</span></span><span class="mp-btn b-con">+</span></div>
-                <div class="mp-dots"><i class="d-con"></i><i></i><i></i></div>
+              <span class="mp-label">ניגודיות</span>
+              <div class="mp-choices">
+                <span class="mp-choice c-off">רגיל</span>
+                <span class="mp-choice c-high">ניגודיות גבוהה</span>
+                <span class="mp-choice">צבעים הפוכים</span>
+                <span class="mp-choice">גווני אפור</span>
               </div>
             </div>
             <div class="mp-foot">
@@ -409,7 +418,7 @@
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=890b6ef5" defer></script>
+<script src="/app.js?v=cdc085b6" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#1e4fd8" defer></script>
 </body>
 </html>

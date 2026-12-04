@@ -99,9 +99,14 @@ function markCurrent(block, url) {
  */
 const HASHED_ASSETS = ['/style.css', '/app.js'];
 
+/**
+ * Hashed with line endings normalised. Git stores LF, but a Windows checkout
+ * with core.autocrlf (every worktree on the maintainer's machine) has CRLF, so
+ * hashing raw bytes flipped every page's ?v= with no change to the CSS at all.
+ */
 function assetHash(urlPath) {
-  const bytes = readFileSync(join(SITE_DIR, urlPath));
-  return createHash('sha1').update(bytes).digest('hex').slice(0, 8);
+  const text = readFileSync(join(SITE_DIR, urlPath), 'utf8').replace(/\r\n/g, '\n');
+  return createHash('sha1').update(text).digest('hex').slice(0, 8);
 }
 
 function versionAssets(html, hashes) {
