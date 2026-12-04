@@ -164,48 +164,103 @@ export function warnIfScriptUnknown(): void {
 }
 
 /**
- * Parses a numeric attribute, falling back when absent or out of range.
- *
- * The explicit null check is the point. `Number(null)` is `0`, and `0` passes
- * an `isFinite && >= 0` guard cleanly — so reading the attribute straight into
- * `Number()` silently produced an offset of 0 on every install that did not set
- * one, pinning the launcher flush into the viewport corner instead of the
- * documented 20px. The absent case has to be handled before coercion, not after.
+ * The raw options on the script tag, unvalidated. Absent attributes are left
+ * out entirely, so a `mount()` caller's values always win the merge and
+ * `normalizeConfig` sees one shape whichever path a value came from.
  */
-function num(el: Element | null, name: string, fallback: number, max: number): number {
-  const raw = str(el, name);
-  if (raw === null) return fallback;
-  const n = Number(raw);
-  return Number.isFinite(n) && n >= 0 && n <= max ? n : fallback;
+export function readConfig(): RawConfig {
+  const el = OWN_SCRIPT;
+  const out: RawConfig = {};
+  if (!el) return out;
+  for (const key of STRING_KEYS) {
+    const v = str(el, key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()));
+    if (v !== null) out[key] = v;
+  }
+  // Presence-or-value, the way HTML booleans normally work: `data-hidden`,
+  // `data-hidden=""` and `data-hidden="true"` all mean hidden. Only an
+  // explicit "false" opts back out, so a host templating the attribute in
+  // can write the value straight from a boolean without a special case.
+  if (el.hasAttribute('data-hidden')) out.hidden = str(el, 'hidden') !== 'false';
+  return out;
 }
 
-export function readConfig(): WidgetConfig {
-  const el = OWN_SCRIPT;
-  const position = str(el, 'position');
+export type RawConfig = Partial<Record<keyof WidgetConfig, unknown>>;
 
+/** Options that arrive as text on the script tag, `offset` included. */
+const STRING_KEYS = [
+  'position',
+  'offset',
+  'statementUrl',
+  'coordinatorName',
+  'coordinatorPhone',
+  'coordinatorEmail',
+  'accent',
+  'byUrl',
+  'byName',
+  'mount',
+  'motionExclude',
+  'lang',
+] as const;
+
+function text(v: unknown): string | null {
+  if (typeof v !== 'string' && typeof v !== 'number') return null;
+  const s = String(v).trim();
+  return s === '' ? null : s;
+}
+
+/** Runs a validator, and says so when it turned a supplied value down. */
+function checked(
+  raw: unknown,
+  name: string,
+  check: (v: string | null) => string | null,
+): string | null {
+  const v = text(raw);
+  const ok = check(v);
+  if (v !== null && ok === null) warn(`${name} ignored: ${v}`);
+  return ok;
+}
+
+/**
+ * The single gate every option passes through, from `data-*` and `mount()`
+ * alike.
+ *
+ * It used to sit inside the attribute parser only, so `mount({ statementUrl:
+ * 'javascript:…', accent: 'red; …', offset: -500 })` reached the panel and the
+ * stylesheet unchecked: the bundler path, the one used by developers wiring
+ * config from a CMS field, skipped every guard the script-tag path had.
+ *
+ * Offset: an absent value must be handled before coercion. `Number(null)` is
+ * `0`, and `0` passes an `isFinite && >= 0` guard cleanly, which once pinned
+ * the launcher flush into the corner on every install that did not set one.
+ */
+export function normalizeConfig(c: RawConfig): WidgetConfig {
+  const offsetRaw = text(c.offset);
+  let offset = offsetRaw === null ? DEFAULT_OFFSET : Number(offsetRaw);
+  if (!(offset >= 0 && offset <= 200)) {
+    warn(`offset ignored: ${offsetRaw}`);
+    offset = DEFAULT_OFFSET;
+  }
+  const prefs = c.initialPrefs;
   return {
-    position:
-      position && POSITIONS.has(position)
-        ? (position as WidgetConfig['position'])
-        : 'bottom-right',
-    offset: num(el, 'offset', DEFAULT_OFFSET, 200),
-    statementUrl: safeUrl(str(el, 'statement-url')),
-    coordinatorName: str(el, 'coordinator-name'),
-    coordinatorPhone: str(el, 'coordinator-phone'),
-    coordinatorEmail: str(el, 'coordinator-email'),
-    accent: safeColor(str(el, 'accent')) ?? DEFAULT_ACCENT,
-    byUrl: safeUrl(str(el, 'by-url')),
-    byName: str(el, 'by-name'),
-    mount: str(el, 'mount'),
-    motionExclude: safeSelector(str(el, 'motion-exclude'), 'motion-exclude'),
-    lang: str(el, 'lang'),
-    // Presence-or-value, the way HTML booleans normally work: `data-hidden`,
-    // `data-hidden=""` and `data-hidden="true"` all mean hidden. Only an
-    // explicit "false" opts back out, so a host templating the attribute in
-    // can write the value straight from a boolean without a special case.
-    hidden: el?.hasAttribute('data-hidden') === true && str(el, 'hidden') !== 'false',
-    // Objects cannot travel on a data attribute. Bundler hosts pass this to
-    // `mount()`; on the script-tag path it is always absent.
-    initialPrefs: null,
+    position: (checked(c.position, 'position', (v) => (v && POSITIONS.has(v) ? v : null)) ??
+      'bottom-right') as WidgetConfig['position'],
+    offset,
+    statementUrl: checked(c.statementUrl, 'statement-url', safeUrl),
+    coordinatorName: text(c.coordinatorName),
+    coordinatorPhone: text(c.coordinatorPhone),
+    coordinatorEmail: text(c.coordinatorEmail),
+    accent: checked(c.accent, 'accent', safeColor) ?? DEFAULT_ACCENT,
+    byUrl: checked(c.byUrl, 'by-url', safeUrl),
+    byName: text(c.byName),
+    mount: text(c.mount),
+    motionExclude: safeSelector(text(c.motionExclude), 'motion-exclude'),
+    lang: text(c.lang),
+    hidden: c.hidden === true,
+    // Only the shape is checked here; the widget sanitises the levels against
+    // its own feature list.
+    initialPrefs:
+      prefs && typeof prefs === 'object' && !Array.isArray(prefs)
+        ? (prefs as WidgetConfig['initialPrefs'])
+        : null,
   };
 }

@@ -11,17 +11,29 @@ import type { PrefState } from './types.js';
  */
 const KEY = 'shakuf:prefs:v1';
 
-/** localStorage throws in some privacy modes and when the site blocks storage. */
+/**
+ * localStorage throws in some privacy modes and when the site blocks storage.
+ *
+ * Probed once per page and remembered. It used to write and delete a probe key
+ * on every call, which is every click on every control; a storage that works
+ * once keeps working for the life of the page, and the writes that follow are
+ * wrapped in their own try anyway, so the one case caching misses (storage
+ * filling up mid-visit) already fails quietly.
+ */
+let probed: Storage | null | undefined;
+
 function safeStorage(): Storage | null {
+  if (probed !== undefined) return probed;
   try {
     const s = window.localStorage;
     const probe = '__a11y_probe__';
     s.setItem(probe, '1');
     s.removeItem(probe);
-    return s;
+    probed = s;
   } catch {
-    return null;
+    probed = null;
   }
+  return probed;
 }
 
 /**

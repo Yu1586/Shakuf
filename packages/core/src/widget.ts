@@ -5,7 +5,7 @@ import {
   setAnnouncerContainer,
 } from './a11y/announcer.js';
 import { FocusTrap } from './a11y/focus-trap.js';
-import { readConfig, resolveMount, safeSelector } from './config.js';
+import { normalizeConfig, readConfig, resolveMount } from './config.js';
 import { getFeature, getFeatures, maxLevel } from './features/index.js';
 import { clearHostAttrs, ensureHostStyles, setHostAttr } from './host/host-styles.js';
 import { ReadingGuide } from './host/reading-guide.js';
@@ -46,16 +46,10 @@ export class A11yWidget {
   private readonly seeded: boolean;
 
   constructor(config?: Partial<WidgetConfig>) {
-    const merged = { ...readConfig(), ...config };
-
-    // `motionExclude` is concatenated into a stylesheet we write onto the host
-    // page, and this merge lets a `mount()` caller supply it without passing
-    // through the attribute parser that validates it. Normalising here rather
-    // than at the injection site keeps `this.config` and the selector actually
-    // written into the sheet from ever disagreeing.
-    merged.motionExclude = safeSelector(merged.motionExclude, 'motion-exclude');
-
-    this.config = merged;
+    // One validator for both paths. The script tag's raw values are the base and
+    // a `mount()` caller's override them; everything then passes the same URL,
+    // colour, selector, position and offset checks (see `normalizeConfig`).
+    this.config = normalizeConfig({ ...readConfig(), ...config });
 
     // Stored preferences win. `initialPrefs` is a seed for visitors who have
     // none yet, so a host migrating from another tool can carry settings across

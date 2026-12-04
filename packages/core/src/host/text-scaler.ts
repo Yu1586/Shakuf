@@ -48,6 +48,34 @@ export class TextScaler {
   private level = 0;
   private observer: MutationObserver | null = null;
   private rescanQueued = false;
+  /** Viewport width the cached base sizes were measured at. */
+  private width = 0;
+  private resizeTimer = 0;
+
+  /**
+   * Re-measures after the viewport changes width: rotating a phone, resizing a
+   * window, a split-screen change.
+   *
+   * Base sizes are measured once and then pinned with `!important`, so a site
+   * whose headings are 32px on desktop and 24px under a media query kept the
+   * size it had at the moment the visitor pressed the control. Rotating the
+   * phone left landscape headings in portrait, scaled from the wrong base.
+   * Undo, forget and measure again is the same cycle as a level change.
+   *
+   * Width only. A phone fires `resize` when its address bar slides away on
+   * scroll, which changes the height and never reflows text; re-measuring the
+   * whole page on every scroll direction change would be all cost.
+   */
+  private onResize = (): void => {
+    clearTimeout(this.resizeTimer);
+    this.resizeTimer = window.setTimeout(() => {
+      if (!this.level || window.innerWidth === this.width) return;
+      this.width = window.innerWidth;
+      this.undoWrites();
+      this.forgetAll();
+      this.apply(this.level);
+    }, 200);
+  };
 
   /** Elements whose own text should scale. */
   private collect(root: ParentNode): HTMLElement[] {
@@ -168,11 +196,16 @@ export class TextScaler {
       });
     });
     this.observer.observe(document.body, { childList: true, subtree: true });
+    this.width = window.innerWidth;
+    window.addEventListener('resize', this.onResize);
   }
 
+  /** Removes everything `startObserving` added. Reset must leave no listener. */
   private stopObserving(): void {
     this.observer?.disconnect();
     this.observer = null;
+    window.removeEventListener('resize', this.onResize);
+    clearTimeout(this.resizeTimer);
   }
 
   /** Runs the full undo → measure → write cycle for a level. */
