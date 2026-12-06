@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Site light only, one colour
+
+- **Decided by:** Yuval: "Let's do one color. Keep it light." Clarified: the site has only a light theme; the widget panel still follows the visitor's OS (light or dark); turquoise is the only colour.
+- **Changes:** this reverses round 1's "dark theme following the OS" for the site only. The yellow limitation band and the yellow "does not do" cell go; the limitation note keeps its prominence with weight and a turquoise rule. Turquoise plus neutrals everywhere on the site.
+- **Built:** `directions/c-premium/v2-light.html` (local).
+
+## 2026-12-06 · Phase 4 premium pass: v2 chosen
+
+- **Decided by:** Yuval, looking at the three homepage tops: "Second picture looks the best."
+- **Chosen (v2):** Heebo variable (300 to 900) for the whole site, about 42 KB of fonts on the critical path; a visible grid of thin ruled lines instead of boxed cards; the hero is words and the install line on top, then a real-size sample website with the panel docked in its corner as on a real site, and a lens that shows that site "through the layer" with the visitor's settings applied.
+- **Not chosen:** v1 (Secular One and Assistant, ruled 12-column grid) and v3 (Frank Ruhl Libre and Noto Sans Hebrew, editorial sheets). Claude had recommended v3 with v2's stage; Yuval preferred v2 as a whole.
+- **Dark brand colour (panel only, see the entry above):** turquoise, as in Yuval's round-3 pick (combo-t); the mint variant is dropped.
+- **Next:** Phase 4 gate, then Phase 5 (design system) builds tokens, type scale and components from v2.
+
 ## 2026-12-06 · Phase 4 round 3 feedback: "still feels off and cheap"
 
 - **Said by:** Yuval, on the combined palette (turquoise light, near-black dark).
