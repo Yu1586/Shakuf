@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 4 round 1: direction C chosen, to be refined
+
+- **Decided by:** Yuval: "C is the direction and I really like the logo, but something feels a bit sloppy and not professional. Professional doesn't necessarily mean serious and not lively or character, but something feels off; maybe also the colours are not the best and it feels a bit overwhelming."
+- **Keeps:** direction C "שכבות" (layers, transparency as visual language, lively, with character) and its mark.
+- **Round 2 fixes:** whatever reads as sloppy or unprofessional (diagnosed first by a fresh critic), a calmer overall density, and better colours. Professional here means precise and controlled, not serious or lifeless.
+- **A and B:** kept as reference; individual ideas may be borrowed if they help C.
+
 ## 2026-12-06 · Phase 3 gate approved, Phase 4 started
 
 - **Decided by:** Yuval (gate questions).
