@@ -9,7 +9,7 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 | 1. Understand the product | Done 2026-12-06 |
 | 2. Research | Approved 2026-12-06 (round-2 answers recorded). Was at gate since 2026-12-06: 22 reports and a gallery in `research/` (local only), two independent checks (`research/_verification.md`, `research/_source-audit.md`), adopted principles in [principles.md](principles.md), open questions in [questions-round-2.md](questions-round-2.md) |
 | 3. Audit | Approved 2026-12-06 (gate answers in the decision log).: 198 findings (14 S1, 60 S2) from nine agents, verified by two more; summary and gate decisions in [audit-summary.md](audit-summary.md); full reports in `audit/` (local) |
-| 4. Directions and mockups | In progress since 2026-12-06: three directions (A "מסמך" civic editorial, B "מכשיר" precise instrument, C "שכבות" bold layers), each a full mockup set in `directions/<slug>/` (local until one is chosen); brief in `directions/_BRIEF.md` |
+| 4. Directions and mockups | Round 1 at review since 2026-12-06: three directions summarised in [directions.md](directions.md); mockups local in `directions/` (open `directions/index.html`) |
 | 5. Design system | Not started |
 | 6. Rebuild | Not started |
 | 7. Copy, SEO, GEO | Not started |
