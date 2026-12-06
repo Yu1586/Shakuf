@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 4 round 2: colours rejected, no purple
+
+- **Decided by:** Yuval ("I don't like the colours"; all three round-2 palettes are wrong).
+- **Direction for colour:** no purple anywhere (the wordmark's coloured ק takes the new brand colour; its shape stays). Mood: "fresh and bright" and "calm and natural" (clean light surfaces, fresh green/turquoise or muted sage/slate).
+- **Next:** round 3 builds five palettes in that space, switchable on every page, plus a one-page comparison sheet.
+
 ## 2026-12-06 · Phase 4 round 1: direction C chosen, to be refined
 
 - **Decided by:** Yuval: "C is the direction and I really like the logo, but something feels a bit sloppy and not professional. Professional doesn't necessarily mean serious and not lively or character, but something feels off; maybe also the colours are not the best and it feels a bit overwhelming."
