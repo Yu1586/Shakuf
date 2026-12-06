@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 4 round 3: colour picked
+
+- **Decided by:** Yuval: "I like the טורקיז רענן logo and its white theme, and נייר ועלה ירוק dark theme."
+- **Light theme:** Fresh turquoise as built (turquoise logo, clean white, one sunny yellow).
+- **Dark theme:** Paper & one green's neutral near-black surfaces. Open: whether the dark brand stays turquoise (one brand hue, Claude's recommendation) or uses paper's emerald; both variants built for him to compare.
+
 ## 2026-12-06 · Phase 4 round 2: colours rejected, no purple
 
 - **Decided by:** Yuval ("I don't like the colours"; all three round-2 palettes are wrong).
