@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 3 gate approved, Phase 4 started
+
+- **Decided by:** Yuval (gate questions).
+- **Live problems: no patch now.** The seven live problems in [audit-summary.md](audit-summary.md) ship with the rebuild, not as a 0.4.x patch. (Claude recommended patching first; the host-CSS leak affects every 0.4.2 install and the WCAG 2.1 claim is a public factual error until then.)
+- **44 px targets apply to the site too** (H7 extended).
+- **Bundle ceiling: about 20 KB gzip, one file** (H8 updated). No lazy second file.
+- **Hero demo changes the whole page:** the visitor's choice applies to the site they are on; no container scope, no iframe.
+- **Installers get a z-index option;** /setup/'s "never `data-z-index`" text changes.
+- **Hover movement is site animation under H10:** it stops by all three paths (colour changes may stay).
+- **/terms/ stays impersonal:** "the project" / "שקוף" as the subject, no named person.
+- **How Phase 4 runs:** three agents, one direction each (A "מסמך" civic editorial, B "מכשיר" precise instrument, C "שכבות" bold layers), each building a token board, homepage, panel states, install page with configurator, one legal explainer and a rationale. Mockups stay local (gitignored) until Yuval picks; a fresh critic checks all three against the constraints before he sees them.
+
 ## 2026-12-06 · Phase 3 audit done, at gate
 
 - **Decided by:** Claude (proposal); waits for Yuval.
