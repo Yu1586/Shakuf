@@ -1,0 +1,1503 @@
+{
+  "taken": "2026-12-06T09:40:41.666Z",
+  "quality": 75,
+  "shots": [
+    {
+      "file": "site/home__375__light.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__768__light.jpg",
+      "page": "home",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__1280__light.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__1920__light.jpg",
+      "page": "home",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__375__light.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__768__light.jpg",
+      "page": "setup",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__1280__light.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__1920__light.jpg",
+      "page": "setup",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__375__light.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__768__light.jpg",
+      "page": "changelog",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__1280__light.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__1920__light.jpg",
+      "page": "changelog",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__375__light.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__768__light.jpg",
+      "page": "disclaimer",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__1280__light.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__1920__light.jpg",
+      "page": "disclaimer",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/terms__375__light.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/terms__768__light.jpg",
+      "page": "terms",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/terms__1280__light.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/terms__1920__light.jpg",
+      "page": "terms",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__375__light.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__768__light.jpg",
+      "page": "accessibility",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__1280__light.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__1920__light.jpg",
+      "page": "accessibility",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/en__375__light.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/en__768__light.jpg",
+      "page": "en",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/en__1280__light.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/en__1920__light.jpg",
+      "page": "en",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/404__375__light.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/404__768__light.jpg",
+      "page": "404",
+      "width": 768,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/404__1280__light.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/404__1920__light.jpg",
+      "page": "404",
+      "width": 1920,
+      "state": "light, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__1280__dark.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__1280__dark.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__1280__dark.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__1280__dark.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/terms__1280__dark.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__1280__dark.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/en__1280__dark.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/404__1280__dark.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "prefers-color-scheme: dark, reduced motion",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__375__menu-open.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/setup__375__menu-open.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/changelog__375__menu-open.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/disclaimer__375__menu-open.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/terms__375__menu-open.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/accessibility__375__menu-open.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/en__375__menu-open.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/404__375__menu-open.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "phone menu open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__375__details-open.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "all <details> open",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__1280__details-open.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "all <details> open",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__375__details-open.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "all <details> open",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/setup__1280__details-open.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "all <details> open",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "site/home__375__focus-tab1.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/home__375__focus-tab2.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/home__375__focus-tab3.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/home__375__focus-tab4.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/home__1280__focus-tab1.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/home__1280__focus-tab2.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/home__1280__focus-tab3.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/home__1280__focus-tab4.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/setup__375__focus-tab1.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/setup__375__focus-tab2.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/setup__375__focus-tab3.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/setup__375__focus-tab4.jpg",
+      "page": "setup",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/setup__1280__focus-tab1.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/setup__1280__focus-tab2.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/setup__1280__focus-tab3.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/setup__1280__focus-tab4.jpg",
+      "page": "setup",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/changelog__375__focus-tab1.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/changelog__375__focus-tab2.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/changelog__375__focus-tab3.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/changelog__375__focus-tab4.jpg",
+      "page": "changelog",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/changelog__1280__focus-tab1.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/changelog__1280__focus-tab2.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/changelog__1280__focus-tab3.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/changelog__1280__focus-tab4.jpg",
+      "page": "changelog",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/disclaimer__375__focus-tab1.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/disclaimer__375__focus-tab2.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/disclaimer__375__focus-tab3.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/disclaimer__375__focus-tab4.jpg",
+      "page": "disclaimer",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/disclaimer__1280__focus-tab1.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/disclaimer__1280__focus-tab2.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/disclaimer__1280__focus-tab3.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/disclaimer__1280__focus-tab4.jpg",
+      "page": "disclaimer",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/terms__375__focus-tab1.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/terms__375__focus-tab2.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/terms__375__focus-tab3.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/terms__375__focus-tab4.jpg",
+      "page": "terms",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/terms__1280__focus-tab1.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/terms__1280__focus-tab2.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/terms__1280__focus-tab3.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/terms__1280__focus-tab4.jpg",
+      "page": "terms",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/accessibility__375__focus-tab1.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/accessibility__375__focus-tab2.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/accessibility__375__focus-tab3.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/accessibility__375__focus-tab4.jpg",
+      "page": "accessibility",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/accessibility__1280__focus-tab1.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/accessibility__1280__focus-tab2.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/accessibility__1280__focus-tab3.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/accessibility__1280__focus-tab4.jpg",
+      "page": "accessibility",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/en__375__focus-tab1.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"Skip to content\""
+    },
+    {
+      "file": "site/en__375__focus-tab2.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"Shakuf\""
+    },
+    {
+      "file": "site/en__375__focus-tab3.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"Menu\""
+    },
+    {
+      "file": "site/en__375__focus-tab4.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"Install\""
+    },
+    {
+      "file": "site/en__1280__focus-tab1.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"Skip to content\""
+    },
+    {
+      "file": "site/en__1280__focus-tab2.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"Shakuf\""
+    },
+    {
+      "file": "site/en__1280__focus-tab3.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"English\""
+    },
+    {
+      "file": "site/en__1280__focus-tab4.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"עברית\""
+    },
+    {
+      "file": "site/404__375__focus-tab1.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/404__375__focus-tab2.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/404__375__focus-tab3.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: button.nav-toggle \"תפריט\""
+    },
+    {
+      "file": "site/404__375__focus-tab4.jpg",
+      "page": "404",
+      "width": 375,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a.btn.btn-sm.btn-solid.header-cta \"התקנה\""
+    },
+    {
+      "file": "site/404__1280__focus-tab1.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "keyboard focus after Tab x1",
+      "full": false,
+      "note": "focused: a.skip \"דילוג לתוכן\""
+    },
+    {
+      "file": "site/404__1280__focus-tab2.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "keyboard focus after Tab x2",
+      "full": false,
+      "note": "focused: a.brand \"שקוף\""
+    },
+    {
+      "file": "site/404__1280__focus-tab3.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "keyboard focus after Tab x3",
+      "full": false,
+      "note": "focused: a \"ראשי\""
+    },
+    {
+      "file": "site/404__1280__focus-tab4.jpg",
+      "page": "404",
+      "width": 1280,
+      "state": "keyboard focus after Tab x4",
+      "full": false,
+      "note": "focused: a \"מדריך התקנה\""
+    },
+    {
+      "file": "site/home__1440__hero-motion-0s.jpg",
+      "page": "home",
+      "width": 1440,
+      "state": "motion on, hero loop frozen at 0s",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__1440__hero-motion-4s.jpg",
+      "page": "home",
+      "width": 1440,
+      "state": "motion on, hero loop frozen at 4s",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__1440__hero-motion-8s.jpg",
+      "page": "home",
+      "width": 1440,
+      "state": "motion on, hero loop frozen at 8s",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__1440__hero-motion-12s.jpg",
+      "page": "home",
+      "width": 1440,
+      "state": "motion on, hero loop frozen at 12s",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__1280__motion-paused.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "motion on, page pause control checked",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "site/home__375__motion-paused.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "motion on, phone menu open, pause control checked",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__launcher-closed.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "widget launcher, panel closed",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-open.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel open, top",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-section-text.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"text\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-section-color.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"color\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-section-motion.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"motion\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-section-nav.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"nav\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-section-info.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"info\"",
+      "full": false,
+      "note": "statement-url is configured on this page, so the .info-missing block does not render; this shows the statement link instead"
+    },
+    {
+      "file": "widget/home__1280__panel-nav-headings.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel nav list \"headings\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-nav-landmarks.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel nav list \"landmarks\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__panel-nav-links.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "panel nav list \"links\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__launcher-closed.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "widget launcher, panel closed",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-open.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel open, top",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-section-text.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel scrolled via chip to \"text\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-section-color.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel scrolled via chip to \"color\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-section-motion.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel scrolled via chip to \"motion\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-section-nav.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel scrolled via chip to \"nav\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-section-info.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel scrolled via chip to \"info\"",
+      "full": false,
+      "note": "statement-url is configured on this page, so the .info-missing block does not render; this shows the statement link instead"
+    },
+    {
+      "file": "widget/home__375__panel-nav-headings.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel nav list \"headings\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-nav-landmarks.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel nav list \"landmarks\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__panel-nav-links.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "panel nav list \"links\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__launcher-closed.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "widget launcher, panel closed",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-open.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel open, top",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-section-text.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"text\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-section-color.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"color\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-section-motion.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"motion\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-section-nav.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"nav\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-section-info.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel scrolled via chip to \"info\"",
+      "full": false,
+      "note": "statement-url is configured on this page, so the .info-missing block does not render; this shows the statement link instead"
+    },
+    {
+      "file": "widget/en__1280__panel-nav-headings.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel nav list \"headings\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-nav-landmarks.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel nav list \"landmarks\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__1280__panel-nav-links.jpg",
+      "page": "en",
+      "width": 1280,
+      "state": "panel nav list \"links\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__launcher-closed.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "widget launcher, panel closed",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-open.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel open, top",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-section-text.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel scrolled via chip to \"text\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-section-color.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel scrolled via chip to \"color\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-section-motion.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel scrolled via chip to \"motion\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-section-nav.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel scrolled via chip to \"nav\"",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-section-info.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel scrolled via chip to \"info\"",
+      "full": false,
+      "note": "statement-url is configured on this page, so the .info-missing block does not render; this shows the statement link instead"
+    },
+    {
+      "file": "widget/en__375__panel-nav-headings.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel nav list \"headings\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-nav-landmarks.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel nav list \"landmarks\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/en__375__panel-nav-links.jpg",
+      "page": "en",
+      "width": 375,
+      "state": "panel nav list \"links\" expanded",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__1280__forced-colors-panel-open.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "forced-colors: active, panel open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/home__375__forced-colors-panel-open.jpg",
+      "page": "home",
+      "width": 375,
+      "state": "forced-colors: active, panel open",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__text-size-1__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature textSize=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__text-size-2__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature textSize=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__text-size-3__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature textSize=3, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__text-size-4__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature textSize=4, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__line-height-1__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature lineHeight=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__line-height-2__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature lineHeight=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__letter-spacing-1__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature letterSpacing=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__letter-spacing-2__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature letterSpacing=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__word-spacing-1__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature wordSpacing=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__word-spacing-2__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature wordSpacing=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__readable-font__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature readableFont=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__no-justify__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature textAlign=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__contrast-high__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature contrast=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__contrast-invert__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature contrast=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__contrast-mono-greyscale__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature contrast=3, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__saturation-low__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature saturation=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__saturation-high__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature saturation=2, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__highlight-links__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature highlightLinks=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__hide-images__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature hideImages=1, panel closed",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__stop-motion__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature stopMotion=1, panel closed, motion on",
+      "full": true,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__focus-highlight__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature focusOutline=1, panel closed (viewport)",
+      "full": false,
+      "note": ""
+    },
+    {
+      "file": "widget/feature__big-cursor__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature bigCursor=1, panel closed (viewport)",
+      "full": false,
+      "note": "the cursor is not rendered in screenshots; effect not visible"
+    },
+    {
+      "file": "widget/feature__reading-guide__1280.jpg",
+      "page": "home",
+      "width": 1280,
+      "state": "feature readingGuide=1, panel closed (viewport)",
+      "full": false,
+      "note": ""
+    }
+  ],
+  "failures": []
+}
