@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 2 approved, Phase 3 (audit) started
+
+- **Decided by:** Yuval ("go ahead").
+- **How Phase 3 runs:** nine audit agents, one dimension each, sharing `audit/_BRIEF.md` (local). Every finding needs evidence (file:line, measurement, screenshot or quote) and cites a principle, constraint or WCAG 2.2 criterion. Severity S1–S4, effort S/M/L. Local server and three test hosts (hostile CSS, plain English, dark Hebrew) in `audit/_tools/`. Fresh agents verify a sample of findings before the gate. Nothing in `site/` or `widget/` changes in this phase.
+
 ## 2026-12-06 · Round-2 answers (Yuval)
 
 Full list at the end of [questions-round-2.md](questions-round-2.md). What they change:
