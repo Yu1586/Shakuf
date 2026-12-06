@@ -2,6 +2,24 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Round-1 answers (Yuval)
+
+Full answers under each question in [questions-round-1.md](questions-round-1.md). What they change:
+
+- **Everything from earlier rounds is open** (E1 to E6 in [constraints.md](constraints.md)): style, fonts, hero drawing, nav, all can be replaced.
+- **Dark theme** for the site and the panel, following the OS setting.
+- **Bundle limit** may rise as far as the panel needs, with every KB justified (was a hard 17 KB ceiling).
+- **Panel structure may change now.** The Hebrew NVDA test checks the new panel before it ships (was: no structural change before the test).
+- **Name stays שקוף**, logo is open. The launcher on host sites keeps the accessibility figure.
+- **Domain stays** `shakuf.yuvalrahamim.com`. **Languages stay** Hebrew + one English page.
+- **Proof:** only public install counts. No named sites, no testimonials.
+- **Explainer pages** (Regulation 35, "is a widget enough", SI 5568) are part of Phase 7; lawyer-dependent parts wait.
+- **Measurement:** Search Console and Bing by DNS. No analytics.
+- **Public repo:** only design docs and decisions go into git. Research, audit and screenshots stay local, gitignored.
+- **Devices:** none beyond this PC; emulation plus Windows browsers. **Reviewer:** Yuval only.
+- **Success** = the cited answer on the Israeli law, Yuval's reputation, the honest-tool standard. All five reader groups matter, unranked.
+- **Competitors and craft references:** no prior opinion. Phase 2 must present them visually so Yuval can react, not ask him to name favourites.
+
 ## 2026-12-06 · Redesign work lives on branch `redesign/phase-1`
 
 - **Decided by:** Claude, per the brief ("dedicated branch, small reviewable commits, no merge or deploy without approval").

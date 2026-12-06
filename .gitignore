@@ -42,3 +42,12 @@ packages/core/LICENSE
 packages/core/NOTICE
 packages/core/DISCLAIMER.md
 packages/core/README.md
+
+# Redesign working material (decided 2026-12-06): only design docs and
+# decisions go into this public repo. Research, audit and screenshots stay
+# on this machine. See docs/redesign/README.md.
+docs/redesign/baseline/site/
+docs/redesign/baseline/widget/
+docs/redesign/after/
+docs/redesign/research/
+docs/redesign/audit/

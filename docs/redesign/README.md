@@ -6,7 +6,7 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 
 | Phase | State |
 |---|---|
-| 1. Understand the product | **At the gate**: inventories done, baseline captured, round-1 questions waiting for Yuval |
+| 1. Understand the product | Done: inventories, baseline, round-1 questions answered 2026-12-06. Waiting for Yuval's go to start Phase 2 |
 | 2. Research | Not started |
 | 3. Audit | Not started |
 | 4. Directions and mockups | Not started |
@@ -32,7 +32,7 @@ Branch: `redesign/phase-1`. Nothing is pushed, merged or deployed without Yuval'
 | [baseline/INDEX.md](baseline/INDEX.md) | "Before" screenshots and the script that takes them |
 | [questions-round-1.md](questions-round-1.md) | Questions for Yuval at the Phase 1 gate |
 
-The 187 baseline JPEGs (37 MB) are on disk but **not committed** until Yuval answers question 14 (the repo is public). If they are missing in a fresh checkout, regenerate them with `node docs/redesign/baseline/capture.mjs` against the `main` commit `6e8453e`.
+**Local-only folders (gitignored, decided 2026-12-06):** `baseline/site/`, `baseline/widget/` (187 JPEGs, 37 MB), `after/`, `research/`, `audit/`. The repo is public, so only design docs and decisions are committed. These folders exist only in the main checkout on Yuval's PC; a worktree or fresh clone will not have them. The baseline can be regenerated with `node docs/redesign/baseline/capture.mjs` against `main` at `6e8453e`.
 
 ## Resuming
 

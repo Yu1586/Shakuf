@@ -13,13 +13,17 @@ Every phase checks its proposals against this page. "Hard" means the redesign ma
 | H5 | Everything is reversible with one reset | README |
 | H6 | No server, no account, no key, no data collection. Preferences stay in `localStorage` on the host origin | README |
 | H7 | The widget itself meets WCAG 2.1 AA: keyboard, focus trap, Escape, live announcements in Hebrew, 44 px targets, reduced motion | README |
-| H8 | Widget bundle ≤ 17 KB gzip (today 16.23). Raising the ceiling is Yuval's call; the default is to cut, not raise | Board card on 0.5.0 features |
+| H8 | Widget bundle size: the 17 KB gzip ceiling (today 16.23) may rise for the redesign, but every added KB must be justified in the decision log, and nothing is added that a cut could avoid | Yuval, 2026-12-06 |
 | H9 | Site loads nothing from third parties: strict CSP, self-hosted fonts, no analytics, no external images. The privacy page's no-collection claim depends on it | `site/_headers`, terms page |
 | H10 | Every site animation can be stopped three ways (OS setting, the on-page pause control, the widget's own motion control), and nothing starts at opacity 0 | 2026-10-10 decision |
 | H11 | Never invent testimonials, customer names, logos, statistics or awards | Redesign brief |
-| H12 | Do not change what a screen reader hears first in the panel (presets, bottom sheet, reordering) before the Hebrew NVDA test | Board card 0.5.0 |
+| H12 | The panel's structure may be redesigned now, but no new panel ships until a Hebrew NVDA test has checked it | Yuval, 2026-12-06 |
+| H13 | Name stays שקוף. Launcher on host sites shows the accessibility figure. Domain stays `shakuf.yuvalrahamim.com`. Site is Hebrew plus one English page | Yuval, 2026-12-06 |
+| H14 | Proof on the site is limited to public install counts. No analytics; Search Console and Bing verification by DNS only | Yuval, 2026-12-06 |
 
-## Earlier design decisions (open to review only if Yuval says so)
+## Earlier design decisions: all open since 2026-12-06
+
+Yuval reopened all of these on 2026-12-06. They are kept here as history and as one option among the directions, not as constraints. Dark theme is now required for site and panel (following the OS).
 
 | # | Decision | When |
 |---|---|---|
