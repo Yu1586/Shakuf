@@ -7,7 +7,7 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 | Phase | State |
 |---|---|
 | 1. Understand the product | Done 2026-12-06 |
-| 2. Research | In progress since 2026-12-06: 22 agents, briefs in `research/_BRIEF.md` (local), reports in `research/<slug>.md`; synthesis goes to `research-report.md` |
+| 2. Research | At gate since 2026-12-06: 22 reports and a gallery in `research/` (local only), two independent checks (`research/_verification.md`, `research/_source-audit.md`), adopted principles in [principles.md](principles.md), open questions in [questions-round-2.md](questions-round-2.md) |
 | 3. Audit | Not started |
 | 4. Directions and mockups | Not started |
 | 5. Design system | Not started |

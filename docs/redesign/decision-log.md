@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 2 research done, at gate
+
+- **Decided by:** Claude (proposal); waits for Yuval's approval.
+- **Output:** 22 local reports with dated sources, a local gallery (`research/index.html`), 66 principles in [principles.md](principles.md), 17 questions in [questions-round-2.md](questions-round-2.md).
+- **Checks:** a fresh agent re-fetched 66 cited claims (59 supported, 4 partly, 2 unreachable, 0 unsupported; 11 reports grade A, 11 grade B). A second fresh agent tested 16 key claims: 12 confirmed, 2 partly, 1 unverifiable (UN logo licence), 1 wrong (Karantina is by Rony Koch, not Yanek Iontef; `site/style.css:40` carries the wrong credit and is fixed in the rebuild).
+- **Corrections applied to principles:** Commission FAQ cited at its new address; shadow-DOM `color-scheme` behaviour now stated from a Chrome 158 test; H10 reading moved to question 17.
+
 ## 2026-12-06 · Phase 1 gate approved, Phase 2 started
 
 - **Decided by:** Yuval ("yes, start phase 2").
