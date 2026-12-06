@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 3 audit done, at gate
+
+- **Decided by:** Claude (proposal); waits for Yuval.
+- **Output:** [audit-summary.md](audit-summary.md): 198 findings, 14 S1 merging into 8 problems, 7 of them live today (panel unreadable under ordinary host CSS; SI 5568 stated as WCAG 2.1; law table reading as partial compliance; unsourced legal mechanics; false claims in the accessibility statement; pause control misses two animations; copy button pastes placeholder contact details).
+- **Verification:** all 14 S1 re-checked by a fresh agent (12 confirmed, 2 partly); 27 S2/S3 sampled by another (all reproduced; 2 severities one level high; 2 S2s are planning inputs).
+- **Proposed:** fix the live problems in a small patch on a separate branch from `main` before the redesign ships; Yuval decides.
+
 ## 2026-12-06 · Phase 2 approved, Phase 3 (audit) started
 
 - **Decided by:** Yuval ("go ahead").
