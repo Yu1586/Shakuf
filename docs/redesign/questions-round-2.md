@@ -39,3 +39,7 @@ Asked 2026-12-06, after the research. Each question names the principle in [prin
    - **Short fades under "stop":** when motion is stopped, colour changes and fades of 150 ms or less still run (WCAG and Apple/Material treat these as safe). Recommended: allow.
    - **Panel and popovers opening from opacity 0:** H10 was written for site content, so a visitor never sees a blank section. The panel opening is a different case. Recommended: allow for the panel and popovers only; site content still never starts at opacity 0.
 
+
+## Answers (Yuval, 2026-12-06)
+
+1. Non-modal. 2. Yes, adjust the accent and show it live on /setup/. 3. WCAG 2.2 AA. 4. Yes to both: undo after "reset all", hide launcher for the session. 5. No custom launcher replacement. 6. Yes, a real working panel replaces the hero loop. 7. Split /setup/ into install and reference pages. 8. Hebrew `/setup.md` plus a machine-facing English file. 9. Move away from Rubik; Phase 4 shows three pairings. 10. IndexNow: yes. 11. Allow AI training crawlers. 12. wordpress.org plugin: later, after the redesign. 13. Avoid both "אנחנו" and first person; impersonal phrasing. 14. H1 becomes plural or neutral. 15. Replace gershayim used as quotes (choice of mark after NVDA listening). 16. Copy lint in `build:site`: yes. 17. Short fades (150 ms or less) and colour changes may run when motion is stopped; the panel and popovers may open from opacity 0; site content never starts at opacity 0.

@@ -12,10 +12,10 @@ Every phase checks its proposals against this page. "Hard" means the redesign ma
 | H4 | The widget never writes ARIA, roles or semantics onto the host page, and never offers a "screen reader mode" | README |
 | H5 | Everything is reversible with one reset | README |
 | H6 | No server, no account, no key, no data collection. Preferences stay in `localStorage` on the host origin | README |
-| H7 | The widget itself meets WCAG 2.1 AA: keyboard, focus trap, Escape, live announcements in Hebrew, 44 px targets, reduced motion | README |
+| H7 | The widget, launcher and site meet WCAG 2.2 AA: keyboard, non-modal panel (focus may leave; panel never obscures focus), Escape, live announcements in Hebrew, 44 px targets, reduced motion | README; raised to 2.2 and non-modal by Yuval 2026-12-06 |
 | H8 | Widget bundle size: the 17 KB gzip ceiling (today 16.23) may rise for the redesign, but every added KB must be justified in the decision log, and nothing is added that a cut could avoid | Yuval, 2026-12-06 |
 | H9 | Site loads nothing from third parties: strict CSP, self-hosted fonts, no analytics, no external images. The privacy page's no-collection claim depends on it | `site/_headers`, terms page |
-| H10 | Every site animation can be stopped three ways (OS setting, the on-page pause control, the widget's own motion control), and nothing starts at opacity 0 | 2026-10-10 decision |
+| H10 | Every site animation can be stopped three ways (OS setting, the on-page pause control, the widget's own motion control), and site content never starts at opacity 0. Fades of 150 ms or less and colour changes may still run when motion is stopped; the panel and popovers may open from opacity 0 | 2026-10-10 decision, clarified by Yuval 2026-12-06 |
 | H11 | Never invent testimonials, customer names, logos, statistics or awards | Redesign brief |
 | H12 | The panel's structure may be redesigned now, but no new panel ships until a Hebrew NVDA test has checked it | Yuval, 2026-12-06 |
 | H13 | Name stays שקוף. Launcher on host sites shows the accessibility figure. Domain stays `shakuf.yuvalrahamim.com`. Site is Hebrew plus one English page | Yuval, 2026-12-06 |

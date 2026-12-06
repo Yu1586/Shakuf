@@ -62,7 +62,7 @@ Surfaces: **P** panel · **L** launcher · **S** site · **I** install flow · *
 
 ## 6. Type and brand (B, S)
 
-42. **Hebrew face first in every stack;** total critical-path font weight at most 55 KB (today 65 KB). Rubik is now the gov.il typeface, which risks reading as a government service; the font choice is made from mockups in Phase 4.
+42. **Hebrew face first in every stack;** total critical-path font weight at most 55 KB (today 65 KB). Rubik is now the gov.il typeface, which risks reading as a government service; the site moves away from Rubik (Yuval, 2026-12-06); Phase 4 shows three pairings.
 43. **No italics in Hebrew, no negative tracking on Hebrew, no tracking on body or labels;** emphasis by weight. Hebrew body line-height 1.5–1.6, headings 1.05–1.2.
 44. **Left-to-right runs** (code, versions, URLs, phone numbers, "SI 5568") are isolated with `dir="ltr"` or `<bdi>` and never break mid-name.
 45. **The mark is designed at 16 px first** and shows "transparent" with a real knockout hole, not alpha, so it survives one-colour, forced-colors, print and dark. Three artworks only: colour, one-colour ink, one-colour white. (Today's pale segment measures 1.13:1 at favicon size and disappears.)
@@ -91,8 +91,10 @@ Surfaces: **P** panel · **L** launcher · **S** site · **I** install flow · *
 ## 9. Quality bar (all)
 
 61. **The Vercel Web Interface Guidelines are adopted as a QA checklist,** with Shakuf's constraints winning on conflicts (44 px targets, WCAG 2.x contrast, zoom never disabled).
-62. **WCAG 2.2 AA is the target** for panel, launcher and site (it is the current W3C Recommendation and the new EN 301 549 baseline; Israel's SI 5568 references an older version). **(decision: changes H7 from 2.1 to 2.2)**
+62. **WCAG 2.2 AA is the target** for panel, launcher and site (it is the current W3C Recommendation and the new EN 301 549 baseline; Israel's SI 5568 references an older version). **(decided 2026-12-06: H7 now 2.2)**
 63. **Zero layout shift:** CLS at most 0.1, metric-matched font fallbacks, tabular numbers, toggles never move the control under the pointer.
 64. **Shadow-root testing:** text-spacing, 200% zoom and 320 px checks run inside the shadow root, and a hostile-host test page (reset CSS, `color-scheme: only light`, dark background, 10 px root font) is part of every panel review.
 65. **Every page and every panel view is captured in light and dark at 1440 and 390** before it is called done.
 66. **Bundle:** one file while the widget stays under about 20 KB gzip; past that, a launcher file of at most 6 KB with the panel fetched on hover/focus and a shell painted within one frame of the click.
+
+Round-2 answers (2026-12-06) settle every item marked (decision) above; see the answers at the end of [questions-round-2.md](questions-round-2.md). Where a principle and an answer differ, the answer wins.

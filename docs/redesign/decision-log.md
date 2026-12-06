@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Round-2 answers (Yuval)
+
+Full list at the end of [questions-round-2.md](questions-round-2.md). What they change:
+
+- **Panel:** non-modal (no focus trap); target WCAG 2.2 AA (H7 updated); accent colours adjusted for contrast and shown live on /setup/; new: undo after "reset all" and hide-launcher-for-session; no custom launcher replacement (H13 stands).
+- **Site:** a real working panel replaces the hero loop; /setup/ splits into install and reference pages; Hebrew `/setup.md` plus a machine-facing English file; move away from Rubik.
+- **Search:** IndexNow yes; AI training crawlers allowed; wordpress.org plugin later.
+- **Copy:** impersonal voice (neither "אנחנו" nor first person); neutral/plural H1; proper quotation marks; copy lint in `build:site`.
+- **Motion:** H10 clarified: short fades and colour changes may run when stopped; panel and popovers may open from opacity 0; site content never does.
+
 ## 2026-12-06 · Phase 2 research done, at gate
 
 - **Decided by:** Claude (proposal); waits for Yuval's approval.
