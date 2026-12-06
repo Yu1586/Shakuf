@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 4 round 3 feedback: "still feels off and cheap"
+
+- **Said by:** Yuval, on the combined palette (turquoise light, near-black dark).
+- **Claude's read:** the page has drifted into a generic template (identical bordered cards, cramped hero with miniature mockups, gimmicky offset button shadows), the layers idea has faded, and the type is weak (single-weight Secular One, thin Assistant).
+- **Next:** a fresh senior designer builds three homepage variants in `directions/c-premium/` that keep every locked decision (logo, colours, layers idea, real-panel hero) and differ in typography, composition and how the layers appear, so Yuval can point at what feels premium.
+
 ## 2026-12-06 · Phase 4 round 3: colour picked
 
 - **Decided by:** Yuval: "I like the טורקיז רענן logo and its white theme, and נייר ועלה ירוק dark theme."
