@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 4 gate approved
+
+- **Decided by:** Yuval ("Looks right") on `directions/c-premium/v2-light.html`.
+- **Direction for the rebuild:** C "layers", homepage v2: Heebo variable, a ruled grid of thin lines instead of boxed cards, the hero as words plus the install line over a real-size sample site with the panel docked in its corner and a lens; site light only; turquoise and neutrals only; the logo as it is; the panel light and dark following the visitor's OS.
+- **Next:** Phase 5, the design system, built from that page.
+
 ## 2026-12-06 · Site light only, one colour
 
 - **Decided by:** Yuval: "Let's do one color. Keep it light." Clarified: the site has only a light theme; the widget panel still follows the visitor's OS (light or dark); turquoise is the only colour.
