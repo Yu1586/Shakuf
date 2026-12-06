@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-06 · Phase 1 gate approved, Phase 2 started
+
+- **Decided by:** Yuval ("yes, start phase 2").
+- **How Phase 2 runs:** 22 research agents, one per product or topic, all on public pages only (no sign-ups). Shared brief and an inspect tool (screenshots, light/dark, measured CSS) live in `research/` (gitignored). Products: Linear, Notion, Jira/Atlassian DS, Monday/Asana, ClickUp/Todoist/Google Tasks (Material 3), Stripe, Vercel/Geist, Raycast/Superhuman, Figma. Topics: global overlays, Israeli widgets, embedded-widget craft, install/onboarding flows, premium-vs-cheap rules, design systems and tokens, a11y standards, SEO, GEO, copy and voice, Hebrew/RTL, motion and dark mode, brand identity.
+- **Why the category agents:** Yuval does not know the competitors, so the widget agents capture their open panels for him to react to.
+
 ## 2026-12-06 · Round-1 answers (Yuval)
 
 Full answers under each question in [questions-round-1.md](questions-round-1.md). What they change:

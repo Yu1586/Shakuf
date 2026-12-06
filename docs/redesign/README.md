@@ -6,8 +6,8 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 
 | Phase | State |
 |---|---|
-| 1. Understand the product | Done: inventories, baseline, round-1 questions answered 2026-12-06. Waiting for Yuval's go to start Phase 2 |
-| 2. Research | Not started |
+| 1. Understand the product | Done 2026-12-06 |
+| 2. Research | In progress since 2026-12-06: 22 agents, briefs in `research/_BRIEF.md` (local), reports in `research/<slug>.md`; synthesis goes to `research-report.md` |
 | 3. Audit | Not started |
 | 4. Directions and mockups | Not started |
 | 5. Design system | Not started |
