@@ -2,6 +2,23 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 8 fixes
+
+Applied after the three Phase 8 test reports (`after/phase8/widget.md`, `site.md`, `constraints.md`, `copy-review.md`); the full list is `after/phase8/fixes.md` (local). Nothing was committed, bumped, published, deployed or sent to IndexNow.
+
+- **H7 blockers fixed in the widget.**
+  - Focus-cover no longer scrolls an element under a host's sticky header. It checks `scroll-padding-top` before the scroll and probes with `elementFromPoint` after it, undoing the scroll if a host bar is on top.
+  - The phone sheet closes whenever a page element takes focus.
+  - The hide toast closes when focus moves to the page. **design-system.md §7.13 is amended** to say so; it used to say focus moving away does not close it, which conflicted with H7.
+  - The phone sheet keeps a usable height on short screens.
+- **Sheet trade-off (decided by Claude within H7, Yuval may overturn).** Below about 550 px of height (400% zoom), "leave 250 px of page" yields to a floor of `min(100dvh − 16px, 300px)`, so the menu is always reachable. Below 400 px the menu's header and tabs scroll with it, as in 0.4.2. On those screens the page behind is mostly hidden while the menu is open; it returns when the menu closes. Documented in design-system.md §7.3.
+- **z-index option built** (principle 17, decided at the Phase 3 gate, never built until now): `data-z-index` / `mount({ zIndex })`, an integer from 0 to 2147483647, default 2147483000, with a console warning on a bad value. Documented on /setup/reference/, setup.md, setup.en.md, README and llms.txt. Size: 21.26 KB gzip after all Phase 8 widget changes (+0.51 KB over 20.75).
+- **Superseded: the Phase 3 "no iframe" rule for the hero demo.** The Phase 3 gate said the hero demo changes the whole page, with no container scope and no iframe. The 2026-12-07 scripted demo replaced it, so the rule no longer applies. The demo is an iframe with no `src` (its document is written by `home.js`), `inert` and `aria-hidden`. It changes only its own frame, and the real widget stays in the corner for the whole page. Recorded now because the 2026-12-07 entry reversed round-2 answer 6 without naming this rule.
+- **`/law/` stays a draft** until Yuval approves its wording. It has `noindex`. It is out of `sitemap.xml` (and the sitemap generator), and `scripts/indexnow.mjs` will not send it. Its FAQPage JSON-LD is removed. Each place carries a comment saying the step is reversed when Yuval removes "טיוטה". Internal links to it stay.
+- **Kept on purpose:** the widget's motion bridge (`html[data-motion]` → `.sk[data-motion=off]`) is a Phase 5 feature for host sites, not a leftover of the removed site pause button. Only the site's own dead `html[data-motion="paused"]` selector was removed.
+- **Unsourced legal text** in README, NOTICE and DISCLAIMER.md now uses only the verified facts, in the wordings proposed in `after/phase8/constraints.md`. The widget's `infoMissing` string is unchanged: Yuval decides it.
+- **Still open for Yuval:** `infoMissing`; the panel's em-dash aria-labels (N2) and the menu title against the glossary (N3); approving `/law/`; the NVDA test (H12, release gate); the version bump and changelog date at release.
+
 ## 2026-12-07 · Phase 7 accepted, Phase 8 started
 
 Yuval: "move to phase 8". The three Phase 7 questions (remove "טיוטה" from `/law/`, the widget's `infoMissing` legal sentence, the npm README and panel em-dash labels) were not answered; they stay open and go into the final report. `/law/` stays draft. Phase 8 scope: full tests of widget and site (including after the demo resize, forced colours / Windows contrast themes, reduced motion, keyboard, hostile hosts, phones), a check of every hard constraint H1–H14, the NVDA test as far as it can be run here (otherwise a script for Yuval), fixes for what fails, and the final report.

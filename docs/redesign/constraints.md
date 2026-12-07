@@ -13,9 +13,9 @@ Every phase checks its proposals against this page. "Hard" means the redesign ma
 | H5 | Everything is reversible with one reset | README |
 | H6 | No server, no account, no key, no data collection. Preferences stay in `localStorage` on the host origin | README |
 | H7 | The widget, launcher and site meet WCAG 2.2 AA: keyboard, non-modal panel (focus may leave; panel never obscures focus), Escape, live announcements in Hebrew, 44 px targets (widget and site), reduced motion | README; raised to 2.2, non-modal, 44 px on the site too: Yuval 2026-12-06 |
-| H8 | Widget bundle size: one file, at most about 22 KB gzip (today 16.23; was 17, then 20). Every added KB is justified in the decision log, and nothing is added that a cut could avoid. No lazy second file. A size spike comes before the Phase 6 panel rebuild | Yuval, 2026-12-06; raised to 22 on 2026-12-07 |
+| H8 | Widget bundle size: one file, at most about 22 KB gzip (0.4.2 was 16.23; 0.5 measures 21.26 after the Phase 8 fixes, 2026-12-07; the budget was 17, then 20). Every added KB is justified in the decision log, and nothing is added that a cut could avoid. No lazy second file. A size spike comes before the Phase 6 panel rebuild | Yuval, 2026-12-06; raised to 22 on 2026-12-07 |
 | H9 | Site loads nothing from third parties: strict CSP, self-hosted fonts, no analytics, no external images. The privacy page's no-collection claim depends on it | `site/_headers`, terms page |
-| H10 | Every site animation, including hover movement, can be stopped three ways (OS setting, the on-page pause control, the widget's own motion control), and site content never starts at opacity 0. Fades of 150 ms or less and colour changes may still run when motion is stopped; the panel and popovers may open from opacity 0 | 2026-10-10 decision, clarified by Yuval 2026-12-06 |
+| H10 | Every site animation, including hover movement, can be stopped three ways (OS setting, the animation's own pause control (today the homepage demo's button; the header pause was removed 2026-12-07), the widget's own motion control), and site content never starts at opacity 0. Fades of 150 ms or less and colour changes may still run when motion is stopped; the panel and popovers may open from opacity 0 | 2026-10-10 decision, clarified by Yuval 2026-12-06 |
 | H11 | Never invent testimonials, customer names, logos, statistics or awards | Redesign brief |
 | H12 | The panel's structure may be redesigned now, but no new panel ships until a Hebrew NVDA test has checked it | Yuval, 2026-12-06 |
 | H13 | Name stays שקוף. Launcher on host sites shows the accessibility figure. Domain stays `shakuf.yuvalrahamim.com`. Site is Hebrew plus one English page | Yuval, 2026-12-06 |
@@ -23,7 +23,7 @@ Every phase checks its proposals against this page. "Hard" means the redesign ma
 
 ## Earlier design decisions: all open since 2026-12-06
 
-Yuval reopened all of these on 2026-12-06. They are kept here as history and as one option among the directions, not as constraints. Dark theme is now required for site and panel (following the OS).
+Yuval reopened all of these on 2026-12-06. They are kept here as history and as one option among the directions, not as constraints. The site is light only (decided 2026-12-06, Phase 4 gate); the widget panel follows the OS, light or dark, and installers can force one with `data-theme`.
 
 | # | Decision | When |
 |---|---|---|

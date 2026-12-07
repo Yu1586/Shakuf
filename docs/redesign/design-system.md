@@ -72,7 +72,7 @@
 - **Header:**
   - 84 px (72 px at 820 px and below);
   - two nav links;
-  - the "תפריט נגישות" and pause buttons;
+  - the "תפריט נגישות" button (the pause button was removed on 2026-12-07);
   - a phone menu at 820 px and below.
 - **Footer:**
   - one sand card;
@@ -470,8 +470,9 @@ The measurement found one real overflow, the /setup/ result box, which now stack
 - Everything else is flat.
 
 **z-index.**
-- Site: `--z-stage-lens` 2, `--z-stage-panel` 3, `--z-header` 30, `--z-menu` 31, `--z-skip` 100.
-- Widget host: 2147483000, as today.
+- Site: `--z-header` 30, `--z-menu` 31, `--z-skip` 100.
+- Widget host: 2147483000 by default. Installers can set it with `data-z-index` / `mount({ zIndex })`, an integer from 0 to 2147483647 (principle 17; built in Phase 8).
+- *Historical:* `--z-stage-lens` and `--z-stage-panel` were for the Phase 4 lens hero, removed on 2026-12-07.
 
 **Focus (F19).**
 - **Site.** A 3 px `--focus` ring at a 2 px offset. It is distinct from the turquoise controls because of its offset: the 2 px of page colour between the ring and the control, not its hue. Hue alone would not separate it for colour-blind visitors.
@@ -679,14 +680,16 @@ Logical placements and the switch's knob direction resolve against `.sk[dir]`. `
 | Layout | When | Shape | What scrolls |
 |---|---|---|---|
 | Pinned card | `data-fit=pin`: wider than 480 and the card can be ≥ 580 px tall (`min(720, innerHeight − 2·offset − 68) ≥ 580`; 1280×720 at offset 20 qualifies) | 380 px card beside the launcher, at most `min(720px, 100vh − 2·offset − 68px)` | the body, at least 160 px. If an open chip list still pushes past the cap, the whole card scrolls |
-| Scrolling card (the default; no JavaScript needed) | everything else wider than 480: 1280×621, any 200 px offset, 200% zoom | the same card | **the whole card**. Header (64) and tabs (60) stay stuck, and `scroll-padding-block: 124px` keeps a focused control clear of them |
-| Bottom sheet | 480 wide or less, at any position value | full width, top radius 20, at most `min(70dvh, 100dvh − 250px)` (vh fallback first) | the whole card, as above |
+| Scrolling card (the default; no JavaScript needed) | everything else wider than 480: 1280×621, any 200 px offset, 200% zoom | the same card | **the whole card**. Header (64) and tabs (60) stay stuck (except on a phone sheet under 400 px tall, see Short screens), and `scroll-padding-block: 124px` keeps a focused control clear of them |
+| Bottom sheet | 480 wide or less, at any position value | full width, top radius 20, at most `max(min(70dvh, 100dvh − 250px), min(100dvh − 16px, 300px))` (vh fallback first) | the whole card, as above |
 | Short and wide | 560 tall or less and wider than 480: 640×360, 844×390, 568×320, 1280×720 at 200% | a full-height card (12 px top and bottom) beside the launcher, inline offset `offset + 68`, never over it | the whole card |
 
 - The widget recomputes `data-fit` on resize, with one passive listener.
 - **Measured.** `_sheet.mjs` ran 124 cases: 10 viewports × 5 variants, the 72 placements, and 2 closed-panel cases. The 10 viewports are 390×844, 360×640, 320×568, 640×360, 844×390, 568×320, 1280×720, 1280×621, 1440×900 and 1920×1080. The 5 variants are text, 8 changes with the chips open, nav, info, and dark.
   - Result: **0 problems.** Every button, link and the disclaimer scroll fully into view, uncovered.
   - Phones keep at least 250 px of page; the 390×844 sheet keeps 253.
+  - **Short screens (amended 2026-12-07, Phase 8, widget B1 / site B3).** Below about 550 px of height (400% zoom gives 320×256, 360×225, 342×192, 480×270 or 320×180), "leave 250 px of page" would shrink the sheet to 0–20 px and make every setting unreachable. There the floor wins: the sheet is `min(100dvh − 16px, 300px)` tall, so the menu is always reachable and scrolls inside itself. **Trade-off:** on those screens little or no page shows behind the sheet while it is open. The page comes back when the sheet closes (סגירה, Escape, or focus moving to the page). Below 400 px of height the header and tabs also stop sticking and scroll with the card (`scroll-padding-block: 8px`), so a row is never hidden under 124 px of sticky head.
+  - **Focus leaving the sheet.** Any page element taking focus closes the sheet, including focus that wraps through the browser's UI (Phase 8, site B2).
   - The pinned body is 172 px at 1280×720 and 280 at 1440×900, never under 160.
   - The minimum font is 15 px.
 - **The disclaimer is never pinned at the cost of reach.** In the pinned card it is in the pinned footer. In the other three layouts it is at the end of the scroll, always present (H2) and always reachable. Rev 1's "about 45 px" was wrong: the footer is 165–186 px.
@@ -757,7 +760,8 @@ Logical placements and the switch's knob direction resolve against `.sk[dir]`. `
 - **Closing:**
   - It has no timer. "ביטול" brings the launcher back and announces "הכפתור מוצג שוב."
   - Escape closes it.
-  - So does a **pointerdown outside the toast**: anywhere on the page outside the widget host. Focus moving away does not close it.
+  - So does a **pointerdown outside the toast**: anywhere on the page outside the widget host.
+  - So does **focus moving to the page** (a `focusin` outside the widget host). The button stays hidden. *Amended 2026-12-07 (Phase 8, widget B2):* this used to say "focus moving away does not close it", which let the toast sit over the focused page element and broke H7 and WCAG 2.4.11.
 - **Storage and precedence (F13):**
   - The key is `sessionStorage['shakuf:hidden:v1'] = '1'`, next to today's `localStorage['shakuf:prefs:v1']`.
   - It clears when the tab's session ends, or on "ביטול".

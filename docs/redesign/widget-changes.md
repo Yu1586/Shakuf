@@ -65,7 +65,8 @@ disclaimer and attribution text; printing never shows the widget.
 - "הסתרת הכפתור" (Hide the button), new:
   - it hides the launcher until the tab is closed;
   - a toast appears where the launcher was, with "ביטול" (Undo);
-  - the toast closes on Undo, on Escape, or on a press outside the widget.
+  - the toast closes on Undo, on Escape, on a press outside the widget, or when
+    focus moves to the page (Phase 8). Closing it keeps the button hidden.
 
 ### Focus and keyboard
 - The panel is non-modal: Tab can leave it while it is open. It is a
@@ -100,7 +101,17 @@ disclaimer and attribution text; printing never shows the widget.
   3. fold the card to its header;
   4. if the header still covers the element, hide the card until focus comes
      back.
-- On a phone, focus leaving the bottom sheet for the page closes it.
+- On a phone, any page element taking focus closes the bottom sheet, including
+  focus that wraps through the browser's own UI (Phase 8).
+- Focus-cover never scrolls a page element above the page's
+  `scroll-padding-top`, or under a host's fixed or sticky bar (checked with
+  `elementFromPoint` after the scroll); it flips the card instead. Its own
+  scroll is instant, even on a smooth-scrolling host, and an element that takes
+  focus off screen is checked again once the browser's scroll to it settles
+  (Phase 8).
+- When the "באתר" tab has nothing focusable (no statement link, phone or email
+  set), its tab panel is a Tab stop, so the missing-details notice is reached in
+  focus mode (Phase 8).
 
 ### Screen-reader announcements
 - The format changed from "label — value" to "label: value". For example,
@@ -115,9 +126,12 @@ disclaimer and attribution text; printing never shows the widget.
 - Announcements wait for 250 ms without another press, so a burst of presses is
   announced once, with its last state. Before, the delay was one animation
   frame.
-- The live region is still in the light DOM, still `role="status"`. It is now
-  created when the first message is spoken, 250 ms after the press, not at the
-  press itself.
+- The live region is still in the light DOM, still `role="status"`. It is
+  created, empty, at the visitor's first change, and filled 250 ms later, so it
+  is in the accessibility tree before its first message (Phase 8; nothing is
+  created on load).
+- The navigation counts use the singular for one: "כותרת אחת בעמוד", "1 heading
+  on this page" (Phase 8). An open list is refilled when the menu reopens.
 
 ### Text
 - The missing-details notice is impersonal: "פרטי הצהרת הנגישות ורכז הנגישות לא
@@ -155,8 +169,26 @@ disclaimer and attribution text; printing never shows the widget.
     `visibility: visible` inline, all `!important` (Q15), so page CSS can no
     longer hide the widget;
   - to hide it, use `data-hidden` or `hide()`;
-  - `position: fixed` and the z-index are unchanged, and still not
+  - `position: fixed` is unchanged, and neither it nor the z-index is
     `!important`.
+- **`data-z-index` / `zIndex`** (new, Phase 8; principle 17, decided at the
+  Phase 3 gate):
+  - the stacking level of `#shakuf-root` (launcher, card and toast), and in
+    inline mode of the `#shakuf-ruler` host; the inline panel stays in the flow;
+  - default 2147483000, as before;
+  - an integer from 0 to 2147483647, written inline on the host;
+  - anything else is ignored with `[shakuf] z-index ignored: <value>`;
+  - use: lower it so the site's own dialogs or cookie banner sit above the
+    widget.
+- **Phone sheet height on short screens** (Phase 8): the sheet is at most
+  `max(min(70dvh, 100dvh − 250px), min(100dvh − 16px, 300px))`. On screens
+  under about 550 px tall (400% zoom) the floor wins over "leave 250 px of
+  page", so the menu is always reachable; below 400 px the header and tabs
+  scroll with the sheet. See design-system.md §7.3.
+- **Card width** (Phase 8): `min(380px, 100vw − inline offset − 16px)`, so an
+  offset over 100 px no longer pushes the card off a 481–580 px screen.
+- **Panel header** is a `div`, not `<header>` (Phase 8), so the page gets no
+  second `banner` landmark.
 - **CSS custom properties moved**:
   - `--accent` and `--accent-fg` are gone from `#shakuf-root`;
   - the launcher colour is now `--sk-launch` / `--sk-launch-fg` on the `.sk`
@@ -178,13 +210,16 @@ disclaimer and attribution text; printing never shows the widget.
     and others) no longer matches.
 - **Browser floor**: Safari 14.1, Chrome 88, Firefox 85. The panel CSS is built
   for those targets with lightningcss (a new devDependency, build time only).
-- **Size**: `dist/shakuf.js` is 20.77 KB gzip (18.37 KB brotli), inline mode
-  included; it cost 0.52 KB gzip over the rebuild's 20.25 KB. 0.4.2 measured
+- **Size**: `dist/shakuf.js` is 21.26 KB gzip (18.77 KB brotli), measured on
+  2026-12-07 after the Phase 8 fixes (focus-cover, sheet floor, toast, z-index,
+  tab stop, singular counts), which cost 0.51 KB over the Phase 7 build's
+  20.75 KB. Inline mode cost 0.52 KB gzip over the rebuild's 20.25 KB. 0.4.2 measured
   16,617 bytes gzip and 14,666 brotli (`spike/REPORT.md`). The budget is now 22 KB (decision log, H8). It is still one file:
   the build fails if `dist/` has a `.css` file.
 - **Type** `WidgetConfig` gains `theme: 'light' | 'dark' | 'auto' | null` and
-  `inline: Element | string | null`. `normalizeConfig({})` includes
-  `theme: null` and `inline: null`.
+  `inline: Element | string | null`, and in Phase 8 `zIndex: number`.
+  `normalizeConfig({})` includes `theme: null`, `inline: null` and
+  `zIndex: 2147483000`.
 - **Inline mode** (new): `data-inline="<css selector>"` on the script tag, or
   `mount({ inline: Element | selector })`.
   - The panel renders inside the target, in the page flow (`#shakuf-root` is
