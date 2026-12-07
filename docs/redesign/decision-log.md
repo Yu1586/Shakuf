@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 6 accepted, Phase 7 started
+
+- **Decided by:** Yuval ("move to phase 7") after the smaller hero demo.
+- **Phase 6 result:** widget 0.5 (20.77 KB, 373 tests, inline mode) and every site page rebuilt to the simple p1 design: Secular One headings, Noto Sans Hebrew body, short confident tone, a scripted pointer demo on a pharmacy sample with its own pause, no header pause, corner launcher on every page.
+- **Phase 7 scope:** copy on every page and in the widget strings under the copy rules and tone B, a glossary, the copy lint wired into `build:site`, the share image redrawn, titles and descriptions, structured data, IndexNow, `llms.txt` and the setup files, and answer-ready wording for the legal question. `/law/` stays marked draft until Yuval approves its wording.
+
 ## 2026-12-07 · Homepage hero becomes a scripted demo; header pause removed
 
 - **Said by:** Yuval: removed the hero's "משנה תצוגה. לא מתקן אתר." link; "remove עצירת תנועה button"; then "make the תפריט נגישות menu not actually working but just a demo, like a live demo of a website with a mouse interacting with it like an actual user", and replace the ceramics-class sample with "something more realistic and everyday".
