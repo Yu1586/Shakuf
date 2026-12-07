@@ -10,8 +10,8 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 | 2. Research | Approved 2026-12-06 (round-2 answers recorded). Was at gate since 2026-12-06: 22 reports and a gallery in `research/` (local only), two independent checks (`research/_verification.md`, `research/_source-audit.md`), adopted principles in [principles.md](principles.md), open questions in [questions-round-2.md](questions-round-2.md) |
 | 3. Audit | Approved 2026-12-06 (gate answers in the decision log).: 198 findings (14 S1, 60 S2) from nine agents, verified by two more; summary and gate decisions in [audit-summary.md](audit-summary.md); full reports in `audit/` (local) |
 | 4. Directions and mockups | Approved 2026-12-06: C chosen and refined over three rounds; homepage v2 picked (Heebo, ruled grid, docked panel with lens), site light only, turquoise only. Summary in [directions.md](directions.md) and the decision log; mockups local in `directions/` |
-| 5. Design system | In progress: [design-system.md](design-system.md) |
-| 6. Rebuild | Not started |
+| 5. Design system | Approved 2026-12-07: [design-system.md](design-system.md) |
+| 6. Rebuild | In progress: size spike and characterisation tests first |
 | 7. Copy, SEO, GEO | Not started |
 | 8. Test | Not started |
 

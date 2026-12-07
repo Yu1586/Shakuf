@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 5 gate approved
+
+- **Decided by:** Yuval ("Go"), after the specimen screenshots.
+- **Approved:** [design-system.md](design-system.md) with the 2026-12-07 answers.
+- **Next:** Phase 6 rebuild on `redesign/phase-1`, in this order: a bundle size spike and characterisation tests of today's widget first, then the widget, then the site. Nothing is published or deployed.
+
 ## 2026-12-07 · Phase 5 open questions answered
 
 - **Decided by:** Yuval, on the questions in [design-system.md](design-system.md) §11 after the independent review (28 findings, all fixed).
