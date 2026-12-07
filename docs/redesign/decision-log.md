@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Hero: add an inline mode to the widget
+
+- **Decided by:** Yuval, choosing "Add an inline mode to the widget" over keeping a card that opens the corner panel, or opening the panel on load.
+- **Why it came up:** the panel is fixed to the screen corner, so the real widget could not sit docked in the hero's sample site as on the approved v2 page.
+- **What it means:** a new widget option renders the panel inside a container the installer names, open and non-modal, with every setting still changing the whole page. It adds bytes to every install (must stay under 22 KB) and is a new installer-facing option to document.
+
 ## 2026-12-07 · Size spike: the redesigned widget fits
 
 - **Measured:** a throwaway build with every decided feature is 20,677 B gzip (20.19 KB), against 16,617 today and the 22 KB limit (H8). Three safe savings bring it to 20,161 B. Production hardening is estimated at +150 to +400 B. Report in `spike/REPORT.md` (local).
