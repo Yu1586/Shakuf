@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Bytes logged (H8)
+
+Widget size per step: spike 20.19 KB; Phase 6 rebuild 20.25 KB; plus inline mode 20.77 KB (+0.52 KB, includes the motion bridge, whose own cost the spike measured at 47 B gzip); Phase 7 strings 20.75 KB (−0.02 KB); Phase 8 fixes 21.26 KB (+0.51 KB: focus-cover for sticky headers, the phone sheet closing on page focus, the short-screen floor, the toast closing on page focus, `data-z-index`, the early live region). 0.74 KB left under 22 KB.
+
 ## 2026-12-07 · Phase 8 fixes
 
 Applied after the three Phase 8 test reports (`after/phase8/widget.md`, `site.md`, `constraints.md`, `copy-review.md`); the full list is `after/phase8/fixes.md` (local). Nothing was committed, bumped, published, deployed or sent to IndexNow.
