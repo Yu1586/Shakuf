@@ -216,24 +216,50 @@ strong, b { font-weight: var(--w-semibold); }
 
 .stage { margin-block-start: clamp(44px, 5vw, 72px); padding: clamp(16px, 2.6vw, 36px); background: var(--accent-soft); border-radius: var(--r-5); }
 .stage-cap { display: flex; align-items: center; gap: var(--s-3); margin: 2px 6px var(--s-5); font-family: var(--f-ui); font-size: var(--t-1); color: var(--accent-text); }
-.doodle { inline-size: 64px; block-size: 34px; flex: none; }
-.doodle path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.stage-in { display: grid; grid-template-columns: 1fr 380px; gap: clamp(16px, 2vw, 28px); align-items: start; }
-.dock { block-size: 560px; border-radius: var(--r-3); }
-.dock-off { margin: 0; padding: var(--s-5); border-radius: var(--r-3); background: var(--bg); font-size: var(--t-1); color: var(--fg-muted); }
 
-/* the sample site: someone else's plain site, decorative and hidden from assistive tech, in its own system font and
-   colours (not site UI). Its sizes are in rem so the widget's text-size choices reach it too. */
-.sample { position: relative; min-block-size: 560px; padding: 28px 36px 36px; background: #FFFFFF; border-radius: var(--r-4); box-shadow: var(--e-card); font-family: Arial, "Segoe UI", sans-serif; font-size: 1.0625rem; line-height: 1.6; color: #2A2A2A; overflow: hidden; }
-.s-bar { display: flex; gap: 22px; align-items: baseline; padding-block-end: 22px; margin-block-end: 36px; border-block-end: 1px solid #EEEEEE; font-size: 0.9375rem; color: #616161; }
-.s-bar b { margin-inline-end: auto; font-size: 1.125rem; color: #2A2A2A; font-weight: 700; }
-.s-h { font-size: 1.875rem; font-weight: 700; line-height: 1.2; margin-block-end: 14px; max-inline-size: 15ch; }
-.sample p { max-inline-size: 30ch; }
-.s-a { color: #7A4B2A; text-decoration: underline; }
-.s-hours { margin-block-start: 18px; font-size: 0.9375rem; color: #555555; }
-.s-hours b { font-weight: 700; }
-.s-btn { display: inline-block; margin-block-start: 24px; padding: 10px 22px; border-radius: 8px; background: #7A4B2A; color: #FFFFFF; font-size: 0.9375rem; }
-.s-img { position: absolute; inset-inline-end: 36px; inset-block: 110px 36px; inline-size: 34%; border-radius: 18px; background: radial-gradient(circle at 40% 35%, #E9D5C2 0 22%, transparent 23%), linear-gradient(160deg, #F2E6DA, #DCC3AA); }
+/* ---- The hero demo (home.js): a still sample site without JavaScript; with it, a looping scripted demo of the real
+   widget inside a same-origin iframe. The sample is someone else's everyday site (a neighbourhood pharmacy), in its own
+   system font and colours, never site UI. Inside the frame it is the whole page, so the real widget's text size and
+   contrast act on it exactly as on any installer's site. */
+.demo-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-block-end: var(--s-5); }
+.demo .stage-cap { margin: 0; }
+.demo-tag { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--bg); }
+.demo-toggle { background: var(--bg); }
+.demo-toggle:hover { background: var(--accent-soft-2); }
+.demo-toggle .i-play, .demo[data-state="playing"] .demo-toggle .i-stop { display: block; }
+.demo-toggle .i-stop, .demo[data-state="playing"] .demo-toggle .i-play { display: none; }
+.demo-frame { position: relative; block-size: 560px; border-radius: var(--r-4); overflow: hidden; background: #FFFFFF; box-shadow: var(--e-card); }
+.demo-iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+@media (max-width: 820px) { .demo-frame { block-size: 600px; } }
+
+/* inside the frame */
+html.demo-doc, html.demo-doc body { background: #FFFFFF; }
+html.demo-doc body { display: block; min-block-size: 0; margin: 0; overflow: hidden; }
+.demo-ptr { position: fixed; inset-block-start: 0; left: 0; z-index: 2147483647; inline-size: 26px; block-size: 30px; margin: -2px 0 0 -3px; pointer-events: none; }
+.demo-ptr svg { display: block; inline-size: 100%; block-size: 100%; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
+.demo-ripple { position: fixed; inset-block-start: -20px; left: -20px; z-index: 2147483646; inline-size: 40px; block-size: 40px; border-radius: 50%; border: 3px solid #007C80; pointer-events: none; }
+
+/* the sample site */
+.ps { block-size: 100%; min-block-size: 560px; background: #FFFFFF; color: #1E2622; font: 400 16px/1.6 "Segoe UI", Arial, sans-serif; text-align: right; }
+.ps p { margin: 0; }
+.ps-head { display: flex; align-items: center; gap: 28px; padding: 18px 36px; border-block-end: 1px solid #E6ECE8; }
+.ps-logo { display: inline-flex; align-items: center; gap: 10px; margin-inline-end: auto; font-size: 19px; font-weight: 700; color: #1E6B45; }
+.ps-mark { inline-size: 26px; block-size: 26px; border-radius: 7px; background: #1E6B45; box-shadow: inset 0 0 0 7px #1E6B45, inset 0 0 0 9px #FFFFFF; }
+.ps-nav { display: flex; gap: 24px; font-size: 15px; color: #3D4A44; }
+.ps-main { display: grid; grid-template-columns: 1fr 260px; gap: 36px; padding: 36px; }
+.ps-kicker { font-size: 14px; font-weight: 700; color: #1E6B45; }
+.ps-h { margin-block: 4px 10px !important; font-size: 30px; font-weight: 700; line-height: 1.2; }
+.ps-p { color: #3D4A44; }
+.ps-a { color: #1A5FB4; text-decoration: underline; }
+.ps-form { display: grid; gap: 14px; max-inline-size: 360px; margin-block-start: 22px; }
+.ps-field { display: grid; gap: 4px; }
+.ps-label { font-size: 14px; font-weight: 600; }
+.ps-input { display: block; min-block-size: 42px; padding: 8px 12px; border: 1px solid #8A968F; border-radius: 8px; background: #FFFFFF; color: #3D4A44; }
+.ps-btn { justify-self: start; padding: 10px 22px; border-radius: 8px; background: #1E6B45; color: #FFFFFF; font-weight: 700; }
+.ps-card { align-self: start; padding: 20px 22px; border-radius: 14px; background: #F1F6F3; color: #3D4A44; }
+.ps-card-h { margin-block-end: 6px !important; font-weight: 700; color: #1E2622; }
+.ps-card .ps-p { margin-block-start: 10px; }
+@media (max-width: 820px) { .ps-main { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; } .ps-head { padding: 16px 20px; } .ps-nav { display: none; } .ps-h { font-size: 26px; } }
 
 .does, .limits, .install { padding-block: 0 var(--sec); }
 .does h2, .install h2, .limits h2 { font-size: var(--t-5); }
@@ -261,15 +287,8 @@ strong, b { font-weight: var(--w-semibold); }
 .code-row .snip code { font-size: 0.9375rem; }
 .code-note { margin-block: 14px var(--s-8); font-size: var(--t-1); color: var(--fg-muted); }
 
-@media (max-width: 1100px) { .stage-in { grid-template-columns: 1fr 340px; } .feats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .feats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 820px) {
-  .stage-in { grid-template-columns: 1fr; }
-  .sample { min-block-size: 0; padding: 20px 22px 24px; }
-  .s-bar span, .s-img, .s-hours, .s-btn { display: none; }
-  .s-bar { margin-block-end: 20px; padding-block-end: 14px; }
-  .s-h { font-size: 1.5rem; }
-  .dock { block-size: 500px; }
-  .doodle { display: none; }
   .limits-in { grid-template-columns: 1fr; }
   .h-steps { grid-template-columns: 1fr; gap: var(--s-7); }
   .does-note { border-radius: var(--r-3); }
