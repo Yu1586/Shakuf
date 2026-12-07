@@ -216,7 +216,6 @@ strong, b { font-weight: var(--w-semibold); }
 .lead { font-size: var(--t-4); line-height: var(--lh-lead); color: var(--fg-muted); max-inline-size: var(--measure-lead); }
 .hero .lead { margin-block-start: var(--s-7); max-inline-size: 48ch; }
 .hero .ctas { gap: var(--s-4) var(--s-7); margin-block-start: var(--s-8); }
-.quiet { display: inline-flex; align-items: center; min-block-size: 48px; font-size: var(--t-1); color: var(--fg-muted); }
 
 .stage { margin-block-start: clamp(44px, 5vw, 72px); padding: clamp(16px, 2.6vw, 36px); background: var(--accent-soft); border-radius: var(--r-5); }
 .stage-cap { display: flex; align-items: center; gap: var(--s-3); margin: 2px 6px var(--s-5); font-family: var(--f-ui); font-size: var(--t-1); color: var(--accent-text); }
