@@ -16,24 +16,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הצהרת נגישות · שקוף</title>
-<meta name="description" content="הצהרת הנגישות של אתר שקוף: מה בנוי באתר, איך הוא נבדק, מה המגבלות הידועות, ואיך מדווחים על בעיית נגישות.">
+<meta name="description" content="הצהרת הנגישות של אתר שקוף: מה בנוי בו, איך הוא נבדק, מה המגבלות הידועות, ואיך מדווחים על בעיה.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/accessibility/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/accessibility/">
 <meta property="og:title" content="הצהרת נגישות · שקוף">
-<meta property="og:description" content="הצהרת הנגישות של אתר שקוף: מה בנוי באתר, איך הוא נבדק, מה המגבלות הידועות, ואיך מדווחים על בעיית נגישות.">
+<meta property="og:description" content="הצהרת הנגישות של אתר שקוף: מה בנוי בו, איך הוא נבדק, מה המגבלות הידועות, ואיך מדווחים על בעיה.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://shakuf.yuvalrahamim.com/accessibility/#webpage",
-  "name": "הצהרת נגישות",
-  "url": "https://shakuf.yuvalrahamim.com/accessibility/",
-  "inLanguage": "he",
-  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" },
-  "dateModified": "2026-12-07"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://shakuf.yuvalrahamim.com/accessibility/#webpage",
+      "name": "הצהרת נגישות",
+      "url": "https://shakuf.yuvalrahamim.com/accessibility/",
+      "inLanguage": "he",
+      "isPartOf": {
+        "@id": "https://shakuf.yuvalrahamim.com/#website"
+      },
+      "dateModified": "2026-12-07"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shakuf.yuvalrahamim.com/accessibility/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "שקוף",
+          "item": "https://shakuf.yuvalrahamim.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "הצהרת נגישות",
+          "item": "https://shakuf.yuvalrahamim.com/accessibility/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
@@ -45,7 +69,7 @@
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: האתר שלכם. התצוגה שלהם. תוסף נגישות חינמי בקוד פתוח.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
@@ -61,7 +85,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <label for="nav-open" class="hbtn menu-btn">ניווט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -81,7 +105,7 @@
   <div class="cells c-7-5">
     <div>
       <h1 class="display">הצהרת נגישות</h1>
-      <p class="lead">ההצהרה של <strong>האתר הזה</strong>, shakuf.yuvalrahamim.com. הגעתם מחלונית שקוף באתר אחר? ההצהרה שלו נמצאת אצל בעלי אותו אתר.</p>
+      <p class="lead">ההצהרה של <strong>האתר הזה</strong>, shakuf.yuvalrahamim.com. הגעתם מתפריט הנגישות של שקוף באתר אחר? ההצהרה שלו נמצאת אצל בעלי אותו אתר.</p>
     </div>
     <div>
       <p class="meta">עדכון אחרון: 7 בדצמבר 2026</p>
@@ -106,7 +130,7 @@
     <li>קישור דילוג לתוכן בראש כל עמוד.</li>
     <li>סימון מיקוד גלוי, מסגרת בעובי 3 פיקסלים, לכל רכיב שאפשר להגיע אליו במקלדת.</li>
     <li>הכותרת העליונה נצמדת לראש המסך, ולעמוד יש ריווח גלילה, כדי שרכיב שמקבל מיקוד לא יוסתר מתחתיה.</li>
-    <li>תפריט הטלפון נסגר במקש <kbd>Escape</kbd>, וגם כשהמיקוד יוצא ממנו.</li>
+    <li>הניווט בטלפון נסגר במקש <kbd>Escape</kbd>, וגם כשהמיקוד יוצא ממנו.</li>
     <li>בעמוד הבית יש הדגמה של תפריט הנגישות, שבה סמן עכבר עובר בין ההגדרות. יש לה כפתור עצירה משלה, והיא לא מתחילה מעצמה כשמערכת ההפעלה מבקשת להפחית תנועה או כשהתנועה נעצרת בתוסף שקוף. כשההדגמה לא נראית על המסך, היא נעצרת. תפריט הנגישות עצמו נפתח בתנועה קצרה, שנעצרת באותן הגדרות.</li>
     <li>שום תוכן לא מתחיל כבלתי נראה ומחכה לאנימציה כדי להופיע.</li>
     <li>כפתורים וקישורים בגודל 44 על 44 פיקסלים לפחות, חוץ מקישורים בתוך טקסט רציף.</li>
@@ -123,7 +147,7 @@
 <section class="row" aria-labelledby="limits-h"><div class="wrap"><div class="doc">
   <h2 id="limits-h">מגבלות ידועות</h2>
   <ul>
-    <li>האתר טוען את גרסה <span class="ltr">0.4.2</span> של התוסף שקוף. החלונית שלה מודאלית: כל עוד היא פתוחה, המיקוד נשאר בתוכה. חלונית חדשה, לא מודאלית, נמצאת בבנייה ותחליף אותה כשתשוחרר.</li>
+    <li>האתר טוען את גרסה <span class="ltr">0.5</span> של שקוף. תפריט הנגישות שלה לא מודאלי: המיקוד יכול לצאת ממנו אל העמוד. הוא עוד לא נבדק עם קורא מסך עברי.</li>
     <li>קטעי קוד ומונחים באנגלית בתוך הטקסט העברי לא כולם מסומנים בשפה (במאפיין <code>lang</code>). קטעי הקוד מבודדים בכיוון משמאל לימין.</li>
     <li>האתר והתוסף טרם נבדקו עם קוראי מסך, וגם לא על ידי אנשים שעובדים עם קורא מסך ביום-יום. בדיקה כזו מתוכננת.</li>
     <li>לאתר יש תצוגה בהירה בלבד, בלי מצב כהה.</li>
@@ -137,7 +161,7 @@
 
 <section class="row" aria-labelledby="widget-h"><div class="wrap"><div class="doc">
   <h2 id="widget-h">התוסף באתר הזה</h2>
-  <p>תפריט הנגישות באתר הוא שקוף עצמו. בעמוד הבית הוא מוצג פתוח בתוך האתר לדוגמה, ובשאר העמודים הוא נפתח מהכפתור הצף בפינת המסך. בכל העמודים אפשר להגיע אליו גם מכפתור ”תפריט נגישות” בכותרת העליונה. התפריט מאפשר להתאים את התצוגה באתר, אבל הוא לא חלק מהנגשת האתר ולא מחליף אותה. הבדיקות שלמעלה רצו כשהוא מותקן, אבל הנגישות של האתר לא נשענת עליו.</p>
+  <p>תפריט הנגישות באתר הוא שקוף עצמו. בכל העמודים הוא נפתח מכפתור הנגישות בפינת המסך, וגם מכפתור ”תפריט נגישות” בכותרת העליונה. ההדגמה בעמוד הבית מריצה עותק שלו בתוך מסגרת, שאי אפשר להפעיל. התפריט מאפשר להתאים את התצוגה באתר, אבל הוא לא חלק מהנגשת האתר ולא מחליף אותה. הבדיקות שלמעלה רצו כשהוא מותקן, אבל הנגישות של האתר לא נשענת עליו.</p>
 </div></div></section>
 
 </main>
@@ -147,12 +171,12 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/setup/reference/">כל האפשרויות</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/disclaimer/">הבהרה</a></li>

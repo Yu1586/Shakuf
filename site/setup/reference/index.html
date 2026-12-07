@@ -2,37 +2,73 @@
 <html lang="he" dir="rtl">
 <!--
   /setup/reference/: everything that is not needed for a first install, moved
-  off /setup/ (Phase 6). Describes 0.4.2, the version the unversioned CDN URL
-  serves today; behaviour that arrives with the rebuild is marked "מגרסה 0.5"
-  and never described as current. Facts checked against site/shakuf.js (0.4.2)
-  and packages/core/src (0.5 work in progress) on 2026-12-07. setup.js on
+  off /setup/ (Phase 6). Describes 0.5, written for the day it is on npm (the
+  site deploys only after the release); behaviour new in 0.5 is marked
+  "מגרסה 0.5" for sites still pinned to 0.4. Facts checked against
+  packages/core/src on 2026-12-07. setup.js on
   /setup/ forwards old fragments (#selfhost, #motion-css, #csp, ...) here, so
   keep those ids.
 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>כל ההגדרות של שקוף: מאפיינים, API, ‏CSP ואירוח עצמי · שקוף</title>
-<meta name="description" content="כל מאפייני התג של תוסף הנגישות שקוף, שליטה מתוך קוד, Content-Security-Policy, פרטיות, נעיצת גרסה ואירוח עצמי.">
+<title>כל האפשרויות של שקוף: מאפיינים, API, ‏CSP ואירוח עצמי</title>
+<meta name="description" content="כל מאפייני התג של שקוף ושליטה מתוך קוד: ערכת צבעים, תפריט מוטמע, Content-Security-Policy, פרטיות, נעיצת גרסה ואירוח עצמי. משנה תצוגה בלבד.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/setup/reference/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/setup/reference/">
-<meta property="og:title" content="כל ההגדרות של שקוף · שקוף">
-<meta property="og:description" content="מאפייני התג, שליטה מתוך קוד, CSP, פרטיות, נעיצת גרסה ואירוח עצמי.">
+<meta property="og:title" content="כל האפשרויות של שקוף: מאפיינים, API, ‏CSP ואירוח עצמי">
+<meta property="og:description" content="כל מאפייני התג של שקוף ושליטה מתוך קוד: ערכת צבעים, תפריט מוטמע, Content-Security-Policy, פרטיות, נעיצת גרסה ואירוח עצמי. משנה תצוגה בלבד.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": "https://shakuf.yuvalrahamim.com/setup/reference/#article",
-  "headline": "כל ההגדרות של שקוף",
-  "inLanguage": "he",
-  "url": "https://shakuf.yuvalrahamim.com/setup/reference/",
-  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" },
-  "about": { "@id": "https://shakuf.yuvalrahamim.com/#app" },
-  "author": { "@type": "Person", "@id": "https://yuvalrahamim.com/#person", "name": "יובל רחמים" },
-  "abstract": "מאפייני התג של תוסף הנגישות שקוף, ה־API לשליטה מתוך קוד, Content-Security-Policy, פרטיות, גודל, נעיצת גרסה ואירוח עצמי. התוסף משנה את התצוגה בלבד ולא מבטיח עמידה בתקן."
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://shakuf.yuvalrahamim.com/setup/reference/#article",
+      "headline": "כל האפשרויות של שקוף",
+      "inLanguage": "he",
+      "url": "https://shakuf.yuvalrahamim.com/setup/reference/",
+      "isPartOf": {
+        "@id": "https://shakuf.yuvalrahamim.com/#website"
+      },
+      "about": {
+        "@id": "https://shakuf.yuvalrahamim.com/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://yuvalrahamim.com/#person",
+        "name": "יובל רחמים"
+      },
+      "abstract": "מאפייני התג של תוסף הנגישות שקוף, ה־API לשליטה מתוך קוד, Content-Security-Policy, פרטיות, גודל, נעיצת גרסה ואירוח עצמי. התוסף משנה את התצוגה בלבד ולא מבטיח עמידה בתקן."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shakuf.yuvalrahamim.com/setup/reference/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "שקוף",
+          "item": "https://shakuf.yuvalrahamim.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "מדריך התקנה",
+          "item": "https://shakuf.yuvalrahamim.com/setup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "כל האפשרויות",
+          "item": "https://shakuf.yuvalrahamim.com/setup/reference/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
@@ -44,7 +80,7 @@
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: האתר שלכם. התצוגה שלהם. תוסף נגישות חינמי בקוד פתוח.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +96,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <label for="nav-open" class="hbtn menu-btn">ניווט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -79,7 +115,7 @@
 <div class="page-head"><div class="wrap">
   <div class="cells c-7-5">
     <div>
-      <h1 class="display">כל ההגדרות</h1>
+      <h1 class="display">כל האפשרויות</h1>
       <p class="lead">מאפייני התג, שליטה מקוד, <span lang="en">CSP</span>, פרטיות, נעיצת גרסה ואירוח עצמי. להתקנה ראשונה: <a href="/setup/">מדריך ההתקנה</a>.</p>
       <p class="limit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="currentColor"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="currentColor"/></svg><span><strong>שקוף משנה רק את התצוגה,</strong> ורק אצל המבקרים שבוחרים בכך. הוא לא הופך אתר לנגיש ולא מבטיח עמידה בתקן.</span></p>
     </div>
@@ -93,7 +129,7 @@
           <li><a href="#tech">פרטים טכניים</a></li>
         </ul>
       </nav>
-      <p class="faint">העמוד מתאר את גרסה 0.4.2, שנטענת היום מהכתובת בלי מספר הגרסה. מה שמגיע בגרסה הבאה מסומן <span class="tag">מגרסה 0.5</span>.</p>
+      <p class="faint">העמוד מתאר את גרסה 0.5. מה שלא קיים בגרסאות קודמות מסומן <span class="tag">מגרסה 0.5</span>.</p>
     </div>
   </div>
 </div></div>
@@ -118,10 +154,10 @@
         <tr role="row"><td role="cell" class="v">data-coordinator-email</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">דוא״ל רכז הנגישות</td></tr>
         <tr role="row"><td role="cell" class="v">data-position</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>bottom-right</bdi></td><td role="cell">גם <code>bottom-left</code>, <code>top-right</code>, <code>top-left</code>. ועוד ארבעה ערכים <strong>לוגיים</strong>: <code>bottom-start</code>, <code>bottom-end</code>, <code>top-start</code>, <code>top-end</code>, שהולכים לפי כיוון הקריאה של העמוד ומתהפכים כשהשפה מתחלפת</td></tr>
         <tr role="row"><td role="cell" class="v">data-offset</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>20</bdi></td><td role="cell">המרחק של הכפתור משולי המסך, בפיקסלים, מ־0 עד 200</td></tr>
-        <tr role="row"><td role="cell" class="v">data-accent</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>#0B5FFF</bdi></td><td role="cell">צבע ההדגשה, בכתיב <span class="ltr">hex</span> של 3 או 6 ספרות. בגרסה 0.4.2 צבע הטקסט עליו נבחר לבד, לבן או כהה, והצבע עצמו לא מותאם: כדאי לבחור צבע עם ניגודיות של 4.5:1 לפחות מול אחד מהם. <span class="tag">מגרסה 0.5</span> ברירת המחדל <span class="ltr">#007C80</span> והצבע מותאם לניגודיות, <a href="#accent">הפירוט למטה</a></td></tr>
+        <tr role="row"><td role="cell" class="v">data-accent</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>#0B5FFF</bdi></td><td role="cell">צבע ההדגשה, בכתיב <span class="ltr">hex</span> של 3 או 6 ספרות. בגרסה 0.4.2 צבע הטקסט עליו, לבן או כהה, נבחר אוטומטית, והצבע עצמו לא מותאם: כדאי לבחור צבע עם ניגודיות של 4.5:1 לפחות מול אחד מהם. <span class="tag">מגרסה 0.5</span> ברירת המחדל <span class="ltr">#007C80</span> והצבע מותאם לניגודיות, <a href="#accent">הפירוט למטה</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-theme</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>auto</bdi></td><td role="cell"><span class="tag">מגרסה 0.5</span> ערכת הצבעים של התפריט: <code>light</code>, <code>dark</code> או <code>auto</code>. גרסה 0.4.2 לא קוראת את המאפיין. <a href="#theme">הפירוט למטה</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-lang</td><td role="cell" data-label="ברירת מחדל">לפי <code>&lt;html lang&gt;</code></td><td role="cell"><code>he</code> או <code>en</code>. בלי המאפיין התוסף עוקב אחרי שפת העמוד, גם כשהיא מתחלפת בלי טעינה מחדש. כששפת העמוד לא עברית ולא אנגלית, התפריט בעברית</td></tr>
-        <tr role="row"><td role="cell" class="v">data-hidden</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">הכפתור מתחיל מוסתר. לאתרים ששומרים בעצמם העדפה להסתיר את כפתור הנגישות, כדי שהכפתור לא יופיע לרגע בכל טעינה. <code>data-hidden="false"</code> משאיר אותו גלוי. <a href="#hide">הסתרה לביקור</a></td></tr>
+        <tr role="row"><td role="cell" class="v">data-hidden</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">הכפתור מתחיל מוסתר. לאתרים ששומרים בעצמם בחירה להסתיר את כפתור הנגישות, כדי שהכפתור לא יופיע לרגע בכל טעינה. <code>data-hidden="false"</code> משאיר אותו גלוי. <a href="#hide">הסתרה לביקור</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-mount</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>body</bdi></td><td role="cell">סלקטור <span class="ltr">CSS</span> של האלמנט שהתוסף נטען לתוכו. נדרש באפליקציות שמסמנות <code>inert</code> על הילדים של <code>body</code>, <a href="#mount">הפירוט למטה</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-inline</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell"><span class="tag">מגרסה 0.5</span> סלקטור <span class="ltr">CSS</span> של אלמנט בעמוד. התפריט מוצג בתוכו, פתוח תמיד, בלי כפתור בפינה. <a href="#inline">הפירוט למטה</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-motion-exclude</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">סלקטור <span class="ltr">CSS</span> של אלמנטים, <strong>כולל הצאצאים שלהם</strong>, שעצירת האנימציות של התוסף לא נוגעת בהם. לאתרים עם מצב <code>prefers-reduced-motion</code> משלהם. רוב האתרים לא צריכים אותו, <a href="#motion-css">הפירוט למטה</a></td></tr>
@@ -133,12 +169,12 @@
 
 <!-- ================= 0.5 ================= -->
 <section class="row" aria-labelledby="v05"><div class="wrap"><div class="doc">
-  <h2 id="v05">מה משתנה בגרסה 0.5</h2>
-  <p>הגרסה הבאה עדיין לא פורסמה. ארבעת השינויים האלה לא קיימים בגרסה 0.4.2, שנטענת היום. התג שמותקן היום ימשיך לעבוד גם אחריהם.</p>
+  <h2 id="v05">מה השתנה בגרסה 0.5</h2>
+  <p>השינויים האלה לא קיימים בגרסה 0.4.2 ובגרסאות שלפניה. תג שהותקן לפני גרסה 0.5 ממשיך לעבוד בלי שינוי.</p>
 
   <h3 id="accent">צבע ברירת מחדל חדש, וצבע שמותאם לניגודיות</h3>
   <ul>
-    <li>ברירת המחדל של <code>data-accent</code> עוברת מכחול <span class="ltr">#0B5FFF</span> לטורקיז <span class="ltr">#007C80</span>. <code>data-accent="#0B5FFF"</code> שומר על המראה הקודם.</li>
+    <li>ברירת המחדל של <code>data-accent</code> עברה מכחול <span class="ltr">#0B5FFF</span> לטורקיז <span class="ltr">#007C80</span>. <code>data-accent="#0B5FFF"</code> שומר על המראה הקודם.</li>
     <li>צבע שאינו ברירת המחדל מותאם בתוך התפריט לכל ערכת צבעים בנפרד: כשהניגודיות שלו מול רקע התפריט נמוכה, הוא מוחלף בגוון כהה יותר (בערכה הבהירה) או בהיר יותר (בערכה הכהה) של אותו צבע. צבע שכבר עובר נשאר כמו שהוא.</li>
     <li>הכפתור שעל העמוד שומר על הצבע המדויק, עם מסגרת בשני גוונים, לבן מבפנים וכהה מבחוץ, כדי שיבלוט על כל רקע.</li>
     <li><a href="/setup/#build-h">מחולל התג</a> מראה מה יקרה לכל צבע בשתי הערכות.</li>
@@ -152,7 +188,7 @@
   <p><code>data-hidden</code>, <code>hide()</code> ו־<code>show()</code> שומרים על המשמעות שלהם, והקריאה האחרונה של האתר קובעת: <code>show()</code> מחזיר את הכפתור ומבטל גם הסתרה לביקור.</p>
 
   <h3 id="inline">תפריט מוטמע בעמוד: <code>data-inline</code></h3>
-  <p>עם <code>data-inline</code>, או <code>mount({ inline })</code> שמקבל אלמנט או סלקטור, התפריט מוצג בתוך האלמנט שנבחר, כחלק מהעמוד, במקום להיפתח מכפתור בפינה. מתאים לדף הגדרות נגישות או להדגמה. כך הוא מוצג בעמוד הבית של האתר הזה.</p>
+  <p>עם <code>data-inline</code>, או <code>mount({ inline })</code> שמקבל אלמנט או סלקטור, התפריט מוצג בתוך האלמנט שנבחר, כחלק מהעמוד, במקום להיפתח מכפתור בפינה. מתאים לעמוד הגדרות נגישות או להדגמה.</p>
   <div class="code" data-copy="התקנה עם data-inline">
     <div class="code-bar"><span lang="en">html · data-inline</span></div>
     <pre tabindex="0" aria-label="דוגמת קוד: התקנה עם data-inline"><code>&lt;div id="a11y-settings"&gt;&lt;/div&gt;
@@ -168,7 +204,7 @@
   </ul>
 
   <h3 id="panel">תפריט לא מודאלי</h3>
-  <p>בגרסה 0.4.2 התפריט מודאלי: כשהוא פתוח, המיקוד נשאר בתוכו עד שסוגרים אותו. מגרסה 0.5 אין מלכודת מיקוד: אפשר להעביר את המיקוד מהתפריט אל העמוד, ו־Escape בתוך התפריט סוגר אותו.</p>
+  <p>עד גרסה 0.4.2 התפריט היה מודאלי: כשהוא פתוח, המיקוד נשאר בתוכו עד שסוגרים אותו. מגרסה 0.5 אין מלכודת מיקוד: אפשר להעביר את המיקוד מהתפריט אל העמוד, ו־Escape בתוך התפריט סוגר אותו.</p>
 </div></div></section>
 
 <!-- ================= SPECIAL CASES ================= -->
@@ -187,7 +223,7 @@
         <pre tabindex="0" aria-label="דוגמת קוד: התקנה עם data-mount"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
         data-mount="#root" defer&gt;&lt;/script&gt;</code></pre>
       </div>
-      <p>כשהסלקטור לא תקין או לא מתאים לאף אלמנט, התוסף נטען ל־<code>body</code> כרגיל ורושם אזהרה ב־Console. טעות בהגדרה לא מעלימה אותו.</p>
+      <p>כשהסלקטור לא תקין או לא מתאים לאף אלמנט, התוסף נטען ל־<code>body</code> כרגיל ורושם אזהרה ב־Console. טעות בסלקטור לא מעלימה אותו.</p>
       <div class="callout">
         <p><strong>לא לעצב את <code>#shakuf-root</code> עם <span class="ltr">transform</span>, <span class="ltr">filter</span>, <span class="ltr">perspective</span>, <span class="ltr">contain</span> או <span class="ltr">will-change</span>.</strong> כל אחת מהן הופכת אותו ל־<span class="ltr">containing block</span> של הכפתור, שממוקם ב־<code>fixed</code>. התוצאה: הכפתור זז למקום לא צפוי, נגלל עם העמוד ולפעמים יוצא מהמסך, בלי שגיאה. <code>position: relative</code> רגיל לא עושה את זה.</p>
       </div>
@@ -247,22 +283,22 @@ html[data-shakuf-motion="off"] .logos-marquee { mask-image: none }</code></pre>
       <thead><tr role="row"><th role="columnheader" scope="col">פעולה</th><th role="columnheader" scope="col">תיאור</th></tr></thead>
       <tbody>
         <tr role="row"><td role="cell" class="v">open() · close() · toggle()</td><td role="cell">פתיחה וסגירה של התפריט. <code>close()</code> מחזיר את המיקוד לכפתור</td></tr>
-        <tr role="row"><td role="cell" class="v">hide() · show()</td><td role="cell">הסתרה והצגה של הכפתור. ההעדפות שכבר הופעלו נשארות פעילות. <span class="tag">מגרסה 0.5</span> <code>show()</code> מבטל גם <a href="#hide">הסתרה לביקור</a></td></tr>
+        <tr role="row"><td role="cell" class="v">hide() · show()</td><td role="cell">הסתרה והצגה של הכפתור. ההגדרות שכבר הופעלו נשארות פעילות. <span class="tag">מגרסה 0.5</span> <code>show()</code> מבטל גם <a href="#hide">הסתרה לביקור</a></td></tr>
         <tr role="row"><td role="cell" class="v">hidden</td><td role="cell">האם הכפתור מוסתר כרגע</td></tr>
-        <tr role="row"><td role="cell" class="v">reset()</td><td role="cell">איפוס כל ההעדפות וביטול כל מה שהוחל על העמוד, כמו כפתור האיפוס בתפריט</td></tr>
-        <tr role="row"><td role="cell" class="v">getPrefs()</td><td role="cell">ההעדפות הנוכחיות, כמזהה תכונה ורמה. מוחזר עותק</td></tr>
-        <tr role="row"><td role="cell" class="v">setPrefs(prefs)</td><td role="cell">שחזור פרופיל שמור. <strong>מחליף</strong> את כל ההעדפות ומחיל את התוצאה: מה שלא נכלל מכובה. מזהים לא מוכרים ורמות מחוץ לטווח נזרקים. לשינוי הגדרה אחת: פריסה מעל <code>getPrefs()</code></td></tr>
+        <tr role="row"><td role="cell" class="v">reset()</td><td role="cell">איפוס כל ההגדרות וביטול כל מה שהוחל על העמוד, כמו כפתור האיפוס בתפריט</td></tr>
+        <tr role="row"><td role="cell" class="v">getPrefs()</td><td role="cell">ההגדרות הנוכחיות, כמזהה הגדרה ורמה. מוחזר עותק</td></tr>
+        <tr role="row"><td role="cell" class="v">setPrefs(prefs)</td><td role="cell">שחזור פרופיל שמור. <strong>מחליף</strong> את כל ההגדרות ומחיל את התוצאה: מה שלא נכלל מכובה. מזהים לא מוכרים ורמות מחוץ לטווח נזרקים. לשינוי הגדרה אחת: פריסה מעל <code>getPrefs()</code></td></tr>
         <tr role="row"><td role="cell" class="v">setLanguage(lang)</td><td role="cell"><code>he</code> או <code>en</code>. מקבע את השפה ומפסיק לעקוב אחרי <code>&lt;html lang&gt;</code></td></tr>
         <tr role="row"><td role="cell" class="v">lang</td><td role="cell">השפה הפעילה</td></tr>
         <tr role="row"><td role="cell" class="v">destroy()</td><td role="cell">הסרה מלאה של התוסף וביטול כל מה שהחיל</td></tr>
       </tbody>
     </table>
   </div>
-  <p>בהתקנה מ־npm אין <code>window.shakuf</code>. <code>mount()</code> מחזיר את המופע עצמו, עם אותן פעולות, ומקבל את אותן הגדרות כמו מאפייני התג בכתיב <span class="ltr">camelCase</span>, למשל <code>statementUrl</code> ו־<code>coordinatorEmail</code>. רק שם אפשר להעביר גם <code>mount({ initialPrefs })</code>: העדפות פתיחה למי שעדיין אין לו העדפות שמורות, לאתרים שעוברים מתוסף נגישות אחר ולא רוצים לאפס את מי שכבר הגדיר טקסט גדול או ניגודיות גבוהה. ההעדפות האלה חלות רק כשהאחסון של התוסף ריק, ולכן לא דורסות בחירות מאוחרות יותר.</p>
+  <p>בהתקנה מ־npm אין <code>window.shakuf</code>. <code>mount()</code> מחזיר את המופע עצמו, עם אותן פעולות, ומקבל את אותן אפשרויות כמו מאפייני התג בכתיב <span class="ltr">camelCase</span>, למשל <code>statementUrl</code> ו־<code>coordinatorEmail</code>. רק שם אפשר להעביר גם <code>mount({ initialPrefs })</code>: הגדרות פתיחה למבקרים שעדיין אין להם הגדרות שמורות, לאתרים שעוברים מתוסף נגישות אחר ולא רוצים לאפס את מי שכבר בחרו טקסט גדול או ניגודיות גבוהה. ההגדרות האלה חלות רק כשהאחסון של התוסף ריק, ולכן לא דורסות בחירות מאוחרות יותר.</p>
   <div class="callout">
-    <p><strong>לפני ששומרים העדפות בשרת.</strong> התוסף לא שולח שום מידע ואין לו שרת. שמירה של הפלט של <code>getPrefs()</code> בפרופיל של האתר היא החלטה של האתר, תחת מדיניות הפרטיות שלו. ערכים כמו ניגודיות גבוהה או גופן לדיסלקציה עלולים להתפרש כמידע על מוגבלות, כלומר מידע רגיש.</p>
+    <p><strong>לפני ששומרים הגדרות בשרת.</strong> התוסף לא שולח שום מידע ואין לו שרת. שמירה של הפלט של <code>getPrefs()</code> בפרופיל של האתר היא החלטה של האתר, תחת מדיניות הפרטיות שלו. ערכים כמו ניגודיות גבוהה או גופן קריא עלולים להתפרש כמידע על מוגבלות, כלומר מידע רגיש.</p>
   </div>
-  <p id="ready">כדי להחיל העדפה שמורה כבר בטעינה, מאזינים לאירוע <code>shakuf:ready</code> על <code>document</code>. האירוע נשלח בזמן הטעינה, לפני ש־<code>window.shakuf</code> קיים, ולכן המופע מגיע ב־<code>event.detail</code>:</p>
+  <p id="ready">כדי להחיל הגדרה שמורה כבר בטעינה, מאזינים לאירוע <code>shakuf:ready</code> על <code>document</code>. האירוע נשלח בזמן הטעינה, לפני ש־<code>window.shakuf</code> קיים, ולכן המופע מגיע ב־<code>event.detail</code>:</p>
   <div class="code" data-copy="האזנה לאירוע shakuf:ready">
     <div class="code-bar"><span lang="en">js</span></div>
     <pre tabindex="0" aria-label="דוגמת קוד: האזנה לאירוע shakuf:ready"><code>document.addEventListener('shakuf:ready', function (e) {
@@ -287,7 +323,7 @@ html[data-shakuf-motion="off"] .logos-marquee { mask-image: none }</code></pre>
   <details data-open-wide>
     <summary><h3 id="privacy">בקשות רשת ופרטיות</h3></summary>
     <div class="details-body">
-      <p>התוסף לא שולח בקשות רשת. אין שרת, אין חשבון, אין מפתח רישוי אין טלמטריה ואין עוגיות. ההעדפות נשמרות ב־<code>localStorage</code> של הדומיין של האתר, במפתח <code>shakuf:prefs:v1</code>.</p>
+      <p>התוסף לא שולח בקשות רשת. אין שרת, אין חשבון, אין מפתח רישוי, אין טלמטריה ואין עוגיות. ההגדרות נשמרות ב־<code>localStorage</code> של הדומיין של האתר, במפתח <code>shakuf:prefs:v1</code>.</p>
       <p><strong>הקובץ עצמו מגיע מ־jsDelivr.</strong> כדי להוריד אותו, הדפדפן פונה ל־<code>cdn.jsdelivr.net</code>, ובפנייה נחשפות כתובת ה־IP ופרטי הדפדפן. כך בכל ספרייה שנטענת מ־CDN. אם מדיניות הפרטיות של האתר מונה צדדים שלישיים בשמם, jsDelivr שייך לרשימה. אתר שמעדיף בלי צד שלישי יכול לארח את הקובץ בעצמו, ואז אין פנייה חיצונית: <a href="#selfhost">אירוח עצמי</a>.</p>
     </div>
   </details>
@@ -315,14 +351,14 @@ img-src 'self' data:;</code></pre>
   <details data-open-wide>
     <summary><h3 id="pin">גודל, ביצועים ונעיצת גרסה</h3></summary>
     <div class="details-body">
-      <p>הקובץ שוקל כ־20 KB דחוס ב־gzip, בלי תלויות בזמן ריצה. הוא נטען עם <code>defer</code> ולכן לא מעכב את הצגת העמוד. התפריט נבנה רק כשפותחים אותו.</p>
+      <p>גרסה 0.5 שוקלת <span class="ltr">20.75 KB</span> דחוס ב־gzip (<code>npm run size</code>, 7 בדצמבר 2026), לעומת <span class="ltr">16.23 KB</span> בגרסה 0.4.2. לתוסף אין תלויות בזמן ריצה. הוא נטען עם <code>defer</code> ולכן לא מעכב את הצגת העמוד. התפריט נבנה רק כשפותחים אותו.</p>
       <p><strong>הכתובת בלי מספר גרסה טוענת תמיד את הגרסה האחרונה, וזו ההמלצה.</strong> כך תיקונים מגיעים לאתר בלי לגעת בקוד. דוגמאות מ<a href="/changelog/">יומן הגרסאות</a>: בגרסאות 0.1.0 עד 0.2.0 ארבע הגדרות צבע לא עשו דבר כשהופעלו לבד, לפני 0.3.1 הכפתור היה עלול להיעלם מאחורי שכבות של האתר, ולפני 0.4.0 עצירת האנימציות הייתה עלולה להעלים תוכן שמופיע דרך אנימציה. אתר שנעץ גרסה נשאר עם תקלות כאלה עד שהוא מעדכן.</p>
       <p><strong>נעיצת גרסה</strong> מתאימה כשצריך שליטה בשינויים: סביבות מבוקרות, בדיקות רגרסיה, או מדיניות אבטחה שדורשת <code>integrity</code>, שאפשרי רק על כתובת של גרסה מדויקת. המחיר: <strong>העדכונים באחריות האתר</strong>, כולל תיקוני נגישות. <a href="/changelog/">יומן הגרסאות</a> מפרט כל שינוי.</p>
       <div class="code" data-copy="נעיצת גרסה">
         <div class="code-bar"><span lang="en">html · pinned</span></div>
-        <pre tabindex="0" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2/dist/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
+        <pre tabindex="0" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
       </div>
-      <p>אפשר גם לנעוץ טווח: <code>@0.4</code> מקבל עדכונים בתוך 0.4 ולא עובר לגרסה 0.5. זו פשרה בין השניים.</p>
+      <p>אפשר גם לנעוץ טווח: <code>@0.5</code> מקבל עדכונים בתוך 0.5 ולא עובר לגרסה 0.6. זו פשרה בין השניים.</p>
     </div>
   </details>
 
@@ -333,17 +369,17 @@ img-src 'self' data:;</code></pre>
       <div class="code" data-copy="הורדת הקובץ">
         <div class="code-bar"><span lang="en">shell</span></div>
         <pre tabindex="0" aria-label="הורדת הקובץ לאירוח עצמי"><code>curl -o assets/shakuf.js \
-  https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2/dist/shakuf.js</code></pre>
+  https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js</code></pre>
       </div>
       <div class="code" data-copy="תג לאירוח עצמי">
         <div class="code-bar"><span lang="en">html · self-hosted</span></div>
         <pre tabindex="0" aria-label="תג script לאירוח עצמי"><code>&lt;script src="/assets/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
       </div>
-      <p>כל ההגדרות נקראות מהתג כמו קודם, ו־<code>script-src 'self'</code> מספיק.</p>
+      <p>כל המאפיינים נקראים מהתג כמו קודם, ו־<code>script-src 'self'</code> מספיק.</p>
       <p id="sri">באתר שנשאר על ה־CDN וצריך <code>integrity</code>, מחשבים את ה־hash מהקובץ הנעוץ:</p>
       <div class="code" data-copy="חישוב hash ל־SRI">
         <div class="code-bar"><span lang="en">shell</span></div>
-        <pre tabindex="0" aria-label="חישוב hash עבור Subresource Integrity"><code>curl -sL https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2/dist/shakuf.js \
+        <pre tabindex="0" aria-label="חישוב hash עבור Subresource Integrity"><code>curl -sL https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js \
   | openssl dgst -sha384 -binary | openssl base64 -A</code></pre>
       </div>
       <p>ומוסיפים לתג הנעוץ את <code>integrity</code> עם הקידומת <code>sha384-</code> ואחריה התוצאה, יחד עם <code>crossorigin="anonymous"</code>. בכל עדכון גרסה מחשבים מחדש, אחרת הדפדפן לא יטען את הקובץ והתוסף לא יופיע.</p>
@@ -363,12 +399,12 @@ img-src 'self' data:;</code></pre>
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/setup/reference/">כל האפשרויות</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/disclaimer/">הבהרה</a></li>

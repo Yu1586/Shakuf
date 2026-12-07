@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שקוף · תוסף נגישות חינמי בקוד פתוח לאתרים בעברית</title>
-<meta name="description" content="תוסף נגישות חינמי בקוד פתוח: שורת קוד אחת מוסיפה לאתר תפריט שבו המבקרים משנים גודל טקסט, ניגודיות ותנועה. בלי חשבון ובלי מעקב. משנה תצוגה בלבד ולא מבטיח עמידה בתקן.">
+<meta name="description" content="תוסף נגישות חינמי בקוד פתוח. המבקרים מגדילים טקסט, מחזקים ניגודיות ועוצרים תנועה. משנה תצוגה בלבד ולא מבטיח עמידה בתקן. בלי חשבון, בלי מעקב.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/">
 <link rel="alternate" hreflang="he" href="https://shakuf.yuvalrahamim.com/">
 <link rel="alternate" hreflang="en" href="https://shakuf.yuvalrahamim.com/en/">
@@ -14,12 +14,13 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/">
 <meta property="og:title" content="שקוף · תוסף נגישות חינמי בקוד פתוח לאתרים בעברית">
-<meta property="og:description" content="המבקרים בוחרים איך האתר נראה להם: גודל טקסט, ניגודיות, עצירת אנימציות וניווט לפי כותרות. משנה תצוגה בלבד ולא מבטיח עמידה בתקן.">
+<meta property="og:description" content="האתר שלכם. התצוגה שלהם. המבקרים מגדילים טקסט, מחזקים ניגודיות ועוצרים תנועה. משנה תצוגה בלבד ולא מבטיח עמידה בתקן.">
 <!-- Structured data. Kept inside the claims policy: it names the site and
      describes what the tool is, with no compliance claim. The WebSite node
-     gives search engines the site name (audit SG-02). The old FAQPage node is
-     gone: it stated legal duties without a source, and Google no longer shows
-     FAQ results. -->
+     gives search engines the site name (audit SG-02). The old FAQPage node
+     here is gone because it stated legal duties without a source. The sourced
+     Q&A now lives on /law/, whose FAQPage node is kept for engines other than
+     Google, which stopped showing FAQ results. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,10 +29,15 @@
       "@type": "WebSite",
       "@id": "https://shakuf.yuvalrahamim.com/#website",
       "name": "שקוף",
-      "alternateName": ["Shakuf", "שקוף, תוסף נגישות"],
+      "alternateName": [
+        "Shakuf",
+        "שקוף, תוסף נגישות"
+      ],
       "url": "https://shakuf.yuvalrahamim.com/",
       "inLanguage": "he",
-      "publisher": { "@id": "https://yuvalrahamim.com/#person" }
+      "publisher": {
+        "@id": "https://yuvalrahamim.com/#person"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -41,14 +47,30 @@
       "url": "https://shakuf.yuvalrahamim.com/",
       "image": "https://shakuf.yuvalrahamim.com/og/home.png",
       "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "תוסף נגישות לאתרים",
       "operatingSystem": "Web",
-      "inLanguage": ["he", "en"],
+      "inLanguage": [
+        "he",
+        "en"
+      ],
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ILS"
+      },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "תוסף נגישות חינמי בקוד פתוח לאתרים בעברית. המבקרים משנים לעצמם את התצוגה; בלי שרת ובלי איסוף מידע. משנה תצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר.",
-      "author": { "@id": "https://yuvalrahamim.com/#person" },
-      "sameAs": ["https://github.com/Yu1586/Shakuf", "https://www.npmjs.com/package/@shakuf-widget/widget"]
+      "softwareVersion": "0.5.0",
+      "fileSize": "20.75 KB (gzip)",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@shakuf-widget/widget",
+      "description": "תוסף נגישות חינמי בקוד פתוח לאתרים בעברית. המבקרים מגדילים טקסט, מחזקים ניגודיות ועוצרים תנועה; בלי שרת ובלי איסוף מידע. משנה תצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר.",
+      "author": {
+        "@id": "https://yuvalrahamim.com/#person"
+      },
+      "sameAs": [
+        "https://github.com/Yu1586/Shakuf",
+        "https://www.npmjs.com/package/@shakuf-widget/widget"
+      ]
     },
     {
       "@type": "Person",
@@ -56,7 +78,10 @@
       "name": "יובל רחמים",
       "alternateName": "Yuval Rahamim",
       "url": "https://yuvalrahamim.com/",
-      "sameAs": ["https://www.linkedin.com/in/yuvalra/", "https://github.com/Yu1586"]
+      "sameAs": [
+        "https://www.linkedin.com/in/yuvalra/",
+        "https://github.com/Yu1586"
+      ]
     }
   ]
 }
@@ -70,7 +95,7 @@
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: האתר שלכם. התצוגה שלהם. תוסף נגישות חינמי בקוד פתוח.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,7 +111,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <label for="nav-open" class="hbtn menu-btn">ניווט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -102,11 +127,11 @@
 
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-h">
+<section class="hero" id="what" aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text">
       <h1 id="hero-h">האתר שלכם. <em>התצוגה שלהם.<svg class="swash" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 5, 120 4, 196 10"/></svg></em></h1>
-      <p class="lead">כפתור נגישות חינמי: טקסט גדול, ניגודיות חזקה, בלי תנועה.</p>
+      <p class="lead">שקוף: תוסף נגישות חינמי בקוד פתוח. טקסט גדול, ניגודיות חזקה, בלי תנועה.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="/setup/">להוספה בחינם</a>
       </div>
@@ -205,12 +230,12 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/setup/reference/">כל האפשרויות</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/disclaimer/">הבהרה</a></li>

@@ -82,3 +82,10 @@
 # The sharing image is re-rendered rarely and fetched by link previewers.
 /og/*
   Cache-Control: public, max-age=86400
+
+# Build inputs, not pages (audit SG-18). robots.txt also disallows them.
+/_partials/*
+  X-Robots-Tag: noindex
+
+/_og/*
+  X-Robots-Tag: noindex

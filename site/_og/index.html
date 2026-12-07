@@ -3,11 +3,17 @@
 <!--
   Source of the social-sharing image (og/home.png). Not a page for visitors:
   noindex, unlinked, and rendered to PNG at exactly 1200x630 with headless
-  Chrome (window 1200x630, no scrollbars) while site/ is served locally.
+  Chrome (window 1200x630, no scrollbars) while site/ is served locally, so
+  the self-hosted fonts load:
+    chrome --headless --screenshot=site/og/home.png --window-size=1200,630
+           --hide-scrollbars --virtual-time-budget=5000 http://127.0.0.1:8880/_og/
   Re-render after changing the headline or the mark; the PNG is committed.
-  Drawn from the approved design: Heebo, ink #0F1E22 on white, turquoise
-  #007C80, the wordmark from _partials/header.html and the mark from
-  favicon.svg. The headline is the homepage H1.
+  Drawn from the current design (Phase 6, 2026-12-07): Secular One for the
+  headline, Noto Sans Hebrew for the line under it, ink on warm white, the
+  turquoise accent and the mint surface, the wordmark from
+  _partials/header.html and the mark from favicon.svg. The headline is the
+  homepage H1 (tone B). Every word is at least 52 px, so the image still reads
+  when a feed shows it 300 px wide (a quarter of its size).
 -->
 <head>
 <meta charset="utf-8">
@@ -16,32 +22,32 @@
 <link rel="stylesheet" href="/style.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { display: block; min-height: 0; background: #FFFFFF; color: #0F1E22; }
-  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 1fr 400px; }
-  .og-copy { padding: 64px 72px 0 0; border-inline-end: 1px solid #DFE8E9; }
-  .og-brand { color: #0F1E22; margin-bottom: 64px; }
-  .og-brand svg { display: block; width: 124px; height: 56px; }
+  body { display: block; min-height: 0; background: #FFFDF9; color: #1F2D2B; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 1fr 360px; }
+  .og-copy { display: flex; flex-direction: column; padding: 60px 76px 0 40px; }
+  .og-brand { color: #1F2D2B; margin-bottom: 44px; }
+  .og-brand svg { display: block; width: 150px; height: 68px; }
   .og-brand .leg { stroke: #007C80; }
-  .og h1 { font-size: 74px; line-height: 1.05; font-weight: 800; margin: 0 0 32px; letter-spacing: 0; }
-  .og h1 em { font-style: normal; color: #007C80; }
-  .og p { font-size: 28px; line-height: 1.45; color: #475A5F; margin: 0; max-width: 30ch; }
-  .og-side { position: relative; background: #F4F8F8; display: grid; place-items: center; }
-  .og-mark { width: 250px; height: 250px; }
-  .og-url { position: absolute; right: 72px; bottom: 48px; font-size: 24px; font-weight: 600; color: #475A5F; direction: ltr; }
-  .og-bar { position: absolute; inset: auto 0 0 0; height: 12px; background: #007C80; }
+  .og h1 { font-family: "Secular One", system-ui, sans-serif; font-weight: 400; font-size: 118px; line-height: 1.04; margin: 0 0 36px; letter-spacing: 0; }
+  .og h1 em { position: relative; display: inline-block; font-style: normal; color: #00676B; }
+  .og h1 .swash { position: absolute; inset-inline: -2%; inset-block-end: -0.1em; inline-size: 104%; block-size: 0.3em; overflow: visible; }
+  .og h1 .swash path { fill: none; stroke: #45CFC8; stroke-width: 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .og p { font-family: "Noto Sans Hebrew", system-ui, sans-serif; font-size: 52px; font-weight: 600; line-height: 1.2; color: #4B5956; margin: 0; }
+  .og-side { position: relative; background: #E4F4F1; display: grid; place-items: center; }
+  .og-mark { width: 230px; height: 230px; }
+  .og-bar { position: absolute; inset: auto 0 0 0; height: 14px; background: #007C80; }
 </style>
 </head>
 <body>
 <div class="og">
   <div class="og-copy">
     <div class="og-brand"><svg aria-hidden="true" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg></div>
-    <h1>המבקרים בוחרים<br><em>איך האתר נראה</em> להם</h1>
-    <p>תוסף נגישות חינמי בקוד פתוח לאתרים בעברית. משנה רק את התצוגה, בלי שרת ובלי איסוף מידע.</p>
+    <h1>האתר שלכם.<br><em>התצוגה שלהם.<svg class="swash" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 5, 120 4, 196 10"/></svg></em></h1>
+    <p>תוסף נגישות חינמי בקוד פתוח</p>
   </div>
   <div class="og-side">
-    <svg class="og-mark" viewBox="0 0 16 16" aria-hidden="true"><g transform="translate(1 0.5) scale(0.875)"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="#0F1E22"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="#007C80"/></g></svg>
+    <svg class="og-mark" viewBox="0 0 16 16" aria-hidden="true"><g transform="translate(1 0.5) scale(0.875)"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="#1F2D2B"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="#007C80"/></g></svg>
   </div>
-  <div class="og-url">shakuf.yuvalrahamim.com</div>
   <div class="og-bar"></div>
 </div>
 </body>

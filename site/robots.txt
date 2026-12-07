@@ -1,23 +1,65 @@
-# All crawlers are welcome, AI crawlers included.
+# All crawlers are welcome, AI crawlers included (decision 2026-12-06,
+# round-2 answer 11). The build's partial sources and the share-image
+# source are not pages; every named group repeats the Disallow lines,
+# because a crawler follows only the most specific group that names it.
 User-agent: *
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_partials/
+Disallow: /_og/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /_partials/
+Disallow: /_og/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: CCBot
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /_partials/
+Disallow: /_og/
 
 Sitemap: https://shakuf.yuvalrahamim.com/sitemap.xml

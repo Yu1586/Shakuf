@@ -18,8 +18,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shakuf · free open-source accessibility widget for Hebrew websites</title>
-<meta name="description" content="Shakuf is a free, open-source accessibility widget for Hebrew websites. Visitors adjust the display themselves; no server, no account, no data collection. It does not ensure conformance with SI 5568 and is not a substitute for making the site accessible.">
+<title>Shakuf · free, open-source accessibility widget for Hebrew websites</title>
+<meta name="description" content="Free, open-source accessibility widget for Hebrew sites. Visitors enlarge text, raise contrast and stop motion. Display only; no SI 5568 conformance.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/en/">
 <link rel="alternate" hreflang="en" href="https://shakuf.yuvalrahamim.com/en/">
 <link rel="alternate" hreflang="he" href="https://shakuf.yuvalrahamim.com/">
@@ -28,17 +28,59 @@
 <meta property="og:site_name" content="Shakuf">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/en/">
-<meta property="og:title" content="Shakuf · free open-source accessibility widget for Hebrew websites">
-<meta property="og:description" content="Visitors adjust the display themselves; no server, no account, no data collection. Does not ensure conformance with SI 5568.">
+<meta property="og:title" content="Shakuf · free, open-source accessibility widget for Hebrew websites">
+<meta property="og:description" content="Your site. Their view. Visitors enlarge text, raise contrast and stop motion. Display only; no server, no tracking.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://shakuf.yuvalrahamim.com/en/#webpage",
-  "name": "Shakuf: free open-source accessibility widget for Hebrew websites",
-  "url": "https://shakuf.yuvalrahamim.com/en/",
-  "inLanguage": "en",
-  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://shakuf.yuvalrahamim.com/en/#webpage",
+      "name": "Shakuf: free, open-source accessibility widget for Hebrew websites",
+      "url": "https://shakuf.yuvalrahamim.com/en/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://shakuf.yuvalrahamim.com/#website"
+      },
+      "about": {
+        "@id": "https://shakuf.yuvalrahamim.com/#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://shakuf.yuvalrahamim.com/#app",
+      "name": "Shakuf",
+      "alternateName": "שקוף",
+      "url": "https://shakuf.yuvalrahamim.com/",
+      "image": "https://shakuf.yuvalrahamim.com/og/home.png",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Website accessibility widget",
+      "operatingSystem": "Web",
+      "inLanguage": [
+        "he",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ILS"
+      },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "softwareVersion": "0.5.0",
+      "fileSize": "20.75 KB (gzip)",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@shakuf-widget/widget",
+      "description": "A free, open-source accessibility widget for Hebrew websites. Visitors enlarge text, raise contrast and stop motion; no server and no data collection. It changes the display only, does not ensure conformance with SI 5568 and is not a substitute for making the site accessible.",
+      "author": {
+        "@id": "https://yuvalrahamim.com/#person"
+      },
+      "sameAs": [
+        "https://github.com/Yu1586/Shakuf",
+        "https://www.npmjs.com/package/@shakuf-widget/widget"
+      ]
+    }
+  ]
 }
 </script>
 <!-- HEAD_ASSETS_EN:START — generated from site/_partials/head-assets-en.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
@@ -50,7 +92,7 @@
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shakuf: visitors choose how the site looks to them. A free, open-source accessibility widget for Hebrew websites. Image text in Hebrew.">
+<meta property="og:image:alt" content="Shakuf: Your site. Their view. A free, open-source accessibility widget. The image text is in Hebrew.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-lat-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-lat-3.001.woff2" as="font" type="font/woff2" crossorigin>
@@ -65,7 +107,7 @@
   <div class="wrap">
     <a class="brand" href="/en/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">Shakuf, home</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">Menu</label>
+    <label for="nav-open" class="hbtn menu-btn">Navigation</label>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="/" hreflang="he" lang="he">עברית</a></li>
@@ -85,24 +127,24 @@
   <div class="cells c-7-5">
     <div>
       <h1 class="display">Your site. <em>Their view.</em></h1>
-      <p class="lead">A free, open-source accessibility button for Hebrew websites: larger text, stronger contrast, no motion. No server, no account, no tracking.</p>
+      <p class="lead" id="what">Shakuf is a free, open-source accessibility widget for Hebrew websites: larger text, stronger contrast, no motion. No server, no account, no tracking.</p>
     </div>
     <div>
-      <p class="meta">The rest of this site is in Hebrew. The panel on this page is in English, because the widget follows the page language.</p>
+      <p class="meta">The rest of this site is in Hebrew. The accessibility menu on this page is in English, because the widget follows the page language.</p>
     </div>
   </div>
 </div></div>
 
 <section class="row" aria-labelledby="changes-h"><div class="wrap"><div class="doc">
   <h2 id="changes-h">What it changes</h2>
-  <p>Nothing, until the visitor asks. Every adjustment is the visitor's choice, is stored only in their browser, and is undone with one click. Larger text in four steps, line, letter and word spacing, a readable font, high contrast, inverted colours, greyscale, link highlighting, hidden images, stopped animations, a visible keyboard focus, a large cursor, a reading ruler, and lists of the page's headings, landmarks and links. The panel also shows the site's accessibility statement and coordinator details, when the site owner provides them.</p>
+  <p>Nothing, until the visitor asks. Every adjustment is the visitor's choice, is stored only in their browser, and is undone with one reset. Larger text in four steps, line, letter and word spacing, a readable font, high contrast, inverted colours, greyscale, link highlighting, hidden images, stopped animations, a visible keyboard focus, a large cursor, a reading ruler, and lists of the page's headings, landmarks and links. The menu also shows the site's accessibility statement and coordinator details, when the site owner provides them.</p>
   <p>It touches display only. It does not change ARIA, page structure or the visitor's screen reader, which is where tools of this kind usually do harm.</p>
 </div></div></section>
 
-<section class="row" aria-labelledby="not-h"><div class="wrap"><div class="doc">
+<section class="row" id="not" aria-labelledby="not-h"><div class="wrap"><div class="doc">
   <h2 id="not-h">What it does not do</h2>
-  <p><strong>This tool adjusts display only</strong> and does not ensure conformance with SI 5568 or substitute for making the site accessible.</p>
-  <p>Israel's Commission for Equal Rights of Persons with Disabilities answers the widget question in its website accessibility FAQ:</p>
+  <p><strong>Shakuf adjusts display only</strong> and does not ensure conformance with SI 5568 or substitute for making the site accessible.</p>
+  <p id="law"><strong>Is an accessibility widget enough under Israeli law? No.</strong> Israel's Commission for Equal Rights of Persons with Disabilities answers the question in its website accessibility FAQ:</p>
   <ul>
     <li>An accessibility toolbar does not exempt a site from the duty to meet the regulations and the standard.</li>
     <li>There is no duty to install an accessibility toolbar on a site.</li>
@@ -121,7 +163,7 @@
   <h2 id="install-h">Install</h2>
   <span class="snip-l" id="snip-en">Paste this before <code>&lt;/body&gt;</code></span>
   <div class="snip" role="group" aria-labelledby="snip-en" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code><span class="t">&lt;script</span> <span class="a">src=</span>"https://<wbr>cdn.jsdelivr.net/<wbr>npm/<wbr><span class="nb">@shakuf-widget/</span><wbr>widget" <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></code><button class="copy" type="button" aria-label="Copy: install tag" hidden><span class="cl">Copy</span></button></div>
-  <p>Add <code>data-statement-url</code>, <code>data-coordinator-name</code>, <code>data-coordinator-phone</code> and <code>data-coordinator-email</code> so the panel shows your site's accessibility details. Set <code>data-lang="en"</code> on an English page, or leave it to follow <code>&lt;html lang&gt;</code>.</p>
+  <p>Add <code>data-statement-url</code>, <code>data-coordinator-name</code>, <code>data-coordinator-phone</code> and <code>data-coordinator-email</code> so the accessibility menu shows your site's accessibility details. Set <code>data-lang="en"</code> on an English page, or leave it to follow <code>&lt;html lang&gt;</code>.</p>
   <p>Platform instructions, an npm path and the full attribute reference are in the <a href="/setup/" hreflang="he">setup guide (Hebrew)</a>. In English: the package README on <a href="https://www.npmjs.com/package/@shakuf-widget/widget">npm<span class="sr-only"> (external link)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>, and the <a href="/setup.en.md">setup notes for tools and agents (English, Markdown)</a>.</p>
 </div></div></section>
 
@@ -136,12 +178,12 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/en/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">Shakuf, home</span></a>
-      <p>Adjusts display only, does not ensure conformance · Open source, Apache 2.0 · One file, 20.77 KB · No server, no tracking · Built by <a href="https://yuvalrahamim.com/">Yuval Rahamim</a></p>
+      <p>Adjusts display only, does not ensure conformance · Open source, Apache 2.0 · One file, 20.75 KB · No server, no tracking · Built by <a href="https://yuvalrahamim.com/">Yuval Rahamim</a></p>
     </div>
     <nav class="foot-nav" aria-label="All pages">
       <ul>
         <li><a href="/setup/" hreflang="he">Setup guide (Hebrew)</a></li>
-        <li><a href="/setup/reference/" hreflang="he">All settings (Hebrew)</a></li>
+        <li><a href="/setup/reference/" hreflang="he">All install options (Hebrew)</a></li>
         <li><a href="/setup.en.md">Setup notes for agents (Markdown)</a></li>
         <li><a href="/changelog/" hreflang="he">Changelog (Hebrew)</a></li>
         <li><a href="/law/" hreflang="he">Is a widget enough? (Hebrew)</a></li>

@@ -10,24 +10,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>יומן גרסאות · שקוף</title>
-<meta name="description" content="יומן הגרסאות של תוסף הנגישות שקוף: מה נוסף, מה תוקן ומה השתנה בכל גרסה.">
+<title>יומן הגרסאות של שקוף</title>
+<meta name="description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.0. שינויים שוברים מסומנים.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/changelog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/changelog/">
-<meta property="og:title" content="יומן גרסאות · שקוף">
-<meta property="og:description" content="יומן הגרסאות של תוסף הנגישות שקוף: מה נוסף, מה תוקן ומה השתנה בכל גרסה.">
+<meta property="og:title" content="יומן הגרסאות של שקוף">
+<meta property="og:description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.0. שינויים שוברים מסומנים.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://shakuf.yuvalrahamim.com/changelog/#webpage",
-  "name": "יומן גרסאות",
-  "url": "https://shakuf.yuvalrahamim.com/changelog/",
-  "inLanguage": "he",
-  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://shakuf.yuvalrahamim.com/changelog/#webpage",
+      "name": "יומן הגרסאות של שקוף",
+      "url": "https://shakuf.yuvalrahamim.com/changelog/",
+      "inLanguage": "he",
+      "isPartOf": {
+        "@id": "https://shakuf.yuvalrahamim.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shakuf.yuvalrahamim.com/changelog/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "שקוף",
+          "item": "https://shakuf.yuvalrahamim.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "יומן גרסאות",
+          "item": "https://shakuf.yuvalrahamim.com/changelog/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
@@ -39,7 +63,7 @@
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: האתר שלכם. התצוגה שלהם. תוסף נגישות חינמי בקוד פתוח.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +79,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <label for="nav-open" class="hbtn menu-btn">ניווט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
@@ -79,10 +103,105 @@
     </div>
     <div>
       <p class="faint">מתפרסם ב-npm בשם <a href="https://www.npmjs.com/package/@shakuf-widget/widget"><span class="ltr">@shakuf-widget/widget</span><span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>. התקנה עם מספר גרסה מפורש נועצת אותה; בלי מספר מקבלים את האחרונה.</p>
-      <nav class="toc" aria-label="גרסאות"><ul><li><a href="#v-0-4-2"><span class="ltr">0.4.2</span></a></li><li><a href="#v-0-4-1"><span class="ltr">0.4.1</span></a></li><li><a href="#v-0-4-0"><span class="ltr">0.4.0</span></a></li><li><a href="#v-0-3-1"><span class="ltr">0.3.1</span></a></li><li><a href="#v-0-3-0"><span class="ltr">0.3.0</span></a></li><li><a href="#v-0-2-1"><span class="ltr">0.2.1</span></a></li><li><a href="#v-0-2-0"><span class="ltr">0.2.0</span></a></li><li><a href="#v-0-1-1"><span class="ltr">0.1.1</span></a></li><li><a href="#v-0-1-0"><span class="ltr">0.1.0</span></a></li></ul></nav>
+      <nav class="toc" aria-label="גרסאות"><ul><li><a href="#v-0-5-0"><span class="ltr">0.5.0</span></a></li><li><a href="#v-0-4-2"><span class="ltr">0.4.2</span></a></li><li><a href="#v-0-4-1"><span class="ltr">0.4.1</span></a></li><li><a href="#v-0-4-0"><span class="ltr">0.4.0</span></a></li><li><a href="#v-0-3-1"><span class="ltr">0.3.1</span></a></li><li><a href="#v-0-3-0"><span class="ltr">0.3.0</span></a></li><li><a href="#v-0-2-1"><span class="ltr">0.2.1</span></a></li><li><a href="#v-0-2-0"><span class="ltr">0.2.0</span></a></li><li><a href="#v-0-1-1"><span class="ltr">0.1.1</span></a></li><li><a href="#v-0-1-0"><span class="ltr">0.1.0</span></a></li></ul></nav>
     </div>
   </div>
 </div></div>
+
+<section class="row" aria-labelledby="v-0-5-0"><div class="wrap"><div class="doc">
+      <h2 id="v-0-5-0"><span class="ltr">0.5.0</span></h2>
+      <!-- RELEASE STEP: replace [תאריך השחרור] with the npm publish date, e.g. 10 בדצמבר 2026 -->
+      <p class="faint">[תאריך השחרור]</p>
+      <p>
+        תפריט נגישות חדש: לא מודאלי, עם לשוניות, ערכת צבעים כהה ותפריט מוטמע.
+        התגים הקיימים ממשיכים לעבוד. שני שינויים שוברים, מסומנים למטה.
+      </p>
+
+      <h3>שינויים שוברים</h3>
+      <ul>
+        <li>
+          <strong>צבע ברירת המחדל הוא טורקיז <span class="ltr">#007C80</span>,
+          לא כחול <span class="ltr">#0B5FFF</span>.</strong> משפיע על אתרים בלי
+          <code>data-accent</code>. לשמירה על המראה הקודם:
+          <code>data-accent="#0B5FFF"</code>.
+        </li>
+        <li>
+          <strong>המבנה הפנימי ב־Shadow DOM השתנה.</strong> המחלקות קוצרו
+          (<code>.launcher</code>, <code>.panel</code> ודומיהן כבר לא קיימות),
+          <code>--accent</code> ו־<code>--accent-fg</code> הוסרו מ־<code>#shakuf-root</code>,
+          והמיקום עבר מסגנונות מוטמעים ל־<code>data-pos</code>. משפיע רק על אתרים
+          שעיצבו את החלקים הפנימיים של <span class="ltr">0.4.2</span>.
+        </li>
+      </ul>
+
+      <h3>שונה</h3>
+      <ul>
+        <li>
+          <strong>תפריט הנגישות לא מודאלי.</strong> אין מלכודת מיקוד: Tab יכול
+          לצאת מהתפריט אל העמוד. התפריט הוא <code>role="region"</code> ולא
+          <code>role="dialog"</code>. כשרכיב בעמוד מקבל מיקוד מתחת לתפריט,
+          התפריט מפנה לו מקום.
+        </li>
+        <li>
+          <strong>לשוניות במקום קטעים.</strong> טקסט · צבע · תנועה · ניווט · באתר,
+          עם מקשי החיצים.
+        </li>
+        <li>
+          <strong>כפתור הנגישות הוא אריח מעוגל</strong> בצבע ההדגשה, עם מסגרת
+          לבנה וכהה כדי שיבלוט על כל רקע.
+        </li>
+        <li>
+          <strong>צבע ההדגשה מותאם לניגודיות בתוך התפריט.</strong> צבע עם ניגודיות
+          נמוכה מוחלף בגוון כהה או בהיר יותר שלו. הכפתור שעל העמוד שומר על הצבע
+          המדויק.
+        </li>
+        <li>
+          <strong>הכרזות לקורא מסך בצורה ”שם: ערך”,</strong> למשל ”גודל טקסט:
+          גדול, 2 מתוך 4”. רצף בחירות מהיר מוכרז פעם אחת, במצבו האחרון.
+        </li>
+        <li>
+          <strong>התיאור של ”עצירת אנימציות” אומר מה היא עושה:</strong> עוצרת
+          אנימציות ומעברים של CSS ומשהה וידאו ושמע שבעמוד.
+        </li>
+        <li>
+          <strong>דפדפנים נתמכים:</strong> <span class="ltr">Safari 14.1</span>,
+          <span class="ltr">Chrome 88</span>, <span class="ltr">Firefox 85</span> ומעלה.
+        </li>
+        <li>
+          <strong>גודל:</strong> <span class="ltr">20.75 KB</span> ב־gzip, לעומת
+          <span class="ltr">16.23 KB</span> ב־<span class="ltr">0.4.2</span>, נמדד
+          ב־<code>npm run size</code> ב־7 בדצמבר 2026. התקציב הוא
+          <span class="ltr">22 KB</span>, וזה עדיין קובץ אחד.
+        </li>
+      </ul>
+
+      <h3>נוסף</h3>
+      <ul>
+        <li>
+          <strong>”השכבה שלך”</strong> בראש התפריט: כל שינוי פעיל מופיע כתג,
+          ובחירה בתג מכבה אותו.
+        </li>
+        <li>
+          <strong>”ביטול האיפוס”</strong> אחרי ”איפוס כל ההגדרות”, עד השינוי הבא.
+        </li>
+        <li>
+          <strong>הסתרת הכפתור עד סוף הביקור.</strong> המבקרים יכולים להסתיר את
+          כפתור הנגישות עד שהלשונית נסגרת, עם אפשרות לבטל. נשמר
+          ב־<code>sessionStorage</code> במפתח <code>shakuf:hidden:v1</code>.
+          <code>show()</code> של האתר מחזיר את הכפתור.
+        </li>
+        <li>
+          <strong>ערכת צבעים כהה.</strong> התפריט הולך לפי הגדרת המכשיר, או לפי
+          <code>data-theme</code>: <code>light</code>, <code>dark</code> או
+          <code>auto</code>.
+        </li>
+        <li>
+          <strong>תפריט מוטמע: <code>data-inline</code>.</strong> התפריט מוצג
+          פתוח בתוך אלמנט בעמוד, בלי כפתור בפינה. כל ההגדרות עדיין חלות על כל
+          העמוד. כשהאלמנט לא נמצא, חוזרים לכפתור הרגיל עם אזהרה ב־Console.
+        </li>
+      </ul>
+</div></div></section>
 
 <section class="row" aria-labelledby="v-0-4-2"><div class="wrap"><div class="doc">
       <h2 id="v-0-4-2"><span class="ltr">0.4.2</span></h2>
@@ -197,7 +316,7 @@
       <p class="faint">13 באוקטובר 2026</p>
       <p>
         הבקר ”עצירת אנימציות” הסיר אנימציות במקום לעצור אותן, ובתבנית נפוצה זה
-        אומר שהמבקר איבד את התוכן במקום לראות אותו עומד במקום. אם אתם מסתמכים על
+        אומר שהמבקרים איבדו את התוכן במקום לראות אותו עומד במקום. אם אתם מסתמכים על
         הבקר הזה, שדרגו. הגרסה מתקנת גם ליקויי נגישות בחלונית של התוסף עצמו,
         שנמצאו בביקורת באוקטובר, וקריסה של import במסלול ה-npm. כל השאר תוספות.
       </p>
@@ -219,7 +338,7 @@
           באותה נקודת מנוחה שבה <code>animation: none</code> השאיר אותו.
           <br>
           גם ההשהיות (delays) של אנימציות ומעברים מאופסות, כך שרשימה מדורגת לא
-          ממשיכה להתנגן יותר משנייה אחרי שהמבקר ביקש שקט. נבדק במקרים מורכבים,
+          ממשיכה להתנגן יותר משנייה אחרי שהמבקרים ביקשו שקט. נבדק במקרים מורכבים,
           כולל שתי אנימציות מדורגות שנאבקות על מאפיין אחד וסגירה אוטומטית
           מושהית: התוצאה המקופלת היא אותו מצב מחושב שעליו הרצף המקורי מסתיים,
           רק מיד במקום אחרי שניות.
@@ -309,7 +428,7 @@
         <li>
           <strong>הודעת ”הפרטים חסרים” בחלונית מנוסחת בזהירות רבה יותר.</strong>
           היא קבעה שהדין הישראלי מחייב כל אתר לפרסם הצהרת נגישות ולמנות רכז.
-          חובת הרכז בפרט תלויה בבעל האתר, ולכן ההודעה אומרת עכשיו שהדין מחייב
+          חובת הרכז בפרט תלויה בבעלי האתר, ולכן ההודעה אומרת עכשיו שהדין מחייב
           אתרים רבים בשניהם. אותו שינוי נעשה ב-README, במדריך ההתקנה ובהבהרה.
         </li>
         <li>
@@ -339,7 +458,7 @@
           ב-<code>animation-*</code>, ב-<code>transition-*</code>
           וב-<code>scroll-behavior</code>, ולכן הצהרות הפריסה של האתר יושבות לצד
           אלה של שקוף ללא פגע. יש מתכון להעתקה
-          ב<a href="/setup/#motion-css">מדריך ההתקנה</a>.
+          ב<a href="/setup/reference/#motion-css">מדריך ההתקנה</a>.
         </li>
         <li>
           <strong><code>data-motion-exclude</code></strong>, סלקטור CSS לרכיבים
@@ -379,12 +498,12 @@
       <ul>
         <li>
           <strong>jsDelivr הוא צד שלישי באתר שלכם.</strong> התוסף עדיין לא מבצע
-          בקשות רשת משלו, אבל הדפדפן של המבקר מושך את הסקריפט
+          בקשות רשת משלו, אבל הדפדפן של המבקרים מושך את הסקריפט
           מ-<code>cdn.jsdelivr.net</code>, וזה חושף להם את כתובת ה-IP ואת
           ה-user-agent שלו. זה נכון לכל ספרייה שמתארחת ב-CDN וראוי לומר זאת
           בפשטות: אם מדיניות הפרטיות שלכם מונה צדדים שלישיים בשמם, jsDelivr
           שייך לרשימה. במדריך ההתקנה יש עכשיו
-          <a href="/setup/#selfhost">הוראות לאירוח עצמי</a> לאתרים שמעדיפים לא
+          <a href="/setup/reference/#selfhost">הוראות לאירוח עצמי</a> לאתרים שמעדיפים לא
           להוסיף אחד, והן עונות גם לאתרים שצריכים Subresource Integrity ולכן
           גרסה נעוצה.
         </li>
@@ -406,7 +525,7 @@
         </li>
         <li>
           <strong>ה-bundle קטן יותר למרות התיקונים.</strong> הערות בגיליון
-          הסגנון של החלונית נשלחו לכל מבקר, כי הן יושבות בתוך template string
+          הסגנון של החלונית נשלחו לכל המבקרים, כי הן יושבות בתוך template string
           שהממזער לא יכול לגעת בו. הן מוסרות עכשיו בזמן הבנייה, כמו שהערות
           גיליון הסגנון של העמוד המארח כבר הוסרו. ה-bundle ירד מ-15.95 KB
           ל-15.02 KB ב-gzip.
@@ -437,9 +556,9 @@
           זה דווח כ”ה-bundle לא מגדיר z-index”. הוא תמיד הגדיר, במקום היחיד
           שגיליון סגנון מוחק בחינם.
           <br>
-          הגרסה הגרועה ביותר של זה היא שכבה חוסמת: מבקר שתקוע מאחורי מסך עדכון
-          כפוי או מסך ”אין חיבור” הוא בדיוק מי שעשוי להזדקק לעצירת אנימציות או
-          לניגודיות גבוהה, וזה בדיוק הרגע שבו הכפתור נעלם. שוחזר עם
+          הגרסה הגרועה ביותר של זה היא שכבה חוסמת: מי שתקועים מאחורי מסך עדכון
+          כפוי או מסך ”אין חיבור” הם מי שעשויים להזדקק לעצירת אנימציות או
+          לניגודיות גבוהה, וזה הרגע שבו הכפתור נעלם. שוחזר עם
           <code>elementFromPoint</code> מול שכבה אטומה ב-<code>z-index: 10000</code>,
           ואומת שתוקן.
           <br>
@@ -457,7 +576,7 @@
           <code>filter</code>, <code>perspective</code>, <code>contain</code> או
           <code>will-change</code>. כל אחד מהם הופך אותו ל-containing block עבור
           הכפתור הצף שבתוכו, שמוצב ב-fixed, וזה מזיז את הכפתור בשקט למקום לא
-          מכוון: בלי שגיאה, בלי סיבה ברורה. <code>position: relative</code> פשוט
+          מכוון: בלי שגיאה, בלי סיבה ברורה. <code>position: relative</code>
           הוא בטוח ולא עושה את זה.
         </li>
       </ul>
@@ -486,12 +605,12 @@
         <li>
           <strong>מסלול לייבוא העדפות.</strong>
           <code>window.shakuf.getPrefs()</code> מחזיר את ההגדרות הנוכחיות של
-          המבקר; <code>setPrefs()</code> מחליף אותן ומחיל את התוצאה. מארחים עם
+          המבקרים; <code>setPrefs()</code> מחליף אותן ומחיל את התוצאה. מארחים עם
           bundler יכולים גם להעביר <code>mount({ initialPrefs })</code>, שזורע
           הגדרות רק למבקרים שעדיין אין להם הגדרות שמורות כאן.
           <br>
           זה קיים כדי שאתר שמחליף כלי נגישות אחר לא יאפס בשקט את כל מי שהגדיר
-          טקסט גדול או ניגודיות גבוהה, שזו בדיוק האוכלוסייה שהפיצ׳ר קיים
+          טקסט גדול או ניגודיות גבוהה, שזו האוכלוסייה שהפיצ׳ר קיים
           בשבילה. זה גם מאפשר לאתר לשחזר הגדרות מפרופיל משלו, כך שהעדפה לא
           נשארת תקועה במכשיר אחד.
           <br>
@@ -505,7 +624,7 @@
       <ul>
         <li>
           התוסף עדיין לא משדר דבר ועדיין אין לו שרת. אם אתם שומרים את הפלט של
-          <code>getPrefs()</code> בפרופיל משתמש, זו החלטה שלכם תחת מדיניות
+          <code>getPrefs()</code> בפרופיל של המבקרים, זו החלטה שלכם תחת מדיניות
           הפרטיות שלכם, וכדאי לקבל אותה בכוונה, כי ערכים כמו ”ניגודיות גבוהה”
           או ”גופן ידידותי לדיסלקציה” עשויים להיקרא כהסקה על מוגבלות. זו הסיבה
           שהתוסף לא נוגע בהם.
@@ -516,7 +635,7 @@
       <ul>
         <li>
           הערות CSS מוסרות מה-bundle בזמן הבנייה. הן חיו בתוך template literal,
-          ולכן הממזער לא הגיע אליהן והן נשלחו לכל מבקר: 44% מגיליון הסגנון
+          ולכן הממזער לא הגיע אליהן והן נשלחו לכל המבקרים: 44% מגיליון הסגנון
           המוזרק. אין שינוי בהתנהגות; ה-bundle ירד מ-16.99 KB ל-15.43 KB ב-gzip,
           וזה מה שפינה מקום לשני הפיצ׳רים שלמעלה.
         </li>
@@ -534,7 +653,7 @@
       </div>
 
       <p>
-        שלושה באגים בתצוגה, שכל אחד מהם שבר פיצ׳ר בדיוק עבור האנשים שהוא קיים
+        שלושה באגים בתצוגה, שכל אחד מהם שבר פיצ׳ר עבור האנשים שהוא קיים
         בשבילם. אם אתם על 0.1.0–0.2.0, שדרגו.
       </p>
 
@@ -547,8 +666,8 @@
           <code>none</code>. זה ערך חוקי למאפיין אבל לא פריט חוקי ברשימת filter,
           ולכן כל הגדרה בודדת הפיקה <code>filter: invert(1) none</code>: לא
           תקין, ונזרק כולו. הפעלת שתיים בבת אחת עבדה, וזו הסיבה שזה לא נשם לב.
-          החלונית דיווחה כל הזמן שההגדרה פעילה, ולכן מבקר שלא יכול היה לראות את
-          העמוד לא יכול היה לדעת שהיא לא עשתה דבר. ערכי ברירת המחדל הם עכשיו
+          החלונית דיווחה כל הזמן שההגדרה פעילה, ולכן מי שלא יכלו לראות את
+          העמוד לא יכלו לדעת שהיא לא עשתה דבר. ערכי ברירת המחדל הם עכשיו
           פונקציות זהות.
         </li>
         <li>
@@ -590,7 +709,7 @@
           <strong><code>data-mount</code></strong>: סלקטור CSS לרכיב שלתוכו
           מעגנים, במקום <code>&lt;body&gt;</code>. נדרש לאפליקציות שמסמנות את
           ילדי <code>body</code> כ-<code>inert</code> מאחורי חוסם במסך מלא, מה
-          שהיה מנטרל את התוסף בדיוק ברגע שבו מבקר תקוע מול אחד כזה.
+          שהיה מנטרל את התוסף ברגע שבו מבקרים תקועים מול אחד כזה.
         </li>
         <li>
           <strong><code>window.shakuf</code></strong>: שליטה מהעמוד המארח,
@@ -601,7 +720,7 @@
         </li>
         <li>
           <strong><code>data-hidden</code></strong>: התחלה עם כפתור צף מוסתר,
-          למארחים שכבר יודעים שהמבקר כיבה אותו. חוסך ציור של הכפתור ואז הסרתו
+          למארחים שכבר יודעים שהמבקרים כיבו אותו. חוסך ציור של הכפתור ואז הסרתו
           בכל טעינה.
         </li>
         <li>
@@ -617,14 +736,14 @@
         <li>
           <strong>פיצ׳ר אחד שנכשל נטרל את השאר.</strong> קריאות ההחלה לא היו
           מוגנות, ולכן זריקה אחת סיימה את הלולאה. בטעינה זה אומר ששאר ההעדפות
-          השמורות של המבקר פשוט לא הוחלו; בלחיצה זה אומר שהשמירה ורענון
+          השמורות של המבקרים לא הוחלו; בלחיצה זה אומר שהשמירה ורענון
           החלונית לא רצו, והבקר נראה מת. כל פיצ׳ר מבודד עכשיו.
         </li>
         <li>
           <strong>שינוי שנכשל הוכרז כהצלחה.</strong> החלונית הכריזה על המצב
           החדש מיד אחרי שביקשה אותו, בין אם נכנס לתוקף ובין אם לא, ואמרה לאדם
           היחיד שלא רואה את המסך שמשהו קרה כשלא קרה. ההכרזות מתארות עכשיו מה
-          באמת התרחש, וכישלון אומר זאת.
+          התרחש, וכישלון אומר זאת.
         </li>
         <li>
           <strong>הכיוון היה קבוע בקוד.</strong> גיליון הסגנון של התוסף עצמו קיבע
@@ -683,7 +802,7 @@
           עצמו, לעולם לא על ידי שינוי העמוד המארח.
         </li>
         <li>
-          כל שינוי מופעל על ידי המבקר, הפיך בלחיצה אחת, ונשמר רק
+          כל שינוי מופעל על ידי המבקרים, הפיך בלחיצה אחת, ונשמר רק
           ב-<code>localStorage</code> של הדפדפן. אין שרת, אין חשבון, אין איסוף
           מידע.
         </li>
@@ -701,12 +820,12 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/setup/reference/">כל האפשרויות</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/disclaimer/">הבהרה</a></li>

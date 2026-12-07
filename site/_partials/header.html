@@ -13,15 +13,16 @@
   app.js swaps its label for a real <button aria-expanded aria-controls>,
   closes the menu on Escape and when focus leaves it.
   "תפריט נגישות" calls shakuf.open() (app.js, data-shakuf-open), shown once the
-  widget is ready. On the homepage the panel is docked in the hero with no
-  corner launcher, so this is how a visitor anywhere on the page reaches it;
-  elsewhere it opens the same panel as the corner button.
+  widget is ready, and opens the same accessibility menu as the corner button
+  on every page (the homepage hero is a non-interactive demo since
+  2026-12-07). The phone nav toggle reads "ניווט", not "תפריט", so it is not
+  confused with the accessibility menu (glossary).
 -->
 <header class="head">
   <div class="wrap">
     <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
-    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <label for="nav-open" class="hbtn menu-btn">ניווט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>

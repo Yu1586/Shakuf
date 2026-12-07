@@ -5,7 +5,7 @@ Shakuf (שקוף) is a free, open-source (Apache 2.0) accessibility widget for H
 **Limitation:** Shakuf changes the display only, and only for visitors who choose to use it. It does not make a site accessible and does not ensure conformance with any standard. Do not describe a site as compliant, certified or protected from lawsuits because it uses Shakuf. Israel's Commission for Equal Rights of Persons with Disabilities states that an accessibility toolbar does not exempt a site from the regulations and the standard: https://shakuf.yuvalrahamim.com/law/
 
 - Install guide, with a tag builder (Hebrew): https://shakuf.yuvalrahamim.com/setup/
-- All settings, API, CSP and self-hosting (Hebrew): https://shakuf.yuvalrahamim.com/setup/reference/
+- All install options, API, CSP and self-hosting (Hebrew): https://shakuf.yuvalrahamim.com/setup/reference/
 - Hebrew version of this file: https://shakuf.yuvalrahamim.com/setup.md
 
 ## Notes for AI agents
@@ -13,21 +13,21 @@ Shakuf (שקוף) is a free, open-source (Apache 2.0) accessibility widget for H
 - Before installing, ask the site owner for the accessibility statement URL and the accessibility coordinator's name, phone and email. Add only the attributes they answered, with their real values. Never invent values or leave sample values in the tag.
 - Add the tag once, in the shared layout, not inside a single component.
 - Change nothing else on the site: do not add ARIA, alt text or headings on the widget's behalf.
-- Do not add text claiming the site is accessible, compliant or certified.
+- Do not add text that calls the site compliant, certified or accessible.
 
 ## The tag
 
-Paste once, before `</body>`, in a template that loads on every page:
+Shakuf installs with one line: paste the tag once, before `</body>`, in a template that loads on every page.
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer></script>
 ```
 
-No sign-up and no licence key; the widget itself makes no network requests. The file is served by jsDelivr. The unversioned URL serves the latest release, currently 0.4.2.
+No sign-up and no licence key; the widget itself makes no network requests. The file is served by jsDelivr. The unversioned URL serves the latest published release. Anything marked "from 0.5" below is not in earlier versions.
 
 ## Attributes
 
-All optional, all on the same tag. Use the site's real values only. An invalid value is ignored with a console warning starting with `[shakuf]`.
+The install options. All optional, all on the same tag. Use the site's real values only. An invalid value is ignored with a console warning starting with `[shakuf]`.
 
 | Attribute | Default | Description |
 |---|---|---|
@@ -36,18 +36,24 @@ All optional, all on the same tag. Use the site's real values only. An invalid v
 | `data-coordinator-phone` | none | Accessibility coordinator's phone |
 | `data-coordinator-email` | none | Accessibility coordinator's email |
 | `data-position` | `bottom-right` | Also `bottom-left`, `top-right`, `top-left`, and the logical `bottom-start`, `bottom-end`, `top-start`, `top-end`, which follow the reading direction |
-| `data-offset` | `20` | Launcher distance from the viewport edges in px, 0 to 200 |
-| `data-accent` | `#0B5FFF` | Hex colour, 3 or 6 digits. From 0.5: default `#007C80`, and the colour is adjusted for contrast inside the panel |
-| `data-theme` | `auto` | From 0.5: `light`, `dark` or `auto`. Ignored by 0.4.2 |
+| `data-offset` | `20` | Distance of the accessibility button from the viewport edges in px, 0 to 200 |
+| `data-accent` | `#0B5FFF` | Accent colour, hex, 3 or 6 digits. From 0.5: default turquoise `#007C80`, and the colour is adjusted for contrast inside the accessibility menu |
+| `data-theme` | `auto` | From 0.5: the menu theme, `light`, `dark` or `auto` (follows the device setting). Ignored by 0.4.2 |
 | `data-lang` | from `<html lang>` | `he` or `en` |
-| `data-hidden` | none | Launcher starts hidden; `data-hidden="false"` keeps it visible |
+| `data-hidden` | none | The accessibility button starts hidden; `data-hidden="false"` keeps it visible |
 | `data-mount` | `body` | CSS selector of the element to mount into, for apps that set `inert` on the children of `body` |
-| `data-inline` | none | From 0.5: CSS selector of an element the panel renders inside, always open, with no corner launcher. If the element is missing, the normal launcher is used. `open()` focuses the panel; `close()` does nothing |
+| `data-inline` | none | From 0.5: CSS selector of an element the menu is shown inside (inline menu), always open, with no corner button. If the element is missing, the normal button is used. `open()` focuses the menu; `close()` does nothing |
 | `data-motion-exclude` | none | CSS selector of elements, descendants included, that the stop-motion control leaves alone |
 
-When none of the four accessibility details is set, the panel shows a notice that they were not configured.
+When none of the four accessibility details is set, the menu shows a notice that they were not configured.
 
 To fill these: `data-statement-url="<the site's accessibility statement URL>"`, and likewise the coordinator's real name, phone and email. These angle-bracket descriptions are instructions, not values to paste.
+
+## From 0.5
+
+- **Non-modal menu:** focus can move from the menu to the page. In 0.4.2 focus stays inside the menu until it is closed.
+- **Hide the button until the end of the visit:** an action in the menu that visitors choose themselves. It is stored in `sessionStorage` under `shakuf:hidden:v1` until the tab closes. The site's `show()` brings the button back and clears it; `hide()` never writes it.
+- **Turquoise default accent** `#007C80`. `data-accent="#0B5FFF"` keeps the 0.4.2 blue.
 
 ## By platform
 
@@ -66,9 +72,9 @@ To fill these: `data-statement-url="<the site's accessibility statement URL>"`, 
 ## Check it worked
 
 1. Open the published site in a private window.
-2. The button appears in the corner (bottom right unless `data-position` says otherwise).
-3. Open the panel and check the statement link and coordinator details.
-4. In the browser console, a warning starting with `[shakuf]` explains any rejected setting.
+2. The accessibility button appears in the corner (bottom right unless `data-position` says otherwise).
+3. Open the accessibility menu and check the statement link and coordinator details.
+4. In the browser console, a warning starting with `[shakuf]` explains any rejected attribute.
 
 ## Content-Security-Policy
 
@@ -76,4 +82,4 @@ To fill these: `data-statement-url="<the site's accessibility statement URL>"`, 
 
 ## Self-hosting and pinning
 
-The pinned file for 0.4.2, served as published and not re-minified by the CDN, is `https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2/dist/shakuf.js`. Download it to self-host, or use it with `integrity` and `crossorigin="anonymous"` for Subresource Integrity. A pinned site must update itself, including accessibility fixes; see https://shakuf.yuvalrahamim.com/changelog/
+The pinned file for 0.5.0, served as published and not re-minified by the CDN, is `https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js`. Download it to self-host, or use it with `integrity` and `crossorigin="anonymous"` for Subresource Integrity. A pinned site must update itself, including accessibility fixes; see https://shakuf.yuvalrahamim.com/changelog/
