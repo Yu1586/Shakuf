@@ -74,7 +74,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3a2d01a6">
+<link rel="stylesheet" href="/style.css?v=e68cceb4">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -96,6 +96,7 @@
       </ul>
     </nav>
     <div class="head-end">
+      <button class="hbtn a11y-open" type="button" data-shakuf-open hidden><svg class="a11y-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg><span class="pl">תפריט נגישות</span></button>
       <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
       <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
     </div>
@@ -140,21 +141,15 @@
       <span class="lens-tag" id="lens-tag" aria-hidden="true">העדשה: טקסט גדול וניגודיות גבוהה</span>
 
       <!-- WIDGET-INTEGRATION
-           The real widget drives this stage. The site loads site/shakuf.js like any installed site, and the card below
-           opens that widget's own panel (data-shakuf-open, wired in app.js on shakuf:ready). Every choice in it changes
-           the whole page, the sample site and the lens included. The panel is not docked inside the stage: its launcher,
-           panel and reading ruler are position: fixed to the viewport (packages/core/src/ui/styles.ts), and its layout
-           and focus-cover read the viewport size, so data-mount on a container cannot place it here without breaking
-           the ruler and keeping the launcher off screen once the stage scrolls away. The sample sits at the inline end,
-           so the open panel, at the viewport's bottom right, covers this card and not the sample. -->
-      <div class="dock">
-        <div class="try">
-          <h2 class="try-h" id="try-h">זה התפריט שהמבקרים יקבלו</h2>
-          <p>אותו קובץ שמותקן באתרים פועל גם בעמוד הזה. כל בחירה בתפריט משנה את כל העמוד, כולל האתר לדוגמה, ונשמרת רק בדפדפן הזה.</p>
-          <button class="btn btn-primary try-open" type="button" data-shakuf-open hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg>פתיחת תפריט הנגישות</button>
-          <p class="try-note">התפריט נפתח גם מהכפתור בפינת המסך, בכל עמוד באתר.</p>
-          <p class="try-off" id="try-off" hidden>התוסף לא נטען בעמוד, ולכן התפריט לא זמין כאן כרגע.</p>
-        </div>
+           The real widget's own panel, docked in the sample site's corner: the script tag at the end of this page loads
+           site/shakuf.js with data-inline="#a11y-dock", so the panel renders inside .dock, open and in the page flow,
+           with no corner launcher (inline mode, packages/core, 320e09f). Every choice in it changes the whole page, the
+           sample site and the lens included. The dock gives it its height; the panel scrolls inside. The header's
+           "תפריט נגישות" button (data-shakuf-open) calls shakuf.open(), which focuses this panel's title and scrolls
+           to it, so the menu stays reachable from anywhere on the page. -->
+      <div class="dock" id="a11y-dock">
+        <p class="dock-off" id="dock-off" hidden>התוסף לא נטען בעמוד, ולכן תפריט הנגישות לא מוצג כאן כרגע.</p>
+      </div>
       </div>
     </div>
   </div>
@@ -249,7 +244,7 @@
 <!-- FOOTER:END -->
 
 <script src="/app.js?v=8ea48264" defer></script>
-<script src="/home.js?v=0d70b40f" defer></script>
-<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
+<script src="/home.js?v=3acddacc" defer></script>
+<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" data-inline="#a11y-dock" defer></script>
 </body>
 </html>

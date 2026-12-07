@@ -1,8 +1,8 @@
-/* שקוף homepage: the lens over the sample site, and the card that opens the real widget.
+/* שקוף homepage: the lens over the sample site, and the real panel docked in it.
  *
  * Loaded after app.js and before shakuf.js (all defer, so in that order).
  * Without JavaScript the stage still shows the sample site; the lens is simply
- * absent, and the card's open button stays hidden.
+ * absent, and the dock stays empty.
  */
 (function () {
   'use strict';
@@ -58,16 +58,15 @@
     if (reduce.addEventListener) reduce.addEventListener('change', rest);
   }
 
-  // ---- The real widget (WIDGET-INTEGRATION) -------------------------------
+  // ---- The docked panel (WIDGET-INTEGRATION) ------------------------------
   //
-  // The stage is driven by the widget this page loads, like any installed site.
-  // The card's button (data-shakuf-open) is wired in app.js once shakuf:ready
-  // fires. If the widget never arrives (blocked, failed), say so once the page
-  // has loaded rather than leave a card that promises a menu.
-  var tryOff = document.getElementById('try-off');
-  if (tryOff) {
+  // The widget renders its own panel into .dock (data-inline on the script
+  // tag). If it never arrives (blocked, failed), say so in the dock once the
+  // page has loaded, rather than leave an empty corner.
+  var dockOff = document.getElementById('dock-off');
+  if (dockOff) {
     var seen = !!window.shakuf;
     document.addEventListener('shakuf:ready', function () { seen = true; });
-    window.addEventListener('load', function () { if (!seen && !window.shakuf) tryOff.hidden = false; });
+    window.addEventListener('load', function () { if (!seen && !window.shakuf) dockOff.hidden = false; });
   }
 })();

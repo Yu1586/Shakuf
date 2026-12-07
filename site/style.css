@@ -131,6 +131,9 @@ strong, b { font-weight: var(--w-bold); }
 .head-end { margin-inline-start: auto; display: flex; gap: var(--s-2); }
 .hbtn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-block-size: var(--h-sm); min-inline-size: var(--h-sm); padding-inline: var(--s-4); border-radius: var(--r-2); border: 1px solid var(--edge); background: var(--bg); color: var(--fg); font: var(--w-medium) var(--t-1) / 1 var(--font); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-1), border-color var(--dur-1), color var(--dur-1); }
 .hbtn svg { inline-size: 12px; block-size: 12px; flex: none; }
+.hbtn .a11y-ico { inline-size: 18px; block-size: 18px; }
+/* Where the inline nav is tight, the accessibility-menu button keeps its name but shows only the icon. */
+@media (max-width: 1240px) { .hbtn.a11y-open { padding-inline: 0; } .hbtn.a11y-open .pl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .hbtn:hover { border-color: var(--fg); }
 .hbtn[aria-pressed="true"], .hbtn[aria-expanded="true"], .nav-state:checked + .menu-btn { background: var(--inverse-bg); color: var(--inverse-fg); border-color: var(--inverse-bg); }
 .hbtn-ink { background: var(--inverse-bg); color: var(--inverse-fg); border-color: var(--inverse-bg); font-weight: var(--w-bold); }
@@ -149,7 +152,7 @@ strong, b { font-weight: var(--w-bold); }
   .nav a { display: flex; min-block-size: var(--h-md); border-block-end: var(--rule-w) solid var(--rule); padding-inline: 0; font-size: var(--t-2); font-weight: var(--w-semibold); color: var(--fg); }
   .nav a:hover { color: var(--accent-text); }
 }
-@media (max-width: 420px) { .hbtn .pl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hbtn.pause { padding-inline: 0; } .head .wrap { padding-inline: var(--s-4); } }
+@media (max-width: 420px) { .hbtn .pl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hbtn.pause, .hbtn.a11y-open { padding-inline: 0; } .head .wrap { padding-inline: var(--s-4); } }
 
 /* ---- Buttons -------------------------------------------------------------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3); min-block-size: var(--h-md); padding-inline: var(--s-6); border-radius: var(--r-2); border: 1px solid transparent; font: var(--w-bold) var(--t-2) / 1.2 var(--font); text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--dur-1), border-color var(--dur-1), color var(--dur-1); }
@@ -242,18 +245,13 @@ strong, b { font-weight: var(--w-bold); }
   .law > * { padding-block: var(--s-9); }
 }
 
-/* ---- Hero stage: a real-size sample site, the lens, and the card that opens the real widget */
+/* ---- Hero stage: a real-size sample site, the lens, and the real widget panel docked in its corner (inline mode) */
 .stage-row { padding: var(--cell); background: var(--surface); border-block-start: var(--rule-w) solid var(--rule); }
 .stage-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-1) var(--s-4); margin-block-end: var(--s-4); font-size: var(--t-1); }
 .stage-cap b { font-weight: var(--w-bold); } .stage-cap span { color: var(--fg-muted); }
 .stage { position: relative; min-block-size: 780px; border-radius: var(--r-3); overflow: hidden; box-shadow: var(--e-stage); background: var(--bg); }
-.dock { position: absolute; z-index: var(--z-stage-panel); inset-block-start: 112px; inset-inline-start: var(--s-6); inline-size: min(340px, 30%); }
-/* The open panel sits at the viewport's bottom right, over this card, so the sample's content keeps to the other side. */
-.try { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6); border-radius: var(--r-3); background: var(--bg); box-shadow: var(--e-stage); }
-.try-h { margin: 0; font-size: var(--t-3); font-weight: var(--w-bold); line-height: var(--lh-ui); }
-.try p { margin: 0; }
-.try-note, .try-off { font-size: var(--t-1); color: var(--fg-muted); }
-.try-open svg { inline-size: 24px; block-size: 24px; }
+.dock { position: absolute; z-index: var(--z-stage-panel); inset-block: 84px 24px; inset-inline-end: 20px; inline-size: 380px; }
+.dock-off { margin: 0; padding: var(--s-5); border-radius: var(--r-3); background: var(--bg); box-shadow: var(--e-stage); font-size: var(--t-1); color: var(--fg-muted); }
 .lens { position: absolute; z-index: var(--z-stage-lens); inset-block-start: 0; left: 0; inline-size: 280px; block-size: 280px; border-radius: 50%; overflow: hidden; pointer-events: none; background: var(--demo-hc-bg); color: var(--demo-hc-fg); transform: translate(var(--lx, 300px), var(--ly, 40px)); transition: transform calc(var(--dur-2) * var(--move)) var(--ease-out); box-shadow: 0 0 0 2px var(--accent), 0 0 0 8px var(--accent-glow-30), 0 18px 40px rgb(15 30 34 / 0.22); }
 .lens-tag { position: absolute; z-index: var(--z-stage-lens); inset-block-start: 0; left: 0; transform: translate(calc(var(--lx, 300px) + 140px - 50%), calc(var(--ly, 40px) + 296px)); transition: transform calc(var(--dur-2) * var(--move)) var(--ease-out); white-space: nowrap; padding: var(--s-2) var(--s-3); border-radius: var(--r-2); background: var(--inverse-bg); color: var(--inverse-fg); font-size: var(--t-1); font-weight: var(--w-semibold); pointer-events: none; }
 
@@ -264,11 +262,11 @@ strong, b { font-weight: var(--w-bold); }
 .sample-bar { display: flex; align-items: center; gap: 28px; padding: 0 40px; block-size: 64px; border-block-end: 1px solid #E3E6E9; font-size: 1rem; }
 .sample-bar b { font-size: 1.25rem; margin-inline-end: auto; order: -1; color: #1F2A33; }
 .sample-bar span { color: #4A545E; }
-.sample-main { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 48px 40px; inline-size: 66%; margin-inline-start: auto; }
+.sample-main { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 48px 40px; inline-size: 66%; }
 .sample .h4 { grid-column: 1 / -1; font: 700 2.5rem/1.15 system-ui, "Segoe UI", sans-serif; margin: 0; color: #1F2A33; }
 .sample .img { block-size: 180px; border-radius: 12px; background: repeating-linear-gradient(135deg, #ECE6DF 0 14px, #E0D8CF 14px 28px); }
 .sample .hours b, .sample-row b { display: block; color: #1F2A33; }
-.sample-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 40px; padding-block-start: 28px; border-block-start: 1px solid #E3E6E9; inline-size: calc(66% - 40px); margin-inline-start: auto; }
+.sample-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 40px; padding-block-start: 28px; border-block-start: 1px solid #E3E6E9; inline-size: calc(66% - 40px); }
 .sample .cta { display: inline-flex; padding: 12px 22px; border-radius: 8px; background: #3B4650; color: #FFFFFF; font-weight: 700; margin-block-start: 8px; }
 /* inside the lens: the same sample, magnified 1.6x, in a high-contrast visitor's colours */
 .lens .sample { position: absolute; top: 0; left: 0; inline-size: var(--sw, 1182px); min-block-size: 780px; background: var(--demo-hc-bg); color: var(--demo-hc-fg); transform-origin: var(--cx, 440px) var(--cy, 180px); transform: translate(calc(var(--lx, 300px) * -1), calc(var(--ly, 40px) * -1)) scale(1.6); transition: transform calc(var(--dur-2) * var(--move)) var(--ease-out), transform-origin calc(var(--dur-2) * var(--move)) var(--ease-out); }
@@ -288,8 +286,7 @@ strong, b { font-weight: var(--w-bold); }
   .lens { inline-size: 180px; block-size: 180px; }
   .lens .sample { inline-size: var(--sw, 390px); block-size: 380px; min-block-size: 0; }
   .lens-tag { transform: translate(calc(var(--lx, 100px) + 90px - 50%), calc(var(--ly, 40px) + 192px)); }
-  .dock { position: relative; inset: auto; inline-size: auto; padding: var(--s-5) var(--cell) 0; }
-  .try { padding: 0; box-shadow: none; background: none; }
+  .dock { position: relative; inset: auto; inline-size: calc(100% - 32px); block-size: 560px; margin: var(--s-5) auto 0; }
 }
 
 /* ---- Footer ---------------------------------------------------------------- */

@@ -48,7 +48,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3a2d01a6">
+<link rel="stylesheet" href="/style.css?v=e68cceb4">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -70,6 +70,7 @@
       </ul>
     </nav>
     <div class="head-end">
+      <button class="hbtn a11y-open" type="button" data-shakuf-open hidden><svg class="a11y-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg><span class="pl">תפריט נגישות</span></button>
       <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
       <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
     </div>
@@ -127,6 +128,7 @@
         <tr role="row"><td role="cell" class="v">data-lang</td><td role="cell" data-label="ברירת מחדל">לפי <code>&lt;html lang&gt;</code></td><td role="cell"><code>he</code> או <code>en</code>. בלי המאפיין התוסף עוקב אחרי שפת העמוד, גם כשהיא מתחלפת בלי טעינה מחדש. כששפת העמוד לא עברית ולא אנגלית, התפריט בעברית</td></tr>
         <tr role="row"><td role="cell" class="v">data-hidden</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">הכפתור מתחיל מוסתר. לאתרים ששומרים בעצמם העדפה להסתיר את כפתור הנגישות, כדי שהכפתור לא יופיע לרגע בכל טעינה. <code>data-hidden="false"</code> משאיר אותו גלוי. <a href="#hide">הסתרה לביקור</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-mount</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>body</bdi></td><td role="cell">סלקטור <span class="ltr">CSS</span> של האלמנט שהתוסף נטען לתוכו. נדרש באפליקציות שמסמנות <code>inert</code> על הילדים של <code>body</code>, <a href="#mount">הפירוט למטה</a></td></tr>
+        <tr role="row"><td role="cell" class="v">data-inline</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell"><span class="tag">מגרסה 0.5</span> סלקטור <span class="ltr">CSS</span> של אלמנט בעמוד. התפריט מוצג בתוכו, פתוח תמיד, בלי כפתור בפינה. <a href="#inline">הפירוט למטה</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-motion-exclude</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">סלקטור <span class="ltr">CSS</span> של אלמנטים, <strong>כולל הצאצאים שלהם</strong>, שעצירת האנימציות של התוסף לא נוגעת בהם. לאתרים עם מצב <code>prefers-reduced-motion</code> משלהם. רוב האתרים לא צריכים אותו, <a href="#motion-css">הפירוט למטה</a></td></tr>
       </tbody>
     </table>
@@ -153,6 +155,22 @@
   <h3 id="hide">הסתרת הכפתור עד סוף הביקור</h3>
   <p>בתפריט תהיה פעולה שמסתירה את הכפתור עד שהלשונית נסגרת, עם הודעה שמאפשרת לבטל. הבחירה נשמרת ב־<code>sessionStorage</code> במפתח <code>shakuf:hidden:v1</code>, וההעדפות שהופעלו נשארות פעילות.</p>
   <p><code>data-hidden</code>, <code>hide()</code> ו־<code>show()</code> שומרים על המשמעות שלהם, והקריאה האחרונה של האתר קובעת: <code>show()</code> מחזיר את הכפתור ומבטל גם הסתרה לביקור.</p>
+
+  <h3 id="inline">תפריט מוטמע בעמוד: <code>data-inline</code></h3>
+  <p>עם <code>data-inline</code>, או <code>mount({ inline })</code> שמקבל אלמנט או סלקטור, התפריט מוצג בתוך האלמנט שנבחר, כחלק מהעמוד, במקום להיפתח מכפתור בפינה. מתאים לדף הגדרות נגישות או להדגמה. כך הוא מוצג בעמוד הבית של האתר הזה.</p>
+  <div class="code" data-copy="התקנה עם data-inline">
+    <div class="code-bar"><span lang="en">html · data-inline</span></div>
+    <pre tabindex="0" aria-label="דוגמת קוד: התקנה עם data-inline"><code>&lt;div id="a11y-settings"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
+        data-inline="#a11y-settings" defer&gt;&lt;/script&gt;</code></pre>
+  </div>
+  <ul>
+    <li>כל ההגדרות חלות על העמוד כולו, כמו תמיד. השמירה, ההכרזות לקורא המסך, <code>data-theme</code>, <code>data-accent</code> ועצירת התנועה לא משתנים.</li>
+    <li>אין כפתור בפינה, כפתור סגירה, ”הסתרת הכפתור” או מיקום.</li>
+    <li>התפריט ברוחב האלמנט ובגובה של עד גובה האלמנט, ונגלל בתוכו כשהאלמנט נמוך ממנו. לאלמנט בלי גובה מוגדר התפריט בגובה התוכן שלו.</li>
+    <li>אם האלמנט לא נמצא, נרשמת אזהרה אחת ב־Console, והתוסף חוזר לכפתור הרגיל בפינה.</li>
+    <li><code>open()</code> מעביר את המיקוד לכותרת התפריט וגולל אליו. <code>close()</code> לא עושה דבר. <code>hide()</code> ו־<code>show()</code> מסתירים ומציגים את התפריט עצמו.</li>
+  </ul>
 
   <h3 id="panel">תפריט לא מודאלי</h3>
   <p>בגרסה 0.4.2 התפריט מודאלי: כשהוא פתוח, המיקוד נשאר בתוכו עד שסוגרים אותו. מגרסה 0.5 אין מלכודת מיקוד: אפשר להעביר את המיקוד מהתפריט אל העמוד, ו־Escape בתוך התפריט סוגר אותו.</p>

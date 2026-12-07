@@ -42,6 +42,7 @@ All optional, all on the same tag. Use the site's real values only. An invalid v
 | `data-lang` | from `<html lang>` | `he` or `en` |
 | `data-hidden` | none | Launcher starts hidden; `data-hidden="false"` keeps it visible |
 | `data-mount` | `body` | CSS selector of the element to mount into, for apps that set `inert` on the children of `body` |
+| `data-inline` | none | From 0.5: CSS selector of an element the panel renders inside, always open, with no corner launcher. If the element is missing, the normal launcher is used. `open()` focuses the panel; `close()` does nothing |
 | `data-motion-exclude` | none | CSS selector of elements, descendants included, that the stop-motion control leaves alone |
 
 When none of the four accessibility details is set, the panel shows a notice that they were not configured.
