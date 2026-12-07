@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Body font: Noto Sans Hebrew replaces Playpen and Assistant
+
+- **Said by:** Yuval: "I don't like the playful font, we need to replace it", then "pick what fits the best" after a sheet of 8 body fonts under Secular One headings.
+- **Picked by Claude:** Noto Sans Hebrew for all body text on every page (homepage included), replacing Playpen Sans Hebrew and Assistant. Reason: the largest and sturdiest letters at body sizes of the eight, which suits an accessibility product, and it sits well under Secular One. One body font site-wide.
+- **Unchanged:** Secular One for headings, buttons and labels.
+
 ## 2026-12-07 · Simple homepage p1, short and confident tone
 
 - **Decided by:** Yuval, on `directions/simple/` (p1, p2, p3, tones).
