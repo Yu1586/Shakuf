@@ -9,9 +9,9 @@
  * without overrides.
  *
  * Motion (H10): anything that moves multiplies its duration by --move, which
- * is 0 when any of three paths is set: the OS reduced-motion setting, the page
- * pause (html[data-motion="paused"]) or the widget's own stop-motion
- * (html[data-shakuf-motion="off"]). Nothing on the site starts at opacity 0,
+ * is 0 under the OS reduced-motion setting or the widget's own stop-motion
+ * (html[data-shakuf-motion="off"]). The site has no animations and no page
+ * pause control (2026-12-07); only colour changes of 150 ms or less remain. Nothing on the site starts at opacity 0,
  * there is no hover lift, no reveal on scroll and no `transition: all`.
  */
 
@@ -103,7 +103,6 @@ html[data-motion="paused"], html[data-shakuf-motion="off"] { --move: 0; }
 /* ---- Base ---------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; scroll-padding-block-start: var(--scroll-pad); }
-@media (prefers-reduced-motion: no-preference) { html:not([data-motion="paused"]):not([data-shakuf-motion="off"]) { scroll-behavior: smooth; } }
 body { margin: 0; font-family: var(--f-text); font-size: var(--t-2); line-height: var(--lh-body); overflow-wrap: break-word; }
 h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-family: var(--f-head); font-weight: 400; letter-spacing: 0; line-height: var(--lh-heading); }
 h3 { font-size: var(--t-3); line-height: var(--lh-h3); }
@@ -153,8 +152,6 @@ strong, b { font-weight: var(--w-semibold); }
 .hbtn svg { inline-size: 14px; block-size: 14px; flex: none; }
 .hbtn .a11y-ico { inline-size: 20px; block-size: 20px; }
 .hbtn:hover { background: var(--accent-soft-2); }
-.hbtn.pause { background: var(--surface); }
-.hbtn.pause:hover { background: var(--surface-2); }
 .hbtn[aria-pressed="true"], .hbtn[aria-expanded="true"], .nav-state:checked + .menu-btn { background: var(--inverse-bg); color: var(--inverse-fg); }
 .nav-state { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; pointer-events: none; }
 .nav-state:focus-visible + .menu-btn { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-offset); }
@@ -169,7 +166,7 @@ strong, b { font-weight: var(--w-semibold); }
   .nav a { display: flex; min-block-size: var(--h-md); padding-inline: var(--s-4); font-size: var(--t-2); color: var(--fg); }
   .nav a:hover, .nav a[aria-current="page"] { background: var(--bg); }
 }
-@media (max-width: 560px) { .hbtn .pl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hbtn.pause, .hbtn.a11y-open { padding-inline: 0; } }
+@media (max-width: 560px) { .hbtn .pl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hbtn.a11y-open { padding-inline: 0; } }
 
 /* ---- Buttons -------------------------------------------------------------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3); min-block-size: var(--h-lg); padding-inline: var(--s-7); border-radius: var(--r-pill); border: 0; font: 400 var(--t-ui) / 1.2 var(--f-ui); text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--dur-1), color var(--dur-1); }
@@ -362,7 +359,7 @@ details { margin-block: 0 var(--s-2); padding-inline: var(--s-5); border-radius:
 details + details { margin-block-start: 0; }
 summary { display: flex; align-items: center; gap: var(--s-3); min-block-size: var(--h-md); padding-block: var(--s-4); cursor: pointer; font-family: var(--f-ui); list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: ""; flex: none; inline-size: 8px; block-size: 8px; border: solid var(--accent-text); border-width: 0 0 2px 2px; transform: rotate(45deg); transition: transform calc(var(--dur-1) * var(--move)) var(--ease-out); }
+summary::before { content: ""; flex: none; inline-size: 8px; block-size: 8px; border: solid var(--accent-text); border-width: 0 0 2px 2px; transform: rotate(45deg); }
 details[open] > summary::before { transform: rotate(-45deg); }
 summary h3, summary h2 { margin: 0 !important; font-size: var(--t-3); }
 summary:hover { color: var(--accent-text); }

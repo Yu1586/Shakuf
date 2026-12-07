@@ -1,4 +1,4 @@
-/* שקוף site: copy buttons, the page pause, the phone menu, platform tabs,
+/* שקוף site: copy buttons, the phone menu, platform tabs,
  * disclosure helpers and the buttons that open the real widget.
  *
  * External file rather than inline, because the CSP is script-src 'self'.
@@ -84,24 +84,6 @@
     btn.setAttribute('aria-label', T.copy + ': ' + (block.getAttribute('data-copy') || T.code));
     (block.querySelector('.code-bar') || block).appendChild(btn);
     wire(btn, function () { return textOf(block); });
-  });
-
-  // ---- Page pause (H10) ------------------------------------------------
-  //
-  // One of the three motion stop paths. It sets html[data-motion="paused"],
-  // which zeroes --move in style.css, stops smooth scrolling, and keeps the
-  // homepage lens at rest (home.js reads the same attribute). The widget
-  // watches the same attribute to stop its own panel's movement.
-  document.querySelectorAll('[data-pause]').forEach(function (btn) {
-    var label = btn.querySelector('.pl');
-    var root = document.documentElement;
-    function set(on) {
-      if (on) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (label) label.textContent = on ? (EN ? 'Motion stopped' : 'התנועה עצורה') : (EN ? 'Stop motion' : 'עצירת תנועה');
-    }
-    btn.hidden = false;
-    btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
   });
 
   // ---- Phone menu --------------------------------------------------------

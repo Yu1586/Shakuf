@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Homepage hero becomes a scripted demo; header pause removed
+
+- **Said by:** Yuval: removed the hero's "משנה תצוגה. לא מתקן אתר." link; "remove עצירת תנועה button"; then "make the תפריט נגישות menu not actually working but just a demo, like a live demo of a website with a mouse interacting with it like an actual user", and replace the ceramics-class sample with "something more realistic and everyday".
+- **Pause button:** removed from the header on every page. At that point the site had no animations, so nothing needed pausing; the accessibility statement was updated. H10's three stop paths now apply to the one animation the new demo adds: the OS setting, the demo's own pause button (WCAG 2.2.2 requires one for motion longer than 5 s) and the widget's stop-motion.
+- **Hero:** a looping, non-interactive demo replaces the docked real panel: a pointer opens the panel on an everyday sample site and changes settings, and the page in the demo reacts. This reverses the Phase 2 answer (real panel instead of a loop) at Yuval's request. The real widget returns to its corner launcher on the homepage; the inline mode stays in the widget as an installer option.
+
 ## 2026-12-07 · Body font: Noto Sans Hebrew replaces Playpen and Assistant
 
 - **Said by:** Yuval: "I don't like the playful font, we need to replace it", then "pick what fits the best" after a sheet of 8 body fonts under Secular One headings.
