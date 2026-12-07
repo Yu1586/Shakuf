@@ -182,7 +182,8 @@
       var v = f.el.value.trim();
       if (v && (!f.check || f.check(v))) attrs.push([f.attr, v]);
     });
-    if (accent && accent !== DEF) attrs.push(['data-accent', accent]);
+    // Always written, the default included: a cached 0.4.2 (blue by default) then shows the same colour.
+    if (accent) attrs.push(['data-accent', accent]);
     var pos = box.querySelector('input[name="pos"]:checked');
     if (pos && pos.value !== 'bottom-right') attrs.push(['data-position', pos.value]);
     if (lang.value) attrs.push(['data-lang', lang.value]);

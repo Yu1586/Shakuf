@@ -162,6 +162,26 @@
     document.querySelectorAll('details[data-open-wide]').forEach(function (d) { d.open = true; });
   }
 
+  // ---- Scrolling tables ----------------------------------------------------
+  //
+  // A wide table ships with tabindex="0" so a keyboard user can scroll it
+  // sideways. On a phone the table is stacked and does not scroll, and a focus
+  // stop around a box taller than the screen only hides it under the header.
+  // So the stop exists only while the table actually scrolls.
+  var wraps = document.querySelectorAll('.tablewrap[tabindex]');
+  function fitWraps() {
+    wraps.forEach(function (w) {
+      if (w.scrollWidth > w.clientWidth + 1) w.tabIndex = 0;
+      else if (document.activeElement !== w) w.removeAttribute('tabindex');
+    });
+  }
+  if (wraps.length) {
+    fitWraps();
+    window.addEventListener('resize', fitWraps);
+    document.addEventListener('toggle', fitWraps, true); // a table inside <details> measures 0 while closed
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWraps);
+  }
+
   // ---- Fragments inside collapsed <details> -------------------------------
   function revealHash() {
     var id = location.hash.slice(1);
