@@ -1,412 +1,367 @@
 /**
- * Shadow-DOM styles for the widget itself.
+ * Shadow-DOM styles for the launcher and the panel (design-system.md §2.3, §4, §5, §7, §8).
  *
- * Two things this file has to get right:
+ * The CSS lives here as a string, never in a `.css` file: tsup extracts a
+ * `.css` import into a second file, and the widget is one file (H8). The build
+ * (tsup.config.ts) minifies this string with lightningcss for the widget's
+ * browser floor (Safari 14.1, Chrome 88, Firefox 85) and shortens every `sk-*`
+ * class and `--sk-*` property name, consistently with the TypeScript that uses
+ * them. Tests and the source read it as written.
  *
- * 1. **Reset inherited properties.** `font-family`, `line-height`,
- *    `letter-spacing`, `word-spacing`, `color` and `direction` all inherit
- *    through the shadow boundary, so our own host-page overrides would land on
- *    our panel too. Everything inheritable is set explicitly on `:host`.
+ * Isolation (§8): `:host { all: initial }`, then one wrapper, `.sk`, that resets
+ * itself and declares every `--sk-*` token the panel reads. The host page's
+ * inherited colour, font, letter-spacing and custom properties stop there.
+ * Sizes are px throughout, so a host's root font size changes nothing.
  *
- * 2. **Meet the bar it exists to raise.** An inaccessible accessibility widget
- *    is indefensible (PLAN.md §4), so: 4.5:1 text contrast, 3:1 for UI borders,
- *    44px targets against the 24px minimum, a visible focus ring at 3:1, and
- *    `prefers-reduced-motion` honoured.
+ * What the widget writes on `.sk` (and nothing else does): `dir`, `lang`,
+ * `data-pos`, `--sk-off`, `data-theme` (light or dark only), `data-motion=off`,
+ * `data-fit=pin`, `data-flip`, `data-fold`, and the accent properties.
+ *
+ * Write no backticks and no dollar-brace in this string: it is a template literal.
  */
-/**
- * Stacking level for the widget host.
- *
- * Exported because the widget must ALSO write it inline on the host element,
- * and the two must not drift. See `pinHostStacking()` in widget.ts for why the
- * `:host` declaration below is not enough on its own.
- */
+
+/** Stacking level for the widget host; also written inline (pinHostStacking). */
 export const HOST_Z_INDEX = 2147483000;
 
 export const PANEL_STYLES = /* css */ `
-:host {
-  /* --accent and --accent-fg are set at runtime from config. */
-  --bg: #ffffff;
-  --fg: #1a1a1a;          /* 16.1:1 on white */
-  --fg-muted: #545454;    /* 7.4:1 on white */
-  --border: #595959;      /* 7.0:1 — clears the 3:1 UI-component minimum */
-  --border-soft: #c9c9c9;
-  --surface: #f4f5f7;
-  --focus: #0b5fff;       /* 5.1:1 on white */
-  --radius: 10px;
-
-  all: initial;
-  font-family: Arial, "Segoe UI", Tahoma, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: normal;
-  word-spacing: normal;
-  color: var(--fg);
-  direction: rtl;
-  text-align: start;
-  /* Kept for documentation and as a fallback, but NOT relied on: a :host rule
-     loses to any host-page rule matching the host element, including "* {}".
-     The widget writes both of these inline as well — see pinHostStacking(). */
-  position: fixed;
-  z-index: ${HOST_Z_INDEX};
-}
-
-/*
- * The "all: initial" above deliberately cuts the host off from the page's own
- * direction, so the shadow tree cannot inherit it — which means the language
- * layer has to state it. The widget sets dir on the host element; this is the
- * rule that makes it mean something. text-align:start above then flips on its
- * own, which is why only direction needs restating here.
- */
-:host([dir="ltr"]) { direction: ltr; }
-
-*, *::before, *::after { box-sizing: border-box; }
-
-/*
- * The hidden attribute only works through the UA rule [hidden]{display:none},
- * which ANY author display declaration outranks — including .panel{display:flex}
- * below. Without this, setting panel.hidden = true sets the attribute, flips
- * aria-expanded and tears down the focus trap while the panel stays on screen,
- * so both the close button and the launcher look dead. Author-level rule with
- * !important so it beats every display declaration in this sheet.
- */
+:host { all: initial; position: fixed; z-index: 2147483000; }
 [hidden] { display: none !important; }
 
-button {
-  font: inherit;
-  color: inherit;
-  direction: inherit;
-  cursor: pointer;
-  background: none;
-  border: none;
-  margin: 0;
+/* ---- Tokens: light (default) ------------------------------------------ */
+/* The accent set (--sk-al … --sk-fd) defaults to the tuned turquoise presets;
+   the widget overrides it inline for any other installer colour (ui/accent.ts). */
+.sk {
+  --sk-al: #007C80; --sk-aol: #FFFFFF; --sk-atl: #006D72; --sk-asl: #DDF4F4; --sk-fl: #2A4FB5;
+  --sk-ad: #3FD0CA; --sk-aod: #141413; --sk-atd: #5ED8D2; --sk-asd: #12393A; --sk-fd: #8FB8FF;
+  --sk-launch: #007C80; --sk-launch-fg: #FFFFFF;
+  --sk-bg: #FFFFFF; --sk-soft: #F4F8F8; --sk-fg: #0F1E22; --sk-muted: #475A5F;
+  --sk-line: #DFE8E9; --sk-edge: #6F8287;
+  --sk-accent: var(--sk-al); --sk-on-accent: var(--sk-aol); --sk-accent-text: var(--sk-atl);
+  --sk-accent-soft: var(--sk-asl); --sk-focus: var(--sk-fl);
+  --sk-shadow: 0 0 0 1px #DFE8E9, 0 8px 24px rgb(15 30 34 / .10), 0 24px 56px rgb(15 30 34 / .12);
 }
 
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ---- Launcher ---------------------------------------------------------- */
-.launcher {
-  position: fixed;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-fg);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease;
-}
-.launcher:hover { transform: scale(1.06); }
-/* Two-tone, because this ring is painted on the HOST page, whose background we
-   cannot know: a 3px white band against the button, then a 3px dark band
-   outside it, so one of the two clears 3:1 on any backdrop. The outline sits
-   at offset 0: at the old 2px offset it covered most of the 6px halo and
-   left about 1px of dark showing, which was faint on a light page. */
-.launcher:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #1a1a1a; }
-.launcher svg { width: 32px; height: 32px; display: block; }
-
-/* ---- Panel ------------------------------------------------------------- */
-.panel {
-  position: fixed;
-  width: min(370px, calc(100vw - 24px));
-  max-height: min(82vh, 720px);
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.28);
-  overflow: hidden;
-}
-.panel:focus { outline: none; }
-.panel:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px 16px;
-  background: var(--accent);
-  color: var(--accent-fg);
-  flex: none;
-}
-.title { font-size: 18px; font-weight: 700; margin: 0; }
-.close {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  color: inherit;
-}
-.close:hover { background: rgba(0, 0, 0, 0.16); }
-/* The default ring is --focus, which IS the default accent, so on the header it
-   measured 1.00:1 — invisible, on the first Tab stop in the dialog. The header's
-   own text colour is chosen for contrast against the accent, so use that. */
-.close:focus-visible { outline-color: var(--accent-fg); outline-offset: -4px; }
-.close svg { width: 22px; height: 22px; }
-
-.body { overflow-y: auto; overscroll-behavior: contain; padding: 0 0 8px; }
-/* On a very short viewport the fixed header and footer alone can exceed the
-   capped height, so the whole panel scrolls instead and nothing is clipped. */
-@media (max-height: 520px) {
-  .panel { overflow-y: auto; overscroll-behavior: contain; }
-  .body { overflow: visible; flex: none; }
-}
-
-.group { border-bottom: 1px solid var(--border-soft); padding: 10px 16px 14px; }
-.group:last-of-type { border-bottom: none; }
-.group-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--fg-muted);
-  margin: 4px 0 10px;
-  letter-spacing: 0.04em;
-}
-
-/* ---- Toggle rows ------------------------------------------------------- */
-.toggle {
-  width: 100%;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px;
-  border: 2px solid var(--border-soft);
-  border-radius: 8px;
-  background: var(--bg);
+/* ---- Isolation and base ----------------------------------------------- */
+/* all:initial does not reset direction, so .sk[dir] holds. color-scheme is
+   declared here, after the reset, so the reset cannot wipe it. */
+.sk {
+  all: initial;
+  display: block;
+  font: 400 16px/1.45 system-ui, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Tahoma, Arial, sans-serif;
+  color: var(--sk-fg);
   text-align: start;
-  margin-bottom: 8px;
-}
-.toggle:hover { background: var(--surface); }
-.toggle[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--surface);
-}
-.toggle-label { font-size: 15px; }
-.toggle-desc { display: block; font-size: 12.5px; color: var(--fg-muted); margin-top: 2px; }
-
-.switch {
-  flex: none;
-  width: 44px;
-  height: 26px;
-  border-radius: 13px;
-  background: #6b6b6b;
-  border: 2px solid transparent;
-  position: relative;
-  transition: background 0.15s ease;
-}
-.toggle[aria-pressed="true"] .switch { background: var(--accent); }
-.switch::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  /* Logical, so the knob rests on the start edge in both directions. Was
-     right:2px, which is the same thing in RTL and the wrong edge in LTR. */
-  inset-inline-start: 2px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.15s ease;
-}
-/* translateX is physical, so "towards the end edge" differs per direction. */
-.toggle[aria-pressed="true"] .switch::after { transform: translateX(18px); }
-:host(:not([dir="ltr"])) .toggle[aria-pressed="true"] .switch::after { transform: translateX(-18px); }
-
-/* ---- Choice rows (one of N) -------------------------------------------- */
-/* Share the toggle look; the pressed one is the chosen one. Two columns: four
-   full-width rows would have cost the colour group more height than the rest
-   of the panel put together. */
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.choice { margin-bottom: 0; }
-.choice[aria-pressed="true"] { font-weight: 700; }
-/* The tick is what survives forced-colors, where the accent border and the
-   surface background are both stripped. Kept out of the accessible name by
-   the button's aria-label. */
-.choice[aria-pressed="true"]::after { content: "✓"; color: var(--accent); font-weight: 700; }
-
-/* ---- Section chips ----------------------------------------------------- */
-.chips {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 16px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border-soft);
-}
-.chip {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: 4px 10px;
-  border: 2px solid var(--border-soft);
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-.chip:hover { background: var(--surface); border-color: var(--border); }
-/* Chips hand focus to the heading they scroll to, so it needs a ring. */
-.group-title:focus-visible { outline-offset: 4px; }
-
-/* ---- Steppers ---------------------------------------------------------- */
-.stepper { margin-bottom: 12px; }
-.stepper-label { font-size: 15px; display: block; margin-bottom: 2px; }
-.stepper-desc { font-size: 12.5px; color: var(--fg-muted); display: block; margin-bottom: 6px; }
-.stepper-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 2px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 4px;
-}
-.step-btn {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 700;
-  background: var(--surface);
-  border: 2px solid var(--border);
-}
-/* Keyed off aria-disabled, not :disabled. The buttons are deliberately never
-   "disabled" — that would drop them from the tab order exactly when a visitor
-   reaches the limit, taking their focus with it. But the greyed-out styling was
-   still written against :disabled, so it never matched: a screen-reader user
-   was told the button was unavailable while a sighted user saw a normal,
-   hoverable button that silently did nothing. */
-.step-btn:hover:not([aria-disabled="true"]) { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.step-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
-.step-value { flex: 1; text-align: center; font-size: 14px; font-weight: 700; }
-.step-dots { display: flex; gap: 3px; justify-content: center; margin-top: 4px; }
-.step-dot { width: 22px; height: 4px; border-radius: 2px; background: var(--border-soft); }
-.step-dot.on { background: var(--accent); }
-
-/* ---- Navigation aids --------------------------------------------------- */
-.nav-btn {
-  width: 100%;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  border: 2px solid var(--border-soft);
-  border-radius: 8px;
-  margin-bottom: 8px;
-  font-size: 15px;
-}
-.nav-btn:hover { background: var(--surface); }
-/* The chevron had no size of its own, so it fell back to the SVG default and
-   every nav row grew to 184px around it — the one visual bug shipped in 0.4.0.
-   Only the launcher and Close icons were sized; this is the third. */
-.nav-btn svg { width: 18px; height: 18px; flex: none; }
-.nav-count { font-size: 12.5px; color: var(--fg-muted); }
-.nav-list { list-style: none; margin: 0 0 10px; padding: 0; max-height: 240px; overflow-y: auto; }
-.nav-list li { margin: 0; }
-.nav-item {
-  width: 100%;
-  min-height: 40px;
-  text-align: start;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 14px;
-  border: 1px solid transparent;
-}
-.nav-item:hover { background: var(--surface); border-color: var(--border-soft); }
-.nav-hint { font-size: 12.5px; color: var(--fg-muted); margin: 0 0 6px; }
-.nav-empty { font-size: 13px; color: var(--fg-muted); padding: 6px 10px; }
-
-/* ---- Site accessibility info ------------------------------------------- */
-.info-row { font-size: 14px; margin-bottom: 6px; }
-.info-row a { color: #0a48c2; } /* 6.6:1 on white */
-.info-label { color: var(--fg-muted); }
-.info-missing {
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--fg-muted);
-  background: var(--surface);
-  border-inline-start: 4px solid var(--border);
-  padding: 10px 12px;
-  border-radius: 6px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  --sk-move: 1;
+  --sk-off: 20px;
+  /* Card offset from its block edge (above or below the 56 px launcher plus a
+     12 px gap) and from its inline edge. The short-screen layout changes both. */
+  --sk-pb: calc(var(--sk-off) + 68px);
+  --sk-pi: var(--sk-off);
 }
 
-/* ---- Footer ------------------------------------------------------------ */
-.footer { flex: none; border-top: 1px solid var(--border-soft); padding: 12px 16px; background: var(--surface); }
-.reset {
-  width: 100%;
-  min-height: 44px;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 10px;
+/* ---- Tokens: dark, by the OS or forced by data-theme ------------------ */
+@media (prefers-color-scheme: dark) {
+  .sk:not([data-theme=light]) {
+    --sk-bg: #242422; --sk-soft: #1B1B1A; --sk-fg: #F0F0EC; --sk-muted: #B4B4AE;
+    --sk-line: #333331; --sk-edge: #85857F;
+    --sk-accent: var(--sk-ad); --sk-on-accent: var(--sk-aod); --sk-accent-text: var(--sk-atd);
+    --sk-accent-soft: var(--sk-asd); --sk-focus: var(--sk-fd);
+    --sk-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 16px 48px rgb(0 0 0 / .55);
+    color-scheme: dark;
+  }
 }
-.reset:hover { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-
-/*
- * The disclaimer. Rendered unconditionally, styled to be legible rather than
- * hidden, and deliberately not configurable — PLAN.md §2.4 layer 1. If you are
- * about to add an option that removes or shortens this, read that section first.
- */
-.disclaimer { font-size: 12px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
-.disclaimer strong { color: var(--fg); }
-
-/* Attribution: centred, and given its own rule and a step up in size so it
-   reads as a statement rather than fine print. It is the disclosure required
-   by PLAN.md §3.5, so it should not look like something to skim past. */
-.by {
-  font-size: 12.5px;
-  color: var(--fg-muted);
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-soft);
-  text-align: center;
-}
-.by a { color: #0a48c2; font-weight: 700; }
-
-/* ---- Reading guide ----------------------------------------------------- */
-.a11y-reading-guide {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  height: 40px;
-  margin-top: -20px;
-  background: rgba(255, 214, 0, 0.28);
-  border-top: 2px solid rgba(0, 0, 0, 0.55);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-  z-index: 2147483001;
-  will-change: transform;
+.sk[data-theme=dark] {
+  --sk-bg: #242422; --sk-soft: #1B1B1A; --sk-fg: #F0F0EC; --sk-muted: #B4B4AE;
+  --sk-line: #333331; --sk-edge: #85857F;
+  --sk-accent: var(--sk-ad); --sk-on-accent: var(--sk-aod); --sk-accent-text: var(--sk-atd);
+  --sk-accent-soft: var(--sk-asd); --sk-focus: var(--sk-fd);
+  --sk-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 16px 48px rgb(0 0 0 / .55);
+  color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+/* ---- Motion: one token, three stop paths (§5) ------------------------- */
+@media (prefers-reduced-motion: reduce) { .sk { --sk-move: 0; } }
+.sk[data-motion=off] { --sk-move: 0; }
+
+.sk *, .sk ::before, .sk ::after { box-sizing: border-box; }
+:where(.sk) :where(h2, h3, p, ul) { margin: 0; font: inherit; }
+:where(.sk) :where(button) {
+  font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0;
+  cursor: pointer; text-align: inherit;
+}
+:where(.sk) :where(svg) { flex: none; inline-size: 18px; block-size: 18px; }
+.sk :focus-visible { outline: 3px solid var(--sk-focus); outline-offset: 2px; }
+
+/* ---- Placement: today's 8 positions, one rule per edge (§7.1) --------- */
+.sk-launch, .sk-panel, .sk-toast { position: fixed; }
+.sk[data-pos^=bottom] .sk-launch, .sk[data-pos^=bottom] .sk-toast { bottom: var(--sk-off); }
+.sk[data-pos^=bottom] .sk-panel { bottom: var(--sk-pb); }
+.sk[data-pos^=top] .sk-launch, .sk[data-pos^=top] .sk-toast { top: var(--sk-off); }
+.sk[data-pos^=top] .sk-panel { top: var(--sk-pb); }
+.sk[data-pos$=right] .sk-launch, .sk[data-pos$=right] .sk-toast { right: var(--sk-off); }
+.sk[data-pos$=right] .sk-panel { right: var(--sk-pi); }
+.sk[data-pos$=left] .sk-launch, .sk[data-pos$=left] .sk-toast { left: var(--sk-off); }
+.sk[data-pos$=left] .sk-panel { left: var(--sk-pi); }
+.sk[data-pos$=start] .sk-launch, .sk[data-pos$=start] .sk-toast { inset-inline-start: var(--sk-off); }
+.sk[data-pos$=start] .sk-panel { inset-inline-start: var(--sk-pi); }
+.sk[data-pos$=end] .sk-launch, .sk[data-pos$=end] .sk-toast { inset-inline-end: var(--sk-off); }
+.sk[data-pos$=end] .sk-panel { inset-inline-end: var(--sk-pi); }
+
+/* Focus-cover (Q5, a11y/focus-cover.ts). data-flip moves the card to the other
+   inline edge while a page element under it has focus; data-fold collapses it
+   to its header, and data-fold=all hides the card until focus comes back. */
+.sk[data-flip][data-pos$=right] .sk-panel { right: auto; left: var(--sk-pi); }
+.sk[data-flip][data-pos$=left] .sk-panel { left: auto; right: var(--sk-pi); }
+.sk[data-flip][data-pos$=start] .sk-panel { inset-inline-start: auto; inset-inline-end: var(--sk-pi); }
+.sk[data-flip][data-pos$=end] .sk-panel { inset-inline-end: auto; inset-inline-start: var(--sk-pi); }
+.sk[data-fold] .sk-panel > :not(.sk-head) { display: none; }
+.sk[data-fold=all] .sk-panel { display: none; }
+
+/* ---- Launcher (§7.2): a 56 px tile in the installer's exact colour ---- */
+/* Two-tone ring, white inside and ink outside, so one band clears the host. */
+.sk-launch {
+  inline-size: 56px; block-size: 56px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--sk-launch); color: var(--sk-launch-fg);
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F1E22, 0 6px 18px rgb(0 0 0 / .22);
+  transition: box-shadow 100ms;
+}
+.sk-launch svg { inline-size: 30px; block-size: 30px; }
+.sk-launch:hover { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F1E22, 0 10px 28px rgb(0 0 0 / .34); }
+.sk-launch:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 5px #0F1E22, 0 0 0 8px #FFFFFF, 0 0 0 9px #0F1E22;
 }
 
-/* Windows High Contrast strips author backgrounds, and on/off was carried by
-   background alone, so every toggle looked the same. System colours restore it. */
+/* ---- Panel shell (§7.3) ----------------------------------------------- */
+/* The default layout, which needs no script: the whole card scrolls, with the
+   header and tabs stuck and scroll padding keeping focus clear of them. */
+.sk-panel {
+  inline-size: min(380px, calc(100vw - 32px));
+  max-block-size: min(720px, calc(100vh - 2 * var(--sk-off) - 68px));
+  display: flex; flex-direction: column;
+  background: var(--sk-bg); border-radius: 20px; box-shadow: var(--sk-shadow);
+  overflow-y: auto; overscroll-behavior: contain;
+  scroll-padding-block: 124px 8px;
+  animation: sk-in calc(120ms + 120ms * var(--sk-move)) cubic-bezier(.2, 0, 0, 1);
+}
+@keyframes sk-in { from { opacity: 0; transform: translateY(calc(12px * var(--sk-move))); } }
+.sk-head, .sk-tabs { position: sticky; z-index: 2; background: var(--sk-bg); }
+.sk-head { inset-block-start: 0; }
+.sk-tabs { inset-block-start: 64px; }
+.sk-head, .sk-layer, .sk-tabs, .sk-body, .sk-foot { flex: none; }
+
+/* Pinned card: only when the card can be at least 580 px tall (data-fit=pin). */
+.sk[data-fit=pin] .sk-body {
+  flex: 1 1 auto; min-block-size: 160px;
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 8px;
+}
+.sk[data-fit=pin] .sk-chips.sk-open { max-block-size: 148px; overflow-y: auto; }
+
+/* Bottom sheet: 480 wide or less, any position. At least 250 px of page stays visible. */
+@media (max-width: 480px) {
+  .sk[data-pos] .sk-launch, .sk[data-pos] .sk-toast {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)); top: auto;
+  }
+  .sk[data-pos] .sk-panel {
+    inset: auto 0 0 0; inline-size: auto;
+    max-block-size: min(70vh, calc(100vh - 250px));
+    max-block-size: min(70dvh, calc(100dvh - 250px));
+    border-radius: 20px 20px 0 0;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+  .sk[data-pos] .sk-toast { inset-inline: 16px; }
+  .sk-launch[aria-expanded=true] { visibility: hidden; }
+}
+
+/* Short and wide: a full-height card beside the launcher, never over it. */
+@media (max-height: 560px) and (min-width: 481px) {
+  .sk { --sk-pb: 12px; --sk-pi: calc(var(--sk-off) + 68px); }
+  .sk-panel { inline-size: min(380px, calc(100vw - var(--sk-off) - 80px)); max-block-size: calc(100vh - 24px); }
+}
+
+/* ---- Header (§7.4) ---------------------------------------------------- */
+.sk-head {
+  display: flex; align-items: center; gap: 12px; block-size: 64px;
+  padding-block: 12px 8px; padding-inline: 20px 12px;
+}
+.sk-head .sk-mark { inline-size: 22px; block-size: 22px; }
+.sk-mf { fill: var(--sk-fg); }
+.sk-ma { fill: var(--sk-accent); }
+.sk-title { flex: 1; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.sk-title:focus { outline: 0; }
+.sk-title:focus-visible { outline: 3px solid var(--sk-focus); outline-offset: 2px; }
+.sk-close {
+  display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px;
+  padding-inline: 12px; border-radius: 10px; font-weight: 600; color: var(--sk-muted);
+}
+.sk-close:hover { background: var(--sk-soft); color: var(--sk-fg); }
+
+/* ---- Your layer (§7.5) ------------------------------------------------ */
+.sk-layer { margin-inline: 12px; padding: 12px; border-radius: 10px; background: var(--sk-soft); }
+.sk-layer h3 { font-weight: 700; }
+.sk-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.sk-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px;
+  padding-inline: 12px 10px; border-radius: 999px; border: 1px solid var(--sk-edge);
+  background: var(--sk-bg); font-size: 15px;
+}
+.sk-chip svg { inline-size: 16px; block-size: 16px; }
+.sk-chip:hover { border-color: var(--sk-fg); }
+.sk-more { font-weight: 700; padding-inline: 14px; }
+.sk-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sk-l { font-weight: 700; }
+.sk-n, .sk-v, .sk-d, .sk-st, .sk-hint, .sk-empty, .sk-count {
+  font-size: 15px; color: var(--sk-muted); font-variant-numeric: tabular-nums;
+}
+
+/* ---- Tabs (§7.6) ------------------------------------------------------ */
+.sk-tabs { display: flex; padding: 12px 12px 0; border-block-end: 1px solid var(--sk-line); }
+.sk-tab {
+  flex: 1; min-block-size: 48px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 4px; padding-inline: 4px; color: var(--sk-muted);
+  border-block-end: 3px solid transparent; margin-block-end: -1px;
+}
+.sk-tab:hover { color: var(--sk-fg); background: var(--sk-soft); }
+.sk-tab[aria-selected=true] { color: var(--sk-fg); font-weight: 700; border-block-end-color: var(--sk-accent); }
+.sk-tab:focus-visible, .sk-item:focus-visible { outline-offset: -3px; }
+.sk-body { padding: 4px 20px 12px; }
+
+/* ---- Stepper (§7.7) and segmented choice (§7.9) ----------------------- */
+.sk-step, .sk-choice { padding-block: 16px; border-block-end: 1px solid var(--sk-line); }
+.sk-meter { display: flex; gap: 4px; margin-block: 10px 12px; }
+.sk-meter i { flex: 1; block-size: 6px; border-radius: 4px; background: var(--sk-line); }
+.sk-meter i.sk-on { background: var(--sk-accent); }
+.sk-btns, .sk-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sk-btn, .sk-opt {
+  display: flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 12px;
+  border-radius: 10px; border: 1px solid var(--sk-edge); background: var(--sk-bg);
+}
+.sk-btn { justify-content: center; font-weight: 600; }
+.sk-btn:hover, .sk-opt:hover { border-color: var(--sk-fg); background: var(--sk-soft); }
+.sk-btn:active { background: var(--sk-line); }
+.sk-btn[aria-disabled=true] { color: var(--sk-muted); border-color: var(--sk-line); background: var(--sk-bg); cursor: default; }
+.sk-opts { margin-block-start: 10px; }
+.sk-opt { min-block-size: 48px; text-align: start; }
+.sk-opt svg { visibility: hidden; color: var(--sk-accent); inline-size: 16px; block-size: 16px; }
+.sk-opt[aria-pressed=true] {
+  border: 2px solid var(--sk-accent); padding-inline: 11px;
+  background: var(--sk-accent-soft); font-weight: 700;
+}
+.sk-opt[aria-pressed=true] svg { visibility: visible; }
+
+/* ---- Toggle row and switch (§7.8) ------------------------------------- */
+.sk-tog {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 12px;
+  inline-size: 100%; min-block-size: 64px; padding-block: 12px;
+  border-block-end: 1px solid var(--sk-line);
+}
+.sk-tog:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.sk-tl { display: grid; gap: 2px; }
+.sk-tog[aria-pressed=true] .sk-st { color: var(--sk-fg); font-weight: 700; }
+.sk-sw {
+  position: relative; inline-size: 44px; block-size: 26px; border-radius: 999px;
+  border: 2px solid var(--sk-edge); background: var(--sk-bg);
+}
+.sk-sw::after {
+  content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px;
+  inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--sk-edge);
+  transition: transform calc(100ms * var(--sk-move)) cubic-bezier(.2, 0, 0, 1);
+}
+.sk-tog:hover .sk-sw { border-color: var(--sk-fg); }
+.sk-tog[aria-pressed=true] .sk-sw { background: var(--sk-accent); border-color: var(--sk-accent); }
+.sk-tog[aria-pressed=true] .sk-sw::after { background: var(--sk-on-accent); transform: translateX(-18px); }
+.sk[dir=ltr] .sk-tog[aria-pressed=true] .sk-sw::after { transform: translateX(18px); }
+.sk-tog:last-child, .sk-step:last-child, .sk-choice:last-child { border-block-end: 0; }
+
+/* ---- Navigation lists (§7.10) ----------------------------------------- */
+.sk-nav {
+  display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px;
+  border-block-end: 1px solid var(--sk-line); font-weight: 700;
+}
+.sk-nav .sk-count { margin-inline-start: auto; font-weight: 400; }
+.sk-nav svg { transition: transform calc(100ms * var(--sk-move)); }
+.sk-nav[aria-expanded=true] svg { transform: rotate(-90deg); }
+.sk[dir=ltr] .sk-nav svg { transform: scaleX(-1); }
+.sk[dir=ltr] .sk-nav[aria-expanded=true] svg { transform: rotate(-90deg); }
+.sk-list { list-style: none; padding: 0; margin-block: 4px 8px; max-block-size: 240px; overflow-y: auto; }
+.sk-item {
+  display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 48px;
+  padding-inline: 10px; border-radius: 10px;
+}
+.sk-item:hover { background: var(--sk-soft); color: var(--sk-accent-text); }
+.sk-hint { padding-block: 12px 4px; }
+.sk-none { display: block; padding-block: 12px; font-size: 15px; color: var(--sk-muted); }
+
+/* ---- Site info and missing config (§7.11) ----------------------------- */
+.sk-info { display: grid; gap: 4px; padding-block: 12px; }
+.sk-k { color: var(--sk-muted); }
+.sk-a {
+  display: inline-flex; align-items: center; min-block-size: 44px; color: var(--sk-accent-text);
+  font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}
+.sk-a:hover { text-decoration-thickness: 2px; }
+.sk-ltr { direction: ltr; unicode-bidi: isolate; }
+.sk-missing {
+  font-size: 15px; padding: 12px 16px; border-radius: 10px; background: var(--sk-soft);
+  border-inline-start: 3px solid var(--sk-edge);
+}
+
+/* ---- Footer (§7.12) --------------------------------------------------- */
+.sk-foot { display: grid; gap: 6px; padding: 6px 20px 14px; border-block-start: 1px solid var(--sk-line); }
+.sk-acts {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 8px; margin-inline: -12px;
+}
+.sk-fbtn {
+  min-block-size: 44px; min-inline-size: 44px; padding-inline: 12px; border-radius: 10px;
+  font-weight: 600; text-decoration: underline; text-decoration-color: var(--sk-edge);
+  text-underline-offset: 4px;
+}
+.sk-fbtn:hover { background: var(--sk-soft); text-decoration-color: currentColor; }
+.sk-fbtn[aria-disabled=true] { color: var(--sk-muted); text-decoration: none; background: none; cursor: default; }
+.sk-done { display: flex; align-items: center; gap: 8px; padding-inline: 12px; font-size: 15px; }
+.sk-done svg { color: var(--sk-accent-text); }
+.sk-disc, .sk-by { font-size: 15px; color: var(--sk-muted); }
+.sk-disc strong { color: var(--sk-fg); }
+.sk-by a {
+  display: inline-flex; align-items: center; min-block-size: 44px; color: var(--sk-fg);
+  font-weight: 700; text-underline-offset: 4px;
+}
+
+/* ---- Toast: hide for this visit (§7.13) ------------------------------- */
+.sk-toast {
+  max-inline-size: min(360px, calc(100vw - 32px)); display: flex; align-items: center; gap: 12px;
+  padding-block: 6px; padding-inline: 16px 6px; border-radius: 16px;
+  background: var(--sk-bg); box-shadow: var(--sk-shadow); font-size: 15px;
+}
+
+/* ---- Forced colours --------------------------------------------------- */
 @media (forced-colors: active) {
-  .switch { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
-  .switch::after { background: CanvasText; }
-  .toggle[aria-pressed="true"] .switch { background: Highlight; }
-  .toggle[aria-pressed="true"] .switch::after { background: HighlightText; }
-  .step-dot.on { forced-color-adjust: none; background: Highlight; }
-  .choice[aria-pressed="true"]::after { color: Highlight; }
+  .sk-launch { border: 2px solid ButtonText; }
+  .sk-launch:focus-visible { outline: 3px solid Highlight; outline-offset: 4px; }
+  .sk-panel, .sk-toast { border: 1px solid CanvasText; }
+  .sk-tab { border-block-end-color: Canvas; }
+  .sk-tab[aria-selected=true] { border-block-end-color: Highlight; }
+  .sk-meter i { border: 1px solid CanvasText; }
+  .sk-meter i.sk-on, .sk-sw { forced-color-adjust: none; }
+  .sk-meter i.sk-on { background: Highlight; }
+  .sk-sw { background: Canvas; border-color: CanvasText; }
+  .sk-sw::after { background: CanvasText; }
+  .sk-tog[aria-pressed=true] .sk-sw { background: Highlight; border-color: Highlight; }
+  .sk-tog[aria-pressed=true] .sk-sw::after { background: HighlightText; }
+  .sk-opt[aria-pressed=true] svg { color: Highlight; }
 }
 
+/* ---- Reading ruler: in the shadow root, outside .sk (host/reading-guide.ts) */
+.a11y-reading-guide {
+  position: fixed; inset-inline: 0; top: 0; height: 40px; margin-top: -20px;
+  background: rgba(255, 214, 0, .28);
+  border-top: 2px solid rgba(0, 0, 0, .55); border-bottom: 2px solid rgba(0, 0, 0, .55);
+  pointer-events: none; z-index: 2147483001; will-change: transform;
+}
+
+/* Printing a page never prints the widget. */
 @media print { :host { display: none !important; } }
 `;

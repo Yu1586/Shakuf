@@ -19,7 +19,7 @@ import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ShakufApi } from '../src/auto.js';
 import type { A11yWidget } from '../src/widget.js';
-import { announced, hostAttrs, isOpen, launcher, panel, root, shadow, STORAGE_KEY, toggle } from './char-helpers.js';
+import { accent, announced, hostAttrs, isOpen, launcher, panel, placed, root, shadow, sk, STORAGE_KEY, toggle } from './char-helpers.js';
 import { HOST_PAGE, settle } from './helpers.js';
 
 type WidgetModule = typeof import('../src/widget.js');
@@ -52,8 +52,6 @@ function instanceOf(mod: WidgetModule): A11yWidget {
   return mod.mount();
 }
 
-type Placed = { launcher: string; panel: string };
-const placement = (x: A11yWidget): Placed => (x as unknown as { placement(): Placed }).placement();
 
 const warnings = (): string[] => vi.mocked(console.warn).mock.calls.map((c) => String(c[0]));
 
@@ -90,14 +88,15 @@ describe('script tag: data-* attributes', () => {
     const mod = await load({});
     const w = instanceOf(mod);
     expect(warnings()).toEqual([]);
-    expect(placement(w).launcher).toBe('bottom:20px;right:20px;');
+    expect(placed()).toBe('bottom-right 20px');
     expect(root().parentElement).toBe(document.body);
-    expect(root().style.getPropertyValue('--accent')).toBe('#0b5fff');
+    expect(accent()).toBe('#007C80');
+    expect(sk().hasAttribute('data-theme')).toBe(false);
     expect(launcher().hidden).toBe(false);
     expect(w.lang).toBe('he');
     w.open();
-    expect(shadow().querySelector('.info-missing')).not.toBeNull();
-    expect(shadow().querySelector('.by a')?.getAttribute('href')).toBe('https://shakuf.yuvalrahamim.com');
+    expect(shadow().querySelector('.sk-missing')).not.toBeNull();
+    expect(shadow().querySelector('.sk-by a')?.getAttribute('href')).toBe('https://shakuf.yuvalrahamim.com');
     expect(document.getElementById('shakuf-host-styles')!.textContent).not.toContain(':not(:is(');
   });
 
@@ -121,9 +120,9 @@ describe('script tag: data-* attributes', () => {
     });
     const w = instanceOf(mod);
     expect(warnings()).toEqual([]);
-    expect(placement(w).launcher).toBe('top:32px;inset-inline-start:32px;');
+    expect(placed()).toBe('top-start 32px');
     expect(root().parentElement).toBe(document.getElementById('app'));
-    expect(root().style.getPropertyValue('--accent')).toBe('#1E4FD8');
+    expect(accent()).toBe('#1E4FD8');
     expect(launcher().hidden).toBe(true);
     expect(w.lang).toBe('en');
     expect(root().dir).toBe('ltr');
@@ -131,8 +130,8 @@ describe('script tag: data-* attributes', () => {
       ':not(:is(.marquee)):not(:is(.marquee) *)',
     );
     w.open();
-    const info = shadow().querySelectorAll('section.group')[4]!;
-    expect(Array.from(info.querySelectorAll('.info-row')).map((r) => r.textContent)).toEqual([
+    const info = shadow().querySelectorAll('.sk-view')[4]!;
+    expect(Array.from(info.querySelectorAll('.sk-ir')).map((r) => r.textContent)).toEqual([
       "This site's accessibility statement",
       'Accessibility coordinator: דנה',
       'Phone: 03-1234567',
@@ -140,7 +139,7 @@ describe('script tag: data-* attributes', () => {
     ]);
     // Relative URLs are resolved against the page and stored absolute.
     expect(info.querySelector('a')!.getAttribute('href')).toBe(new URL('/a11y', document.baseURI).href);
-    const product = shadow().querySelector('.by a')!;
+    const product = shadow().querySelector('.sk-by a')!;
     expect([product.textContent, product.getAttribute('href')]).toEqual(['Agency', 'https://agency.example/']);
   });
 
@@ -162,9 +161,9 @@ describe('script tag: data-* attributes', () => {
     const mod = await load({ [attr]: value });
     const w = instanceOf(mod);
     expect(warnings()).toEqual([message]);
-    expect(placement(w).launcher).toBe('bottom:20px;right:20px;');
+    expect(placed()).toBe('bottom-right 20px');
     expect(root().parentElement).toBe(document.body);
-    expect(root().style.getPropertyValue('--accent')).toBe('#0b5fff');
+    expect(accent()).toBe('#007C80');
     expect(document.getElementById('shakuf-host-styles')!.textContent).not.toContain(':not(:is(');
     w.open();
     expect(Array.from(shadow().querySelectorAll('a')).some((a) => /^(javascript|vbscript):/.test(a.getAttribute('href') ?? ''))).toBe(false);
@@ -175,9 +174,8 @@ describe('script tag: data-* attributes', () => {
     'data-position="%s" is accepted',
     async (position) => {
       const mod = await load({ 'data-position': position });
-      const [v, h] = position.split('-');
-      const side = h === 'start' || h === 'end' ? `inset-inline-${h}` : h;
-      expect(placement(instanceOf(mod)).launcher).toBe(`${v}:20px;${side}:20px;`);
+      instanceOf(mod);
+      expect(placed()).toBe(`${position} 20px`);
       expect(warnings()).toEqual([]);
     },
   );
@@ -189,7 +187,8 @@ describe('script tag: data-* attributes', () => {
     ['7.5', 7.5],
   ])('data-offset="%s" is accepted as %d', async (raw, n) => {
     const mod = await load({ 'data-offset': raw });
-    expect(placement(instanceOf(mod)).launcher).toBe(`bottom:${n}px;right:${n}px;`);
+    instanceOf(mod);
+    expect(placed()).toBe(`bottom-right ${n}px`);
     expect(warnings()).toEqual([]);
   });
 
@@ -198,8 +197,8 @@ describe('script tag: data-* attributes', () => {
     const mod = await load({ 'data-position': '', 'data-accent': '   ', 'data-offset': '', 'data-lang': ' ' });
     const w = instanceOf(mod);
     expect(warnings()).toEqual([]);
-    expect(placement(w).launcher).toBe('bottom:20px;right:20px;');
-    expect(root().style.getPropertyValue('--accent')).toBe('#0b5fff');
+    expect(placed()).toBe('bottom-right 20px');
+    expect(accent()).toBe('#007C80');
   });
 
   it.each([
@@ -263,8 +262,9 @@ describe('script tag: data-* attributes', () => {
     expect(warnings()).toEqual([
       '[shakuf] document.currentScript is unavailable, so data-* options on the script tag are ignored. Load the widget with a classic <script defer> tag, or pass options to mount().',
     ]);
-    expect(placement(instanceOf(mod)).launcher).toBe('bottom:20px;right:20px;');
-    expect(root().style.getPropertyValue('--accent')).toBe('#0b5fff');
+    instanceOf(mod);
+    expect(placed()).toBe('bottom-right 20px');
+    expect(accent()).toBe('#007C80');
   });
 
   it('the npm entry never warns about currentScript', async () => {
@@ -321,7 +321,7 @@ describe('script tag: boot', () => {
     expect(window.shakuf).toBe(first);
     first.open();
     expect(isOpen()).toBe(true);
-    expect(launcher().style.top).toBe('20px');
+    expect(placed()).toBe('top-left 20px');
   });
 
   it('a failure inside mount() is logged, not thrown into the host page', async () => {
@@ -482,7 +482,7 @@ describe('storage unavailable', () => {
     toggle('גופן קריא').click();
     expect(hostAttrs()).toEqual({ 'data-shakuf-font': 'readable' });
     expect(api.getPrefs()).toEqual({ readableFont: 1 });
-    expect(await announced()).toBe('גופן קריא — פועל');
+    expect(await announced()).toBe('גופן קריא: פועל');
     expect(setItem.mock.calls.map((c) => c[0])).toEqual(['__a11y_probe__']); // the probe, once
     api.reset();
     expect(hostAttrs()).toEqual({});
@@ -537,8 +537,9 @@ describe('dist/shakuf.js', () => {
     }
     expect(warnings()).toEqual([]);
     expect(document.querySelectorAll('#shakuf-root')).toHaveLength(1);
-    expect(launcher().style.top).toBe('20px');
-    expect(launcher().style.left).toBe('20px');
+    // The built file shortens --sk-off, so only the attribute and the value are read here.
+    expect(sk().getAttribute('data-pos')).toBe('top-left');
+    expect(sk().getAttribute('style')).toMatch(/^--[a-z]+: 20px;$/);
     expect(Object.keys(window.shakuf!)).toHaveLength(12);
     // As a classic script this top-level `var` becomes a page global. Indirect eval of
     // strict code keeps it local, so the declaration is pinned from the source.

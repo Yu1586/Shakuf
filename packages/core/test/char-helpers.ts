@@ -5,13 +5,12 @@
  * Nothing here computes an expected value from the source (no `t()` calls):
  * expectations are literals in the tests, so a changed string fails loudly.
  *
- * SELECTORS ARE 0.4.2 CLASS NAMES (`.launcher`, `.panel`, `.toggle`, `.stepper`,
- * `.chip`, `.nav-btn`, ...). design-system.md §8 renames the panel classes to
- * `sk-*` under a `.sk` wrapper. In the rebuild, remap these helpers first, before
- * reading any failure as lost behaviour.
+ * Remapped for the Phase 6 rebuild (design-system.md §8): the launcher, panel
+ * and toast live in one `.sk` wrapper, and panel classes are `sk-*`. The build
+ * shortens every `sk-*` name in dist/, so the helpers that also run against the
+ * built file (`launcher`, `panel`, `sk`) select by structure, not by class.
  */
 import { vi } from 'vitest';
-import { settle } from './helpers.js';
 
 export const STORAGE_KEY = 'shakuf:prefs:v1';
 
@@ -27,12 +26,31 @@ export function shadow(): ShadowRoot {
   return s;
 }
 
+/** The one wrapper in the shadow root that carries every token and placement attribute. */
+export function sk(): HTMLElement {
+  return shadow().querySelector<HTMLElement>('.sk')!;
+}
+
+/** Placement as the rebuild writes it: `data-pos` and `--sk-off` on `.sk`, e.g. "bottom-right 20px". */
+export function placed(): string {
+  return `${sk().getAttribute('data-pos')} ${sk().style.getPropertyValue('--sk-off')}`;
+}
+
+/**
+ * The launcher colour the host asked for. The default accent (#007C80) writes
+ * nothing, because the stylesheet already holds it; any other accent is written
+ * on `.sk` as `--sk-launch` (design-system §7.2).
+ */
+export function accent(): string {
+  return sk().style.getPropertyValue('--sk-launch') || '#007C80';
+}
+
 export function launcher(): HTMLButtonElement {
-  return shadow().querySelector<HTMLButtonElement>('.launcher')!;
+  return shadow().querySelector<HTMLButtonElement>('.sk > button')!;
 }
 
 export function panel(): HTMLElement | null {
-  return shadow().querySelector<HTMLElement>('.panel');
+  return shadow().querySelector<HTMLElement>('.sk > section');
 }
 
 export function isOpen(): boolean {
@@ -40,9 +58,12 @@ export function isOpen(): boolean {
   return !!p && !p.hidden;
 }
 
-/** The live region's text once the pending animation frame has run. */
+/**
+ * The live region's text once the 250 ms quiet wait and the animation frame
+ * after it have run (design-system.md Q13.4).
+ */
 export async function announced(): Promise<string> {
-  await settle();
+  await new Promise((r) => setTimeout(r, 300));
   return document.getElementById('shakuf-live')?.textContent ?? '';
 }
 
@@ -62,9 +83,9 @@ export function stored(): unknown {
   return raw === null ? null : JSON.parse(raw);
 }
 
-/** A toggle button (`button.toggle`, not a choice option) by its accessible name. */
+/** A toggle row button (`button.sk-tog`) by its accessible name. */
 export function toggle(label: string): HTMLButtonElement {
-  const btn = Array.from(shadow().querySelectorAll<HTMLButtonElement>('button.toggle:not(.choice)')).find(
+  const btn = Array.from(shadow().querySelectorAll<HTMLButtonElement>('button.sk-tog')).find(
     (b) => b.getAttribute('aria-label') === label,
   );
   if (!btn) throw new Error(`no toggle "${label}"`);
@@ -75,48 +96,74 @@ export interface StepperParts {
   wrap: HTMLElement;
   down: HTMLButtonElement;
   up: HTMLButtonElement;
+  /** The level name alone ("מוגדל"), as 0.4.2's value element showed it. */
   value: HTMLElement;
+  /** The whole value ("מוגדל · 1 מתוך 2"), which the step buttons are described by. */
+  full: HTMLElement;
+  /** The meter segments (0.4.2: dots). */
   dots: HTMLElement[];
 }
 
 /** A stepper group by its visible label. */
 export function stepper(label: string): StepperParts {
-  const wrap = Array.from(shadow().querySelectorAll<HTMLElement>('.stepper')).find(
-    (w) => w.querySelector('.stepper-label')?.textContent === label && w.querySelector('.step-btn'),
+  const wrap = Array.from(shadow().querySelectorAll<HTMLElement>('.sk-step')).find(
+    (w) => w.querySelector('.sk-l')?.textContent === label,
   );
   if (!wrap) throw new Error(`no stepper "${label}"`);
-  const [down, up] = Array.from(wrap.querySelectorAll<HTMLButtonElement>('.step-btn'));
+  const [down, up] = Array.from(wrap.querySelectorAll<HTMLButtonElement>('.sk-btn'));
   return {
     wrap,
     down: down!,
     up: up!,
-    value: wrap.querySelector<HTMLElement>('.step-value')!,
-    dots: Array.from(wrap.querySelectorAll<HTMLElement>('.step-dot')),
+    value: wrap.querySelector<HTMLElement>('.sk-vn')!,
+    full: wrap.querySelector<HTMLElement>('.sk-v')!,
+    dots: Array.from(wrap.querySelectorAll<HTMLElement>('.sk-meter i')),
   };
 }
 
 /** The option buttons of a choice group, by the group's label. */
 export function choices(label: string): HTMLButtonElement[] {
-  const wrap = Array.from(shadow().querySelectorAll<HTMLElement>('.stepper')).find(
-    (w) => w.querySelector('.stepper-label')?.textContent === label && w.querySelector('.choices'),
+  const wrap = Array.from(shadow().querySelectorAll<HTMLElement>('.sk-choice')).find(
+    (w) => w.querySelector('.sk-l')?.textContent === label,
   );
   if (!wrap) throw new Error(`no choice "${label}"`);
-  return Array.from(wrap.querySelectorAll<HTMLButtonElement>('button.choice'));
+  return Array.from(wrap.querySelectorAll<HTMLButtonElement>('button.sk-opt'));
 }
 
 export function pressed(btns: HTMLButtonElement[]): boolean[] {
   return btns.map((b) => b.getAttribute('aria-pressed') === 'true');
 }
 
+/** "איפוס כל ההגדרות": the first footer action. */
 export function resetButton(): HTMLButtonElement {
-  return shadow().querySelector<HTMLButtonElement>('button.reset')!;
+  return shadow().querySelector<HTMLButtonElement>('.sk-acts > button')!;
+}
+
+/** "הסתרת הכפתור". */
+export function hideButton(): HTMLButtonElement {
+  return shadow().querySelectorAll<HTMLButtonElement>('.sk-acts > button')[1]!;
+}
+
+/** "ביטול האיפוס", shown after a reset. */
+export function undoButton(): HTMLButtonElement {
+  return shadow().querySelectorAll<HTMLButtonElement>('.sk-acts > button')[2]!;
 }
 
 export function closeButton(): HTMLButtonElement {
-  return shadow().querySelector<HTMLButtonElement>('button.close')!;
+  return shadow().querySelector<HTMLButtonElement>('button.sk-close')!;
 }
 
-/** jsdom reports every box as 0×0, which the focus trap and the list readers read as hidden. */
+/** The five tabs, in order. */
+export function tabs(): HTMLButtonElement[] {
+  return Array.from(shadow().querySelectorAll<HTMLButtonElement>('[role=tab]'));
+}
+
+/** The five tab views (0.4.2: `section.group`), in order. */
+export function views(): HTMLElement[] {
+  return Array.from(shadow().querySelectorAll<HTMLElement>('.sk-view'));
+}
+
+/** jsdom reports every box as 0×0, which the list readers read as hidden. */
 export function fakeVisibility(): void {
   vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(10);
 }

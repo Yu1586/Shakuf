@@ -16,7 +16,8 @@
  *
  * Rows refer to docs/redesign/inventory-features-widget.md.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { PANEL_STYLES } from '../src/ui/styles.js';
 import { mount, unmount, type A11yWidget } from '../src/widget.js';
 import {
   announced,
@@ -26,10 +27,14 @@ import {
   pressed,
   resetButton,
   shadow,
+  sk,
   stepper,
   stored,
   STORAGE_KEY,
+  tabs,
   toggle,
+  undoButton,
+  views,
 } from './char-helpers.js';
 import { HOST_PAGE, settle } from './helpers.js';
 
@@ -80,12 +85,12 @@ const SPACING_STEPPERS = [
 
 describe('panel layout of the features (W-001 to W-014, W-040)', () => {
   // CHANGES IN REBUILD: jump chips → tabs; the groups become tab panels (design-system §7.6, Q7)
-  it('renders the five groups in order, with the features in registry order', () => {
+  it('renders the five groups in order, as tabs and views, with the features in registry order', () => {
     openWidget();
-    const groups = Array.from(shadow().querySelectorAll('section.group')).map((s) => ({
-      title: s.querySelector('.group-title')?.textContent,
-      controls: Array.from(s.querySelectorAll('.stepper-label, button.toggle:not(.choice)')).map(
-        (c) => (c.classList.contains('stepper-label') ? c.textContent : c.getAttribute('aria-label')),
+    const groups = views().map((v, i) => ({
+      title: tabs()[i]!.textContent,
+      controls: Array.from(v.querySelectorAll('.sk-step > .sk-row > .sk-l, .sk-choice > .sk-l, button.sk-tog')).map(
+        (c) => (c.tagName === 'BUTTON' ? c.getAttribute('aria-label') : c.textContent),
       ),
     }));
     expect(groups).toEqual([
@@ -93,25 +98,23 @@ describe('panel layout of the features (W-001 to W-014, W-040)', () => {
         title: 'טקסט',
         controls: ['גודל טקסט', 'מרווח שורות', 'מרווח אותיות', 'מרווח מילים', 'גופן קריא', 'יישור טקסט לימין'],
       },
-      { title: 'צבע וניגודיות', controls: ['ניגודיות', 'רוויית צבע', 'הדגשת קישורים', 'הסתרת תמונות'] },
-      { title: 'תנועה ומיקוד', controls: ['עצירת אנימציות', 'הדגשת מיקוד מקלדת', 'סמן עכבר גדול', 'סרגל קריאה'] },
+      { title: 'צבע', controls: ['ניגודיות', 'רוויית צבע', 'הדגשת קישורים', 'הסתרת תמונות'] },
+      { title: 'תנועה', controls: ['עצירת אנימציות', 'הדגשת מיקוד מקלדת', 'סמן עכבר גדול', 'סרגל קריאה'] },
       { title: 'ניווט', controls: [] },
-      { title: 'נגישות באתר', controls: [] },
+      { title: 'באתר', controls: [] },
     ]);
   });
 
   // CHANGES IN REBUILD: the shadow root gains the .sk wrapper; panel classes become sk-* (design-system §8)
   it('the panel is built lazily: nothing but the style and the launcher before the first open (W-070)', () => {
     w = mount();
-    expect(Array.from(shadow().children).map((c) => `${c.tagName}.${c.className}`)).toEqual([
-      'STYLE.',
-      'BUTTON.launcher',
-    ]);
+    expect(Array.from(shadow().children).map((c) => `${c.tagName}.${c.className}`)).toEqual(['STYLE.', 'DIV.sk']);
+    expect(Array.from(sk().children).map((c) => `${c.tagName}.${c.className}`)).toEqual(['BUTTON.sk-launch']);
     w.open();
-    expect(shadow().querySelectorAll('.panel')).toHaveLength(1);
+    expect(shadow().querySelectorAll('.sk-panel')).toHaveLength(1);
     w.close();
     w.open();
-    expect(shadow().querySelectorAll('.panel')).toHaveLength(1);
+    expect(shadow().querySelectorAll('.sk-panel')).toHaveLength(1);
   });
 });
 
@@ -227,8 +230,13 @@ describe('toggles, clicked', () => {
     const btn = toggle('גופן קריא');
     expect(btn.tagName).toBe('BUTTON');
     expect(btn.type).toBe('button');
-    expect(btn.querySelector('.toggle-label')?.textContent).toBe('גופן קריא');
-    expect(btn.querySelector('.switch')?.getAttribute('aria-hidden')).toBe('true');
+    expect(btn.querySelector('.sk-l')?.textContent).toBe('גופן קריא');
+    expect(btn.getAttribute('aria-label')).toBe('גופן קריא');
+    expect(btn.querySelector('.sk-st')?.textContent).toBe('כבוי');
+    expect(btn.querySelector('.sk-sw')?.getAttribute('aria-hidden')).toBe('true');
+    btn.click();
+    expect(btn.querySelector('.sk-st')?.textContent).toBe('פועל');
+    expect(PANEL_STYLES).toMatch(/\.sk-tog \{[^}]*min-block-size: 64px/);
   });
 });
 
@@ -324,18 +332,18 @@ describe('steppers, clicked', () => {
     );
     expect(s.down.getAttribute('aria-label')).toBe('הקטנה — גודל טקסט');
     expect(s.up.getAttribute('aria-label')).toBe('הגדלה — גודל טקסט');
-    expect(s.down.textContent).toBe('−');
-    expect(s.up.textContent).toBe('+');
-    expect(s.down.getAttribute('aria-describedby')).toBe(s.value.id);
-    expect(s.up.getAttribute('aria-describedby')).toBe(s.value.id);
+    expect(s.down.textContent).toBe('− הקטנה');
+    expect(s.up.textContent).toBe('+ הגדלה');
+    expect(s.down.getAttribute('aria-describedby')).toBe(s.full.id);
+    expect(s.up.getAttribute('aria-describedby')).toBe(s.full.id);
     expect(s.down.hasAttribute('disabled')).toBe(false);
 
     const states: string[] = [];
     const read = (): void => {
       states.push(
         [
-          s.value.textContent,
-          s.dots.map((d) => (d.classList.contains('on') ? '●' : '○')).join(''),
+          s.full.textContent,
+          s.dots.map((d) => (d.classList.contains('sk-on') ? '●' : '○')).join(''),
           s.down.getAttribute('aria-disabled'),
           s.up.getAttribute('aria-disabled'),
         ].join(' '),
@@ -347,11 +355,11 @@ describe('steppers, clicked', () => {
       read();
     }
     expect(states).toEqual([
-      'רגיל ○○○○ true false',
-      'מוגדל ●○○○ false false',
-      'גדול ●●○○ false false',
-      'גדול מאוד ●●●○ false false',
-      'הגדול ביותר ●●●● false true',
+      'רגיל · 0 מתוך 4 ○○○○ true false',
+      'מוגדל · 1 מתוך 4 ●○○○ false false',
+      'גדול · 2 מתוך 4 ●●○○ false false',
+      'גדול מאוד · 3 מתוך 4 ●●●○ false false',
+      'הגדול ביותר · 4 מתוך 4 ●●●● false true',
     ]);
 
     // Spacing steppers have no description, and their own level names.
@@ -417,14 +425,14 @@ describe('contrast choice, clicked', () => {
     expect(pressed(opts)).toEqual([true, false, false, false]);
   });
 
-  it('choice DOM: one button per option inside a role=group reusing .stepper (W-017, observation 10)', () => {
+  it('choice DOM: one button per option inside a role=group (W-017)', () => {
     openWidget();
     const opts = choices('ניגודיות');
-    const wrap = opts[0]!.closest('.stepper')!;
+    const wrap = opts[0]!.closest('.sk-choice')!;
     expect(wrap.getAttribute('role')).toBe('group');
-    expect(wrap.querySelector('.choices')).not.toBeNull();
-    expect(opts.every((o) => o.type === 'button' && o.classList.contains('toggle'))).toBe(true);
-    expect(opts[1]!.querySelector('.toggle-label')?.textContent).toBe('ניגודיות גבוהה');
+    expect(wrap.querySelector('.sk-opts')).not.toBeNull();
+    expect(opts.every((o) => o.type === 'button' && o.classList.contains('sk-opt'))).toBe(true);
+    expect(opts[1]!.querySelector('.sk-ol')?.textContent).toBe('ניגודיות גבוהה');
   });
 });
 
@@ -432,15 +440,21 @@ describe('contrast choice, clicked', () => {
 // Announcements: every string, exact (W-059 to W-066)
 // ---------------------------------------------------------------------------
 
-/** Presses, waits one frame, and records what the live region says. */
+/**
+ * Presses, lets the 250 ms quiet wait and the frame after it run (fake timers),
+ * and records what the live region says.
+ */
 async function say(btn: HTMLButtonElement, log: string[]): Promise<void> {
   btn.click();
-  log.push(await announced());
+  vi.advanceTimersByTime(300);
+  log.push(document.getElementById('shakuf-live')?.textContent ?? '');
 }
 
 describe('announcements', () => {
-  // CHANGES IN REBUILD: announcement format "label — level" → "label: level, n מתוך m", resetDone gains a full stop (Q8); announcements wait for 250 ms of quiet (Q13.4)
+  // CHANGES IN REBUILD: announcement format "label: level" → "label: level, n מתוך m", resetDone gains a full stop (Q8); announcements wait for 250 ms of quiet (Q13.4)
   it('Hebrew: every toggle, stepper level, choice option and reset, verbatim', async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => vi.useRealTimers());
     openWidget();
     const log: string[] = [];
     for (const { he } of TOGGLES) {
@@ -463,48 +477,50 @@ describe('announcements', () => {
     await say(resetButton(), log);
 
     expect(log).toEqual([
-      'גופן קריא — פועל',
-      'גופן קריא — כבוי',
-      'יישור טקסט לימין — פועל',
-      'יישור טקסט לימין — כבוי',
-      'הדגשת קישורים — פועל',
-      'הדגשת קישורים — כבוי',
-      'הסתרת תמונות — פועל',
-      'הסתרת תמונות — כבוי',
-      'עצירת אנימציות — פועל',
-      'עצירת אנימציות — כבוי',
-      'הדגשת מיקוד מקלדת — פועל',
-      'הדגשת מיקוד מקלדת — כבוי',
-      'סמן עכבר גדול — פועל',
-      'סמן עכבר גדול — כבוי',
-      'סרגל קריאה — פועל',
-      'סרגל קריאה — כבוי',
-      'גודל טקסט — מוגדל, 1 מתוך 4',
-      'גודל טקסט — גדול, 2 מתוך 4',
-      'גודל טקסט — גדול מאוד, 3 מתוך 4',
-      'גודל טקסט — הגדול ביותר, 4 מתוך 4',
-      'גודל טקסט — גדול מאוד, 3 מתוך 4',
-      'גודל טקסט — גדול, 2 מתוך 4',
-      'גודל טקסט — מוגדל, 1 מתוך 4',
-      'גודל טקסט — רגיל, 0 מתוך 4',
-      'מרווח שורות — מוגדל, 1 מתוך 2',
-      'מרווח שורות — רחב, 2 מתוך 2',
-      'מרווח אותיות — מוגדל, 1 מתוך 2',
-      'מרווח אותיות — רחב, 2 מתוך 2',
-      'מרווח מילים — מוגדל, 1 מתוך 2',
-      'מרווח מילים — רחב, 2 מתוך 2',
-      'רוויית צבע — רוויה מופחתת, 1 מתוך 2',
-      'רוויית צבע — רוויה מוגברת, 2 מתוך 2',
-      'ניגודיות — ניגודיות גבוהה',
-      'ניגודיות — צבעים הפוכים',
-      'ניגודיות — גווני אפור',
-      'ניגודיות — רגיל',
-      'כל ההגדרות אופסו',
+      'גופן קריא: פועל',
+      'גופן קריא: כבוי',
+      'יישור טקסט לימין: פועל',
+      'יישור טקסט לימין: כבוי',
+      'הדגשת קישורים: פועל',
+      'הדגשת קישורים: כבוי',
+      'הסתרת תמונות: פועל',
+      'הסתרת תמונות: כבוי',
+      'עצירת אנימציות: פועל',
+      'עצירת אנימציות: כבוי',
+      'הדגשת מיקוד מקלדת: פועל',
+      'הדגשת מיקוד מקלדת: כבוי',
+      'סמן עכבר גדול: פועל',
+      'סמן עכבר גדול: כבוי',
+      'סרגל קריאה: פועל',
+      'סרגל קריאה: כבוי',
+      'גודל טקסט: מוגדל, 1 מתוך 4',
+      'גודל טקסט: גדול, 2 מתוך 4',
+      'גודל טקסט: גדול מאוד, 3 מתוך 4',
+      'גודל טקסט: הגדול ביותר, 4 מתוך 4',
+      'גודל טקסט: גדול מאוד, 3 מתוך 4',
+      'גודל טקסט: גדול, 2 מתוך 4',
+      'גודל טקסט: מוגדל, 1 מתוך 4',
+      'גודל טקסט: רגיל, 0 מתוך 4',
+      'מרווח שורות: מוגדל, 1 מתוך 2',
+      'מרווח שורות: רחב, 2 מתוך 2',
+      'מרווח אותיות: מוגדל, 1 מתוך 2',
+      'מרווח אותיות: רחב, 2 מתוך 2',
+      'מרווח מילים: מוגדל, 1 מתוך 2',
+      'מרווח מילים: רחב, 2 מתוך 2',
+      'רוויית צבע: רוויה מופחתת, 1 מתוך 2',
+      'רוויית צבע: רוויה מוגברת, 2 מתוך 2',
+      'ניגודיות: ניגודיות גבוהה',
+      'ניגודיות: צבעים הפוכים',
+      'ניגודיות: גווני אפור',
+      'ניגודיות: רגיל',
+      'כל ההגדרות אופסו.',
     ]);
   });
 
-  // CHANGES IN REBUILD: announcement format "label — level" → "label: level, n of m" (Q8); 250 ms quiet wait (Q13.4)
+  // CHANGES IN REBUILD: announcement format "label: level" → "label: level, n of m" (Q8); 250 ms quiet wait (Q13.4)
   it('English: every toggle, stepper level, choice option and reset, verbatim', async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => vi.useRealTimers());
     document.documentElement.lang = 'en';
     openWidget();
     const log: string[] = [];
@@ -525,40 +541,40 @@ describe('announcements', () => {
     await say(resetButton(), log);
 
     expect(log).toEqual([
-      'Readable font — on',
-      'Readable font — off',
-      'Remove justified text — on',
-      'Remove justified text — off',
-      'Highlight links — on',
-      'Highlight links — off',
-      'Hide images — on',
-      'Hide images — off',
-      'Stop animations — on',
-      'Stop animations — off',
-      'Highlight keyboard focus — on',
-      'Highlight keyboard focus — off',
-      'Large mouse cursor — on',
-      'Large mouse cursor — off',
-      'Reading ruler — on',
-      'Reading ruler — off',
-      'Text size — Enlarged, 1 of 4',
-      'Text size — Large, 2 of 4',
-      'Text size — Very large, 3 of 4',
-      'Text size — Largest, 4 of 4',
-      'Text size — Very large, 3 of 4',
-      'Line spacing — Increased, 1 of 2',
-      'Line spacing — Wide, 2 of 2',
-      'Letter spacing — Increased, 1 of 2',
-      'Letter spacing — Wide, 2 of 2',
-      'Word spacing — Increased, 1 of 2',
-      'Word spacing — Wide, 2 of 2',
-      'Colour saturation — Reduced saturation, 1 of 2',
-      'Colour saturation — Increased saturation, 2 of 2',
-      'Contrast — High contrast',
-      'Contrast — Inverted colours',
-      'Contrast — Greyscale',
-      'Contrast — Normal',
-      'All settings reset',
+      'Readable font: on',
+      'Readable font: off',
+      'Remove justified text: on',
+      'Remove justified text: off',
+      'Highlight links: on',
+      'Highlight links: off',
+      'Hide images: on',
+      'Hide images: off',
+      'Stop animations: on',
+      'Stop animations: off',
+      'Highlight keyboard focus: on',
+      'Highlight keyboard focus: off',
+      'Large mouse cursor: on',
+      'Large mouse cursor: off',
+      'Reading ruler: on',
+      'Reading ruler: off',
+      'Text size: Enlarged, 1 of 4',
+      'Text size: Large, 2 of 4',
+      'Text size: Very large, 3 of 4',
+      'Text size: Largest, 4 of 4',
+      'Text size: Very large, 3 of 4',
+      'Line spacing: Increased, 1 of 2',
+      'Line spacing: Wide, 2 of 2',
+      'Letter spacing: Increased, 1 of 2',
+      'Letter spacing: Wide, 2 of 2',
+      'Word spacing: Increased, 1 of 2',
+      'Word spacing: Wide, 2 of 2',
+      'Colour saturation: Reduced saturation, 1 of 2',
+      'Colour saturation: Increased saturation, 2 of 2',
+      'Contrast: High contrast',
+      'Contrast: Inverted colours',
+      'Contrast: Greyscale',
+      'Contrast: Normal',
+      'All settings reset.',
     ]);
   });
 
@@ -582,26 +598,31 @@ describe('announcements', () => {
   });
 
   // CHANGES IN REBUILD: announcements wait for 250 ms of quiet instead of one animation frame (Q13.4)
-  it('timing: emptied at once, filled on the next frame, emptied again after 4000 ms', () => {
+  it('timing: nothing until 250 ms of quiet, then filled on the next frame, emptied again after 4000 ms', () => {
     vi.useFakeTimers();
     try {
       openWidget();
       toggle('גופן קריא').click();
-      const region = document.getElementById('shakuf-live')!;
+      // The region itself is created when the first announcement is spoken.
+      const region = { get textContent(): string { return document.getElementById('shakuf-live')?.textContent ?? ''; } };
       expect(region.textContent).toBe('');
-      vi.advanceTimersByTime(20);
-      expect(region.textContent).toBe('גופן קריא — פועל');
+      vi.advanceTimersByTime(240);
+      expect(region.textContent).toBe('');
+      vi.advanceTimersByTime(40);
+      expect(region.textContent).toBe('גופן קריא: פועל');
       vi.advanceTimersByTime(3900);
-      expect(region.textContent).toBe('גופן קריא — פועל');
+      expect(region.textContent).toBe('גופן קריא: פועל');
       vi.advanceTimersByTime(200);
       expect(region.textContent).toBe('');
 
-      // A second press inside the window restarts the clock.
+      // Presses inside the quiet wait restart it, and only the last is spoken.
       toggle('גופן קריא').click();
-      vi.advanceTimersByTime(20);
+      vi.advanceTimersByTime(200);
       toggle('גופן קריא').click();
-      vi.advanceTimersByTime(3990);
-      expect(region.textContent).toBe('גופן קריא — פועל');
+      vi.advanceTimersByTime(200);
+      expect(region.textContent).toBe('');
+      vi.advanceTimersByTime(80);
+      expect(region.textContent).toBe('גופן קריא: פועל');
     } finally {
       vi.useRealTimers();
     }
@@ -614,16 +635,32 @@ describe('announcements', () => {
 
 describe('reset button', () => {
   // CHANGES IN REBUILD: reset becomes aria-disabled when nothing is on and gains undo (Q13.1, Q13.8)
-  it('is always enabled, has no undo, and announces even with nothing on', async () => {
+  it('is aria-disabled with nothing on; when used it offers undo, which restores the settings', async () => {
     openWidget();
     const btn = resetButton();
     expect(btn.textContent).toBe('איפוס כל ההגדרות');
     expect(btn.type).toBe('button');
     expect(btn.hasAttribute('disabled')).toBe(false);
-    expect(btn.hasAttribute('aria-disabled')).toBe(false);
+    expect(btn.getAttribute('aria-disabled')).toBe('true');
     btn.click();
-    expect(await announced()).toBe('כל ההגדרות אופסו');
-    expect(shadow().querySelectorAll('button.reset ~ button, .footer button')).toHaveLength(1);
+    expect(await announced()).toBe('');
+    expect(undoButton().hidden).toBe(true);
+
+    toggle('גופן קריא').click();
+    stepper('מרווח שורות').up.click();
+    expect(btn.getAttribute('aria-disabled')).toBe('false');
+    btn.click();
+    expect(hostAttrs()).toEqual({});
+    expect(await announced()).toBe('כל ההגדרות אופסו.');
+    expect(undoButton().hidden).toBe(false);
+    expect(undoButton().textContent).toBe('ביטול האיפוס');
+    expect(btn.hidden).toBe(true);
+    undoButton().click();
+    expect(hostAttrs()).toEqual({ 'data-shakuf-font': 'readable', 'data-shakuf-line': '1' });
+    expect(stored()).toEqual({ readableFont: 1, lineHeight: 1 });
+    expect(await announced()).toBe('האיפוס בוטל.');
+    expect(undoButton().hidden).toBe(true);
+    expect(btn.hidden).toBe(false);
   });
 
   it('clears every feature at once: attributes, inline sizes, ruler, storage, pressed states', () => {
@@ -641,13 +678,15 @@ describe('reset button', () => {
     expect(stored()).toBeNull();
     expect(document.querySelector('[style*="font-size"]:not(p)')).toBeNull();
     expect(shadow().querySelector('.a11y-reading-guide')).toBeNull();
-    expect(Array.from(shadow().querySelectorAll('button.toggle:not(.choice)')).every(
+    expect(Array.from(shadow().querySelectorAll('button.sk-tog')).every(
       (b) => b.getAttribute('aria-pressed') === 'false',
     )).toBe(true);
   });
 
   it('also sweeps data-shakuf-* attributes it did not set itself (W-127)', () => {
     openWidget();
+    // Rebuild: reset is aria-disabled with nothing on (Q13.8), so one feature is on first.
+    toggle('גופן קריא').click();
     document.documentElement.setAttribute('data-shakuf-stray', 'x');
     resetButton().click();
     expect(hostAttrs()).toEqual({});
@@ -677,14 +716,14 @@ describe('a feature that throws', () => {
     // Rolled back to the previous level, kept as an explicit 0 (see the KNOWN ISSUE on toggles above).
     expect(w.getPrefs()).toEqual({ readableFont: 0 });
     expect(stored()).toBeNull();
-    expect(await announced()).toBe('גופן קריא — לא ניתן להחיל את ההגדרה');
+    expect(await announced()).toBe('גופן קריא: לא ניתן להחיל את ההגדרה');
     const err = vi.mocked(console.error).mock.calls[0]!;
     expect(err[0]).toBe('[shakuf] feature "readableFont" failed:');
     expect((err[1] as Error).message).toBe('host refused');
 
     toggle('הדגשת קישורים').click();
     expect(hostAttrs()).toEqual({ 'data-shakuf-links': '1' });
-    expect(await announced()).toBe('הדגשת קישורים — פועל');
+    expect(await announced()).toBe('הדגשת קישורים: פועל');
   });
 
   // CHANGES IN REBUILD: announcement format "label — …" → "label: …" (Q8); 250 ms quiet wait (Q13.4)
@@ -693,7 +732,7 @@ describe('a feature that throws', () => {
     openWidget();
     breakAttr('data-shakuf-cursor');
     toggle('Large mouse cursor').click();
-    expect(await announced()).toBe('Large mouse cursor — could not be applied');
+    expect(await announced()).toBe('Large mouse cursor: could not be applied');
   });
 
   it('on boot, a throwing stored feature is dropped and the rest still apply, silently', async () => {
@@ -724,7 +763,8 @@ describe('a feature that throws', () => {
     resetButton().click();
     expect(thrown).toBe(true);
     expect(vi.mocked(console.error).mock.calls[0]![0]).toBe('[shakuf] feature "stopMotion" failed:');
-    expect(await announced()).toBe('כל ההגדרות אופסו');
+    expect(await announced()).toBe('כל ההגדרות אופסו.');
     expect(hostAttrs()).toEqual({}); // the sweep removed it anyway
+    expect(undoButton().hidden).toBe(false);
   });
 });

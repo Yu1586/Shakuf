@@ -10,10 +10,12 @@ import * as npmEntry from '../src/index.js';
 import { PANEL_STYLES } from '../src/ui/styles.js';
 import { mount, unmount, type A11yWidget } from '../src/widget.js';
 import {
+  accent,
   announced,
   closeButton,
   fakeFontSizes,
   fakeVisibility,
+  hideButton,
   hostAttrs,
   isOpen,
   keydown,
@@ -25,12 +27,16 @@ import {
   root,
   scrollCalls,
   setReducedMotion,
+  placed,
   shadow,
+  sk,
   stepper,
   stored,
   STORAGE_KEY,
   stubScrolling,
+  tabs,
   toggle,
+  views,
 } from './char-helpers.js';
 import { HOST_PAGE, settle } from './helpers.js';
 
@@ -55,41 +61,44 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-type Placed = { launcher: string; panel: string };
-const placement = (x: A11yWidget): Placed => (x as unknown as { placement(): Placed }).placement();
-
 // ---------------------------------------------------------------------------
 // Launcher position and offset (W-031, W-032, W-036, W-058)
 // ---------------------------------------------------------------------------
 
-/** Which physical corner the launcher's inline insets resolve to, given the host's dir. */
+/**
+ * Which physical corner `data-pos` resolves to, given the host's dir. jsdom has
+ * no layout, so this reads the attribute and checks the stylesheet carries the
+ * edge rule it relies on.
+ */
 function resolvedCorner(): string {
-  const s = launcher().style;
-  const dir = root().dir;
-  const v = s.getPropertyValue('top') ? 'top' : s.getPropertyValue('bottom') ? 'bottom' : '?';
-  let h = s.getPropertyValue('left') ? 'left' : s.getPropertyValue('right') ? 'right' : '';
-  if (s.getPropertyValue('inset-inline-start')) h = dir === 'rtl' ? 'right' : 'left';
-  if (s.getPropertyValue('inset-inline-end')) h = dir === 'rtl' ? 'left' : 'right';
-  return `${v}-${h || '?'}`;
+  const pos = sk().getAttribute('data-pos')!;
+  const [v, h] = pos.split('-') as [string, string];
+  const rtl = root().dir === 'rtl';
+  const prop = h === 'start' || h === 'end' ? `inset-inline-${h}` : h;
+  expect(PANEL_STYLES).toContain(`.sk[data-pos$=${h}] .sk-launch, .sk[data-pos$=${h}] .sk-toast { ${prop}: var(--sk-off); }`);
+  expect(PANEL_STYLES).toContain(`.sk[data-pos^=${v}] .sk-launch, .sk[data-pos^=${v}] .sk-toast { ${v}: var(--sk-off); }`);
+  const side = h === 'start' ? (rtl ? 'right' : 'left') : h === 'end' ? (rtl ? 'left' : 'right') : h;
+  return `${v}-${side}`;
 }
 
 const POSITIONS = [
-  // position, written insets, resolved in Hebrew (rtl), resolved in English (ltr)
-  ['bottom-right', 'bottom:20px;right:20px;', 'bottom-right', 'bottom-right'],
-  ['bottom-left', 'bottom:20px;left:20px;', 'bottom-left', 'bottom-left'],
-  ['top-right', 'top:20px;right:20px;', 'top-right', 'top-right'],
-  ['top-left', 'top:20px;left:20px;', 'top-left', 'top-left'],
-  ['bottom-start', 'bottom:20px;inset-inline-start:20px;', 'bottom-right', 'bottom-left'],
-  ['bottom-end', 'bottom:20px;inset-inline-end:20px;', 'bottom-left', 'bottom-right'],
-  ['top-start', 'top:20px;inset-inline-start:20px;', 'top-right', 'top-left'],
-  ['top-end', 'top:20px;inset-inline-end:20px;', 'top-left', 'top-right'],
+  // position, resolved in Hebrew (rtl), resolved in English (ltr)
+  ['bottom-right', 'bottom-right', 'bottom-right'],
+  ['bottom-left', 'bottom-left', 'bottom-left'],
+  ['top-right', 'top-right', 'top-right'],
+  ['top-left', 'top-left', 'top-left'],
+  ['bottom-start', 'bottom-right', 'bottom-left'],
+  ['bottom-end', 'bottom-left', 'bottom-right'],
+  ['top-start', 'top-right', 'top-left'],
+  ['top-end', 'top-left', 'top-right'],
 ] as const;
 
 describe('launcher position', () => {
   // CHANGES IN REBUILD: placement moves from inline insets to data-pos + --sk-off on .sk (design-system §7.1)
-  it.each(POSITIONS)('%s: writes %s; resolves to %s in RTL and %s in LTR', (position, css, rtl, ltr) => {
+  it.each(POSITIONS)('%s: writes data-pos; resolves to %s in RTL and %s in LTR', (position, rtl, ltr) => {
     w = mount({ position });
-    expect(placement(w).launcher).toBe(css);
+    expect(placed()).toBe(`${position} 20px`);
+    expect(launcher().getAttribute('style')).toBeNull();
     expect(root().dir).toBe('rtl');
     expect(resolvedCorner()).toBe(rtl);
     unmount();
@@ -103,35 +112,32 @@ describe('launcher position', () => {
   // CHANGES IN REBUILD: placement moves from inline insets to data-pos + --sk-off on .sk (design-system §7.1)
   it('a logical position swaps sides on a runtime language switch with nothing re-written', async () => {
     w = mount({ position: 'bottom-start' });
-    const before = launcher().getAttribute('style');
+    const before = sk().getAttribute('style');
     expect(resolvedCorner()).toBe('bottom-right');
     document.documentElement.lang = 'en';
     await settle();
-    expect(launcher().getAttribute('style')).toBe(before);
+    expect(sk().getAttribute('style')).toBe(before);
+    expect(sk().getAttribute('data-pos')).toBe('bottom-start');
     expect(resolvedCorner()).toBe('bottom-left');
   });
 
   // CHANGES IN REBUILD: placement moves from inline insets to data-pos + --sk-off on .sk (design-system §7.1)
-  it.each([
-    [0, 'bottom:0px;right:0px;', 'bottom:68px;right:0px;max-height:min(720px,calc(100vh - 68px));max-height:min(720px,calc(100dvh - 68px));'],
-    [20, 'bottom:20px;right:20px;', 'bottom:88px;right:20px;max-height:min(720px,calc(100vh - 108px));max-height:min(720px,calc(100dvh - 108px));'],
-    [200, 'bottom:200px;right:200px;', 'bottom:268px;right:200px;max-height:min(720px,calc(100vh - 468px));max-height:min(720px,calc(100dvh - 468px));'],
-  ])('offset %i: launcher %s, panel %s', (offset, l, p) => {
+  it.each([0, 20, 200])('offset %i: written once as --sk-off; the panel sits 68 px further in', (offset) => {
     w = mount({ offset });
-    expect(placement(w)).toEqual({ launcher: l, panel: p });
-    expect(launcher().style.bottom).toBe(`${offset}px`);
-    expect(launcher().style.right).toBe(`${offset}px`);
+    expect(placed()).toBe(`bottom-right ${offset}px`);
     w.open();
-    expect(panel()!.style.bottom).toBe(`${offset + 68}px`);
-    expect(panel()!.style.right).toBe(`${offset}px`);
+    expect(panel()!.getAttribute('style')).toBeNull();
+    expect(PANEL_STYLES).toContain('--sk-pb: calc(var(--sk-off) + 68px);');
+    expect(PANEL_STYLES).toContain('.sk[data-pos^=bottom] .sk-panel { bottom: var(--sk-pb); }');
+    expect(PANEL_STYLES).toContain('max-block-size: min(720px, calc(100vh - 2 * var(--sk-off) - 68px));');
   });
 
   // CHANGES IN REBUILD: placement moves from inline insets to data-pos + --sk-off on .sk (design-system §7.1)
   it('top positions put the panel below the launcher, logical ones on the same inline side', () => {
     w = mount({ position: 'top-end', offset: 10 });
-    expect(placement(w).panel).toBe(
-      'top:78px;inset-inline-end:10px;max-height:min(720px,calc(100vh - 88px));max-height:min(720px,calc(100dvh - 88px));',
-    );
+    expect(placed()).toBe('top-end 10px');
+    expect(PANEL_STYLES).toContain('.sk[data-pos^=top] .sk-panel { top: var(--sk-pb); }');
+    expect(PANEL_STYLES).toContain('.sk[data-pos$=end] .sk-panel { inset-inline-end: var(--sk-pi); }');
   });
 });
 
@@ -178,36 +184,39 @@ describe('launcher button', () => {
     expect(panel()).toBeNull();
     w.open();
     w.open();
-    expect(shadow().querySelectorAll('.panel')).toHaveLength(1);
+    expect(shadow().querySelectorAll('.sk-panel')).toHaveLength(1);
     expect(isOpen()).toBe(true);
   });
 
   // CHANGES IN REBUILD: Close becomes a labelled text button with ✕ and the word (design-system §7.4)
-  it('header: h2 title and an icon-only close button', () => {
+  it('header: the mark, an h2 title and a labelled close button with ✕ and the word', () => {
     w = mount();
     w.open();
     const p = panel()!;
-    const title = p.querySelector('.header h2.title')!;
+    const head = p.querySelector('header')!;
+    expect(head.firstElementChild!.tagName.toLowerCase()).toBe('svg');
+    expect(head.firstElementChild!.getAttribute('aria-hidden')).toBe('true');
+    const title = head.querySelector('h2')!;
     expect(title.textContent).toBe('תפריט נגישות');
-    expect(closeButton().getAttribute('aria-label')).toBe('סגירה');
-    expect(closeButton().textContent).toBe('');
+    expect(closeButton().hasAttribute('aria-label')).toBe(false);
+    expect(closeButton().textContent).toBe('סגירה');
     expect(closeButton().querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     unmount();
     document.documentElement.lang = 'en';
     w = mount();
     w.open();
-    expect(panel()!.querySelector('.title')!.textContent).toBe('Accessibility menu');
-    expect(closeButton().getAttribute('aria-label')).toBe('Close');
+    expect(panel()!.querySelector('h2')!.textContent).toBe('Accessibility menu');
+    expect(closeButton().textContent).toBe('Close');
   });
 
   // CHANGES IN REBUILD: focus trap → non-modal; role="region" with no aria-modal (design-system §7.3)
-  it('the panel is a modal dialog labelled by its title', () => {
+  it('the panel is a non-modal region labelled by its title', () => {
     w = mount();
     w.open();
     const p = panel()!;
-    expect(p.getAttribute('role')).toBe('dialog');
-    expect(p.getAttribute('aria-modal')).toBe('true');
-    expect(p.getAttribute('tabindex')).toBe('-1');
+    expect(p.tagName).toBe('SECTION');
+    expect(p.getAttribute('role')).toBe('region');
+    expect(p.hasAttribute('aria-modal')).toBe(false);
     expect(shadow().getElementById(p.getAttribute('aria-labelledby')!)?.textContent).toBe('תפריט נגישות');
   });
 });
@@ -216,13 +225,14 @@ describe('focus: where it goes on open and where it returns', () => {
   beforeEach(() => fakeVisibility());
 
   // CHANGES IN REBUILD: focus goes to the panel title on open, not the panel container (Q13.10)
-  it('opened from the launcher: focus moves to the panel container on the next frame', async () => {
+  it('opened from the launcher: focus moves to the panel title', async () => {
     w = mount();
     launcher().focus();
     launcher().click();
-    expect(shadow().activeElement).toBe(launcher());
     await settle();
-    expect(shadow().activeElement).toBe(panel());
+    const title = panel()!.querySelector('h2')!;
+    expect(title.getAttribute('tabindex')).toBe('-1');
+    expect(shadow().activeElement).toBe(title);
   });
 
   it('the X button closes and returns focus to the launcher', async () => {
@@ -249,7 +259,7 @@ describe('focus: where it goes on open and where it returns', () => {
     const e = keydown(t, 'Escape');
     document.removeEventListener('keydown', onDoc);
     expect(e.defaultPrevented).toBe(true);
-    expect(onDoc).not.toHaveBeenCalled(); // stopPropagation in the capture phase
+    expect(onDoc).not.toHaveBeenCalled(); // consumed, as in 0.4.2
     expect(isOpen()).toBe(false);
     expect(shadow().activeElement).toBe(launcher());
   });
@@ -265,7 +275,7 @@ describe('focus: where it goes on open and where it returns', () => {
   });
 
   // CHANGES IN REBUILD: focus trap → non-modal; focus leaving the panel and focus-cover rules replace this (design-system §7.3, Q5)
-  // KNOWN ISSUE: with aria-modal="true", Escape pressed on the host page does not close the panel (observation 22)
+  // Rebuild: kept on purpose. The panel is non-modal, so Escape on the host page and page clicks belong to the host (§7.3).
   it('Escape on the host page and clicks outside do not close it (W-101)', async () => {
     w = mount();
     w.open();
@@ -286,7 +296,7 @@ describe('focus: where it goes on open and where it returns', () => {
     hostBtn.focus();
     w.open();
     await settle();
-    expect(shadow().activeElement).toBe(panel());
+    expect(shadow().activeElement).toBe(panel()!.querySelector('h2'));
     w.close();
     expect(document.activeElement).toBe(hostBtn);
     expect(shadow().activeElement).toBeNull();
@@ -306,29 +316,34 @@ describe('focus: where it goes on open and where it returns', () => {
   });
 
   // CHANGES IN REBUILD: focus trap → non-modal; Tab can leave the panel (design-system §7.3)
-  it('Tab from the last control wraps to the first (focus trap)', async () => {
+  it('Tab from the last control is not caught: the panel is non-modal', async () => {
     w = mount();
     w.open();
     await settle();
     const items = Array.from(panel()!.querySelectorAll<HTMLElement>('a[href], button'));
-    items[items.length - 1]!.focus();
-    keydown(items[items.length - 1]!, 'Tab');
-    expect(shadow().activeElement).toBe(items[0]);
-    expect(items[0]!.className).toBe('close');
+    const last = items[items.length - 1]!;
+    last.focus();
+    const e = keydown(last, 'Tab');
+    expect(e.defaultPrevented).toBe(false);
+    expect(shadow().activeElement).toBe(last);
+    expect(isOpen()).toBe(true);
   });
 
   // CHANGES IN REBUILD: jump chips → tabs with a roving tabindex and arrow keys (design-system §7.6)
-  it('arrow keys, Home and End do nothing; every chip is its own Tab stop (W-100)', async () => {
+  it('tabs: one Tab stop; ← is next in RTL, → previous; Home and End go to the ends (W-100)', async () => {
     w = mount();
     w.open();
     await settle();
-    const chips = Array.from(shadow().querySelectorAll<HTMLButtonElement>('.chip'));
-    expect(chips.every((c) => !c.hasAttribute('tabindex'))).toBe(true);
-    chips[0]!.focus();
-    for (const key of ['ArrowLeft', 'ArrowRight', 'ArrowDown', 'Home', 'End']) {
-      const e = keydown(chips[0]!, key);
-      expect(e.defaultPrevented).toBe(false);
-      expect(shadow().activeElement).toBe(chips[0]);
+    const ts = tabs();
+    expect(ts.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1', '-1', '-1']);
+    ts[0]!.focus();
+    const steps: Array<[string, number]> = [['ArrowLeft', 1], ['ArrowLeft', 2], ['ArrowRight', 1], ['End', 4], ['ArrowLeft', 0], ['Home', 0]];
+    for (const [key, to] of steps) {
+      const e = keydown(shadow().activeElement!, key);
+      expect(e.defaultPrevented).toBe(true);
+      expect(shadow().activeElement).toBe(tabs()[to]);
+      expect(tabs()[to]!.getAttribute('aria-selected')).toBe('true');
+      expect(tabs().filter((t) => t.getAttribute('tabindex') === '0')).toEqual([tabs()[to]]);
     }
   });
 
@@ -350,36 +365,29 @@ describe('focus: where it goes on open and where it returns', () => {
 
 describe('section chips', () => {
   // CHANGES IN REBUILD: jump chips → tabs plus layer chips (design-system §7.5–7.6, Q7)
-  it('five chips in group order; a chip moves focus to its section heading', () => {
+  it('five tabs in group order; each shows its own view, the others hidden', () => {
     w = mount();
     w.open();
-    const row = shadow().querySelector('.chips')!;
-    expect(row.getAttribute('role')).toBe('group');
-    expect(row.getAttribute('aria-label')).toBe('מעבר לקטע');
-    const chips = Array.from(row.querySelectorAll<HTMLButtonElement>('button.chip'));
-    expect(chips.map((c) => c.textContent)).toEqual(['טקסט', 'צבע', 'תנועה', 'ניווט', 'באתר']);
-    const titles = Array.from(shadow().querySelectorAll<HTMLElement>('.group-title'));
-    expect(titles.every((h) => h.tagName === 'H3' && h.getAttribute('tabindex') === '-1')).toBe(true);
-    chips.forEach((chip, i) => {
-      chip.click();
-      expect(shadow().activeElement).toBe(titles[i]);
+    const list = shadow().querySelector('[role=tablist]')!;
+    expect(list.getAttribute('aria-label')).toBe('קבוצות הגדרות');
+    expect(tabs().map((c) => c.textContent)).toEqual(['טקסט', 'צבע', 'תנועה', 'ניווט', 'באתר']);
+    expect(tabs().every((t) => t.getAttribute('role') === 'tab' && t.type === 'button')).toBe(true);
+    tabs().forEach((tab, i) => {
+      tab.click();
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+      expect(views().map((v) => v.hidden)).toEqual([0, 1, 2, 3, 4].map((j) => j !== i));
+      expect(shadow().getElementById(tab.getAttribute('aria-controls')!)!.getAttribute('role')).toBe('tabpanel');
     });
     expect(document.documentElement.scrollTop).toBe(0);
   });
 
   // CHANGES IN REBUILD: jump chips → tabs plus layer chips (design-system §7.6, Q7)
-  it('English chip labels', () => {
+  it('English tab labels', () => {
     document.documentElement.lang = 'en';
     w = mount();
     w.open();
-    expect(shadow().querySelector('.chips')!.getAttribute('aria-label')).toBe('Jump to section');
-    expect(Array.from(shadow().querySelectorAll('.chip')).map((c) => c.textContent)).toEqual([
-      'Text',
-      'Colour',
-      'Motion',
-      'Navigation',
-      'Site',
-    ]);
+    expect(shadow().querySelector('[role=tablist]')!.getAttribute('aria-label')).toBe('Setting groups');
+    expect(tabs().map((c) => c.textContent)).toEqual(['Text', 'Colour', 'Motion', 'Navigation', 'Site']);
   });
 });
 
@@ -388,14 +396,14 @@ describe('section chips', () => {
 // ---------------------------------------------------------------------------
 
 function navBtn(label: string): HTMLButtonElement {
-  const b = Array.from(shadow().querySelectorAll<HTMLButtonElement>('.nav-btn')).find(
+  const b = Array.from(shadow().querySelectorAll<HTMLButtonElement>('.sk-nav')).find(
     (x) => x.querySelector('span')?.textContent === label,
   );
   if (!b) throw new Error(`no nav button ${label}`);
   return b;
 }
 function navCount(label: string): string {
-  return navBtn(label).querySelector('.nav-count')!.textContent ?? '';
+  return navBtn(label).querySelector('.sk-count')!.textContent ?? '';
 }
 function navList(label: string): HTMLUListElement {
   return shadow().getElementById(navBtn(label).getAttribute('aria-controls')!) as HTMLUListElement;
@@ -410,15 +418,16 @@ describe('navigation lists', () => {
   it('section: heading, hint, three buttons with counts read on open (Hebrew)', () => {
     w = mount();
     w.open();
-    const nav = shadow().querySelectorAll('section.group')[3]!;
-    expect(nav.querySelector('.group-title')?.textContent).toBe('ניווט');
-    expect(nav.querySelector('.nav-hint')?.textContent).toBe('בחירת פריט תדלג אליו בעמוד');
-    expect(Array.from(nav.querySelectorAll('.nav-btn')).map((b) => b.textContent)).toEqual([
+    const nav = views()[3]!;
+    // The group's title is its tab now (design-system §7.6).
+    expect(tabs()[3]!.textContent).toBe('ניווט');
+    expect(nav.querySelector('.sk-hint')?.textContent).toBe('בחירת פריט תדלג אליו בעמוד');
+    expect(Array.from(nav.querySelectorAll('.sk-nav')).map((b) => b.textContent)).toEqual([
       'רשימת כותרות2 כותרות בעמוד',
       'רשימת אזורים4 אזורים בעמוד',
       'רשימת קישורים3 קישורים בעמוד',
     ]);
-    for (const b of Array.from(nav.querySelectorAll('.nav-btn'))) {
+    for (const b of Array.from(nav.querySelectorAll('.sk-nav'))) {
       expect(b.getAttribute('aria-expanded')).toBe('false');
       expect(shadow().getElementById(b.getAttribute('aria-controls')!)!.hidden).toBe(true);
       expect(b.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
@@ -433,7 +442,7 @@ describe('navigation lists', () => {
     expect(navList('רשימת כותרות').hidden).toBe(false);
     expect(navItems('רשימת כותרות')).toEqual(['חנות לדוגמה', 'כותרת משנה']);
     expect(
-      Array.from(navList('רשימת כותרות').querySelectorAll<HTMLElement>('.nav-item')).map((b) =>
+      Array.from(navList('רשימת כותרות').querySelectorAll<HTMLElement>('.sk-item')).map((b) =>
         b.style.getPropertyValue('padding-inline-start'),
       ),
     ).toEqual(['10px', '22px']);
@@ -442,7 +451,7 @@ describe('navigation lists', () => {
     expect(navItems('רשימת אזורים')).toEqual(['כותרת עליונה', 'ניווט — ראשי', 'תוכן ראשי', 'כותרת תחתונה']);
     navBtn('רשימת קישורים').click();
     expect(navItems('רשימת קישורים')).toEqual(['בית', 'אודות', 'לכאן']);
-    expect(navList('רשימת קישורים').querySelector<HTMLElement>('.nav-item')!.hasAttribute('style')).toBe(false);
+    expect(navList('רשימת קישורים').querySelector<HTMLElement>('.sk-item')!.hasAttribute('style')).toBe(false);
 
     navBtn('רשימת כותרות').click(); // collapse
     expect(navBtn('רשימת כותרות').getAttribute('aria-expanded')).toBe('false');
@@ -453,12 +462,12 @@ describe('navigation lists', () => {
     document.documentElement.lang = 'en';
     w = mount();
     w.open();
-    expect(Array.from(shadow().querySelectorAll('.nav-btn')).map((b) => b.textContent)).toEqual([
+    expect(Array.from(shadow().querySelectorAll('.sk-nav')).map((b) => b.textContent)).toEqual([
       'Headings list2 headings on this page',
       'Landmarks list4 landmarks on this page',
       'Links list3 links on this page',
     ]);
-    expect(shadow().querySelector('.nav-hint')?.textContent).toBe('Choosing an item jumps to it on the page');
+    expect(shadow().querySelector('.sk-hint')?.textContent).toBe('Choosing an item jumps to it on the page');
     navBtn('Landmarks list').click();
     expect(navItems('Landmarks list')).toEqual(['Header', 'Navigation — ראשי', 'Main content', 'Footer']);
   });
@@ -470,7 +479,7 @@ describe('navigation lists', () => {
     await settle();
     navBtn('רשימת כותרות').click();
     const h2 = document.querySelector('h2')!;
-    const item = Array.from(navList('רשימת כותרות').querySelectorAll<HTMLButtonElement>('.nav-item'))[1]!;
+    const item = Array.from(navList('רשימת כותרות').querySelectorAll<HTMLButtonElement>('.sk-item'))[1]!;
     item.click();
 
     expect(isOpen()).toBe(false);
@@ -490,7 +499,7 @@ describe('navigation lists', () => {
     w.open();
     navBtn('Links list').click();
     const link = document.querySelector<HTMLAnchorElement>('a[href="/x"]')!;
-    Array.from(navList('Links list').querySelectorAll<HTMLButtonElement>('.nav-item'))[2]!.click();
+    Array.from(navList('Links list').querySelectorAll<HTMLButtonElement>('.sk-item'))[2]!.click();
     expect(document.activeElement).toBe(link);
     expect(link.getAttribute('tabindex')).toBe('-1');
     expect(await announced()).toBe('Jumped to לכאן');
@@ -501,12 +510,12 @@ describe('navigation lists', () => {
     w.open();
     toggle('עצירת אנימציות').click();
     navBtn('רשימת כותרות').click();
-    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.nav-item')!.click();
+    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.sk-item')!.click();
     toggle('עצירת אנימציות'); // still rendered
     w.reset();
     setReducedMotion(true);
     w.open();
-    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.nav-item')!.click();
+    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.sk-item')!.click();
     expect(scrollCalls).toEqual([
       { block: 'center', behavior: 'auto' },
       { block: 'center', behavior: 'auto' },
@@ -517,7 +526,7 @@ describe('navigation lists', () => {
     w = mount();
     w.open();
     navBtn('רשימת כותרות').click();
-    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.nav-item')!.click();
+    navList('רשימת כותרות').querySelector<HTMLButtonElement>('.sk-item')!.click();
     const h1 = document.querySelector('h1')!;
     expect(h1.getAttribute('tabindex')).toBe('-1');
     unmount();
@@ -525,15 +534,21 @@ describe('navigation lists', () => {
   });
 
   // CHANGES IN REBUILD: Escape closes an open list before the panel (Q13.5)
-  it('Escape with a list expanded closes the whole panel; the list stays expanded for next time', async () => {
+  it('Escape with a list expanded closes the list first, focus on its button; a second Escape closes the panel', async () => {
     w = mount();
     w.open();
     await settle();
+    tabs()[3]!.click();
     navBtn('רשימת כותרות').click();
+    const first = navList('רשימת כותרות').querySelector('button')!;
+    first.focus();
+    const e = keydown(first, 'Escape');
+    expect(e.defaultPrevented).toBe(true);
+    expect(isOpen()).toBe(true);
+    expect(navBtn('רשימת כותרות').getAttribute('aria-expanded')).toBe('false');
+    expect(shadow().activeElement).toBe(navBtn('רשימת כותרות'));
     keydown(navBtn('רשימת כותרות'), 'Escape');
     expect(isOpen()).toBe(false);
-    w.open();
-    expect(navBtn('רשימת כותרות').getAttribute('aria-expanded')).toBe('true');
   });
 
   // KNOWN ISSUE: an expanded list is not refreshed on reopen or on a control press, so its items go stale while its count is fresh (observation 20)
@@ -560,7 +575,7 @@ describe('navigation lists', () => {
     expect(navCount('רשימת אזורים')).toBe('0 אזורים בעמוד');
     expect(navCount('רשימת קישורים')).toBe('0 קישורים בעמוד');
     navBtn('רשימת כותרות').click();
-    expect(navList('רשימת כותרות').querySelector('.nav-empty')?.textContent).toBe('לא נמצאו פריטים בעמוד זה');
+    expect(navList('רשימת כותרות').querySelector('.sk-none')?.textContent).toBe('לא נמצאו פריטים בעמוד זה');
     expect(navList('רשימת כותרות').querySelectorAll('button')).toHaveLength(0);
     unmount();
     document.documentElement.lang = 'en';
@@ -584,7 +599,7 @@ describe('navigation lists', () => {
     w = mount();
     w.open();
     navBtn('רשימת כותרות').click();
-    const items = Array.from(navList('רשימת כותרות').querySelectorAll<HTMLElement>('.nav-item'));
+    const items = Array.from(navList('רשימת כותרות').querySelectorAll<HTMLElement>('.sk-item'));
     expect(items.map((b) => b.textContent)).toEqual([
       'שם נגיש',
       'רווחים רבים',
@@ -670,18 +685,18 @@ describe('navigation lists', () => {
 // Site accessibility section (W-049 to W-051, W-106 to W-108)
 // ---------------------------------------------------------------------------
 
-const infoSection = (): Element => shadow().querySelectorAll('section.group')[4]!;
-const infoRows = (): string[] => Array.from(infoSection().querySelectorAll('.info-row')).map((r) => r.textContent ?? '');
+const infoSection = (): Element => views()[4]!;
+const infoRows = (): string[] => Array.from(infoSection().querySelectorAll('.sk-ir')).map((r) => r.textContent ?? '');
 
 describe('site accessibility section', () => {
   // CHANGES IN REBUILD: infoMissing's first sentence becomes impersonal (Q8)
   it('nothing configured: the missing-details notice, Hebrew', () => {
     w = mount();
     w.open();
-    expect(infoSection().querySelector('.group-title')?.textContent).toBe('נגישות באתר');
+    expect(tabs()[4]!.textContent).toBe('באתר');
     expect(infoRows()).toEqual([]);
-    expect(infoSection().querySelector('.info-missing')?.textContent).toBe(
-      'בעל האתר לא הגדיר פרטי הצהרת נגישות ורכז נגישות. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
+    expect(infoSection().querySelector('.sk-missing')?.textContent).toBe(
+      'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
     );
   });
 
@@ -690,9 +705,9 @@ describe('site accessibility section', () => {
     document.documentElement.lang = 'en';
     w = mount();
     w.open();
-    expect(infoSection().querySelector('.group-title')?.textContent).toBe('Site accessibility');
-    expect(infoSection().querySelector('.info-missing')?.textContent).toBe(
-      'The site owner has not provided accessibility statement or coordinator details. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
+    expect(tabs()[4]!.textContent).toBe('Site');
+    expect(infoSection().querySelector('.sk-missing')?.textContent).toBe(
+      'No accessibility statement or coordinator details are set on this site. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
     );
   });
 
@@ -700,7 +715,7 @@ describe('site accessibility section', () => {
     w = mount({ statementUrl: 'javascript:alert(1)' });
     w.open();
     expect(infoRows()).toEqual([]);
-    expect(infoSection().querySelector('.info-missing')).not.toBeNull();
+    expect(infoSection().querySelector('.sk-missing')).not.toBeNull();
   });
 
   it('all four configured: rows in order, links, no notice (Hebrew)', () => {
@@ -723,7 +738,7 @@ describe('site accessibility section', () => {
       ['tel:+97231234567', null],
       ['mailto:a11y@example.com', null],
     ]);
-    expect(infoSection().querySelector('.info-missing')).toBeNull();
+    expect(infoSection().querySelector('.sk-missing')).toBeNull();
   });
 
   it('English row labels', () => {
@@ -744,7 +759,7 @@ describe('site accessibility section', () => {
     w.open();
     expect(infoRows()).toEqual(['טלפון: *6050']);
     expect(infoSection().querySelector('a')).toBeNull();
-    expect(infoSection().querySelector('.info-missing')).toBeNull();
+    expect(infoSection().querySelector('.sk-missing')).toBeNull();
   });
 
   // KNOWN ISSUE: coordinatorEmail is not validated and goes straight into mailto: (observation 28)
@@ -763,10 +778,10 @@ describe('footer', () => {
   it('Hebrew disclaimer and attribution', () => {
     w = mount();
     w.open();
-    const d = shadow().querySelector('.footer .disclaimer')!;
+    const d = shadow().querySelector('.sk-foot .sk-disc')!;
     expect(d.querySelector('strong')?.textContent).toBe('כלי זה מתאים תצוגה בלבד');
     expect(d.textContent).toBe('כלי זה מתאים תצוגה בלבד ואינו מבטיח עמידה בת״י 5568 ואינו תחליף להנגשת האתר.');
-    const by = shadow().querySelector('.footer .by')!;
+    const by = shadow().querySelector('.sk-foot .sk-by')!;
     expect(by.textContent).toBe('תוסף שקוף נבנה בהתנדבות על ידי יובל רחמים');
     expect(
       Array.from(by.querySelectorAll('a')).map((a) => [
@@ -786,10 +801,10 @@ describe('footer', () => {
     document.documentElement.lang = 'en';
     w = mount();
     w.open();
-    expect(shadow().querySelector('.disclaimer')!.textContent).toBe(
+    expect(shadow().querySelector('.sk-disc')!.textContent).toBe(
       'This tool adjusts display only and does not ensure conformance with SI 5568 or substitute for making this site accessible.',
     );
-    const by = shadow().querySelector('.by')!;
+    const by = shadow().querySelector('.sk-by')!;
     expect(by.textContent).toBe('Shakuf built as a volunteer project by Yuval Rahamim');
     expect(Array.from(by.querySelectorAll('a')).map((a) => a.getAttribute('aria-label'))).toEqual([
       'Shakuf — opens in a new tab',
@@ -800,12 +815,12 @@ describe('footer', () => {
   it('byName and byUrl replace the product link only; the author link is fixed', () => {
     w = mount({ byName: 'סוכנות דוגמה', byUrl: 'https://agency.example/' });
     w.open();
-    const [product, author] = Array.from(shadow().querySelectorAll('.by a'));
+    const [product, author] = Array.from(shadow().querySelectorAll('.sk-by a'));
     expect(product!.textContent).toBe('סוכנות דוגמה');
     expect(product!.getAttribute('href')).toBe('https://agency.example/');
     expect(product!.getAttribute('aria-label')).toBe('סוכנות דוגמה — נפתח בכרטיסייה חדשה');
     expect(author!.getAttribute('href')).toBe('https://yuvalrahamim.com/');
-    expect(shadow().querySelector('.by')!.textContent).toBe('תוסף סוכנות דוגמה נבנה בהתנדבות על ידי יובל רחמים');
+    expect(shadow().querySelector('.sk-by')!.textContent).toBe('תוסף סוכנות דוגמה נבנה בהתנדבות על ידי יובל רחמים');
   });
 });
 
@@ -903,8 +918,8 @@ describe('npm entry and the instance API', () => {
     w = mount({ position: 'top-left' });
     const again = mount({ position: 'bottom-right', accent: '#123456' });
     expect(again).toBe(w);
-    expect(placement(w).launcher).toBe('top:20px;left:20px;');
-    expect(root().style.getPropertyValue('--accent')).toBe('#0b5fff');
+    expect(placed()).toBe('top-left 20px');
+    expect(accent()).toBe('#007C80');
   });
 
   it('mount() before <body> throws and injects nothing (W-090, W-141)', () => {
@@ -978,12 +993,24 @@ describe('npm entry and the instance API', () => {
   });
 
   // CHANGES IN REBUILD: hide-for-visit adds sessionStorage 'shakuf:hidden:v1' and a toast; host show()/hide() still win (Q10, design-system §7.13)
-  it('hide() is not persisted: a fresh mount shows the launcher again', () => {
+  it('hide() is not persisted; the visitor hide is, for the visit; show() clears it', () => {
     w = mount();
     w.hide();
     expect(sessionStorage.length).toBe(0);
     unmount();
     w = mount();
+    expect(launcher().hidden).toBe(false);
+
+    w.open();
+    hideButton().click();
+    expect(sessionStorage.getItem('shakuf:hidden:v1')).toBe('1');
+    expect(launcher().hidden).toBe(true);
+    unmount();
+    w = mount();
+    expect(launcher().hidden).toBe(true);
+    expect(w.hidden).toBe(true);
+    w.show();
+    expect(sessionStorage.getItem('shakuf:hidden:v1')).toBeNull();
     expect(launcher().hidden).toBe(false);
   });
 
@@ -1130,19 +1157,22 @@ describe('language and direction', () => {
 
 describe('isolation', () => {
   // CHANGES IN REBUILD: the shadow root gains the .sk wrapper; panel classes become sk-* (design-system §8)
-  it('the shadow root is open and holds the style, launcher, panel and ruler; none of it is in the light DOM', () => {
+  it('the shadow root is open and holds the style, the .sk wrapper (launcher, panel) and ruler; none of it is in the light DOM', () => {
     w = mount();
     expect(root().shadowRoot?.mode).toBe('open');
     w.open();
     toggle('סרגל קריאה').click();
     expect(Array.from(shadow().children).map((c) => `${c.tagName}.${c.className}`)).toEqual([
       'STYLE.',
-      'BUTTON.launcher',
-      'DIV.panel',
+      'DIV.sk',
       'DIV.a11y-reading-guide',
     ]);
+    expect(Array.from(sk().children).map((c) => `${c.tagName}.${c.className}`)).toEqual([
+      'BUTTON.sk-launch',
+      'SECTION.sk-panel',
+    ]);
     expect(root().children).toHaveLength(0);
-    expect(document.querySelector('.panel, .launcher, .a11y-reading-guide')).toBeNull();
+    expect(document.querySelector('.sk, .sk-panel, .sk-launch, .a11y-reading-guide')).toBeNull();
   });
 
   it('the light DOM gains exactly the host div, the host stylesheet and, on the first announcement, the live region', async () => {
@@ -1186,31 +1216,47 @@ describe('isolation', () => {
   });
 
   // CHANGES IN REBUILD: default accent #0b5fff → #007C80 (Q3); host box also gets inline !important display/opacity/visibility (Q15)
-  it('the host div: fixed, top z-index, accent custom properties, nothing else inline', () => {
+  it('the host div: fixed, top z-index, and display, opacity and visibility pinned !important; no accent on it', () => {
     w = mount();
     const s = root().style;
     expect([s.position, s.zIndex]).toEqual(['fixed', '2147483000']);
     expect(s.getPropertyPriority('position')).toBe('');
-    expect(s.getPropertyValue('--accent')).toBe('#0b5fff');
-    expect(s.getPropertyValue('--accent-fg')).toBe('#ffffff');
-    expect(s.length).toBe(4);
-    expect([s.display, s.opacity, s.visibility]).toEqual(['', '', '']);
+    expect(s.getPropertyPriority('z-index')).toBe('');
+    expect([s.display, s.opacity, s.visibility]).toEqual(['block', '1', 'visible']);
+    expect(['display', 'opacity', 'visibility'].map((p) => s.getPropertyPriority(p))).toEqual([
+      'important',
+      'important',
+      'important',
+    ]);
+    expect(s.length).toBe(5);
+    // The default accent is the stylesheet's own, so nothing is written for it.
+    expect(sk().style.getPropertyValue('--sk-launch')).toBe('');
   });
 
   it('a pale accent gets near-black launcher text (W-033)', () => {
     w = mount({ accent: '#FFE45C' });
-    expect(root().style.getPropertyValue('--accent')).toBe('#FFE45C');
-    expect(root().style.getPropertyValue('--accent-fg')).toBe('#111111');
+    // Rebuild: the accent moved to .sk as --sk-launch, and the near-black is the
+    // design system's ink, #0F1E22, in place of #111111 (design-system §3, §7.2).
+    expect(sk().style.getPropertyValue('--sk-launch')).toBe('#FFE45C');
+    expect(sk().style.getPropertyValue('--sk-launch-fg')).toBe('#0F1E22');
   });
 
   // CHANGES IN REBUILD: the panel stylesheet is replaced by panel.css: pinned card / side card / bottom sheet layouts (design-system §7.3)
-  it('CSS text only (jsdom has no layout): short-screen, reduced-motion, forced-colours and print rules exist (W-075, W-082 to W-084)', () => {
+  it('CSS text only (jsdom has no layout): sheet, short-wide, pin, motion, forced-colours and print rules exist (W-075, W-082 to W-084)', () => {
     const css = PANEL_STYLES.replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(css).toMatch(/@media \(max-height: 520px\) \{[^@]*\.panel \{[^}]*overflow-y: auto/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\* \{ transition: none !important; animation: none !important; \}/);
-    expect(css).toMatch(/@media \(forced-colors: active\) \{[^@]*\.switch \{ forced-color-adjust: none; background: Canvas;/);
+    // Phone sheet: at least 250 px of page stays visible, with a vh fallback before dvh.
+    expect(css).toMatch(/@media \(max-width: 480px\) \{[^@]*max-block-size: min\(70vh, calc\(100vh - 250px\)\);\s*max-block-size: min\(70dvh, calc\(100dvh - 250px\)\);/);
+    // Short and wide: a full-height card beside the launcher.
+    expect(css).toMatch(/@media \(max-height: 560px\) and \(min-width: 481px\) \{[^@]*max-block-size: calc\(100vh - 24px\)/);
+    // The default layout scrolls the whole card; data-fit=pin scrolls the body.
+    expect(css).toMatch(/\.sk-panel \{[^}]*overflow-y: auto/);
+    expect(css).toMatch(/\.sk\[data-fit=pin\] \.sk-body \{[^}]*overflow-y: auto/);
+    expect(css).toMatch(/\.sk-panel \{[^}]*inline-size: min\(380px, calc\(100vw - 32px\)\)/);
+    // Motion: one token, zeroed by the OS setting or by the stop-motion feature.
+    expect(css).toContain('@media (prefers-reduced-motion: reduce) { .sk { --sk-move: 0; } }');
+    expect(css).toContain('.sk[data-motion=off] { --sk-move: 0; }');
+    expect(css).toMatch(/@media \(forced-colors: active\) \{[^@]*\.sk-sw \{ background: Canvas;/);
     expect(css).toContain('@media print { :host { display: none !important; } }');
-    expect(css).toMatch(/\.panel \{[^}]*width: min\(370px, calc\(100vw - 24px\)\)/);
   });
 
   // KNOWN ISSUE: with text size on, the text scaler also scales the widget's own live region (observation 18)

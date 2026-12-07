@@ -18,28 +18,11 @@ export const HE = {
   panelTitle: 'תפריט נגישות',
   close: 'סגירה',
   reset: 'איפוס כל ההגדרות',
-  resetDone: 'כל ההגדרות אופסו',
+  resetDone: 'כל ההגדרות אופסו.',
   on: 'פועל',
   off: 'כבוי',
   decrease: 'הקטנה',
   increase: 'הגדלה',
-
-  // ---- Group headings --------------------------------------------------
-  groupText: 'טקסט',
-  groupColor: 'צבע וניגודיות',
-  groupMotion: 'תנועה ומיקוד',
-  groupNav: 'ניווט',
-  groupInfo: 'נגישות באתר',
-
-  // ---- Section chips ---------------------------------------------------
-  // Short forms of the group headings for the sticky row at the top of the
-  // panel body. Short on purpose: five of them share one line on a phone.
-  chipsLabel: 'מעבר לקטע',
-  chipText: 'טקסט',
-  chipColor: 'צבע',
-  chipMotion: 'תנועה',
-  chipNav: 'ניווט',
-  chipInfo: 'באתר',
 
   // ---- Text ------------------------------------------------------------
   textSize: 'גודל טקסט',
@@ -84,7 +67,6 @@ export const HE = {
   navLandmarks: 'רשימת אזורים',
   navLinks: 'רשימת קישורים',
   navEmpty: 'לא נמצאו פריטים בעמוד זה',
-  navOpen: 'הצגה',
   navHint: 'בחירת פריט תדלג אליו בעמוד',
   navCountHeadings: (n: number) => `${n} כותרות בעמוד`,
   navCountLandmarks: (n: number) => `${n} אזורים בעמוד`,
@@ -107,7 +89,7 @@ export const HE = {
   coordinatorPhone: 'טלפון',
   coordinatorEmail: 'דוא״ל',
   infoMissing:
-    'בעל האתר לא הגדיר פרטי הצהרת נגישות ורכז נגישות. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
+    'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
 
   // ---- Disclaimer — mandatory, not configurable ------------------------
   // Tightened deliberately. The two load-bearing claims are kept verbatim —
@@ -134,10 +116,10 @@ export const HE = {
    * nothing — the visitor cannot fix it, and only needs to know the control did
    * not take effect so they are not left waiting for a change that never comes.
    */
-  featureFailed: (label: string) => `${label} — לא ניתן להחיל את ההגדרה`,
-  announceOn: (label: string) => `${label} — פועל`,
-  announceOff: (label: string) => `${label} — כבוי`,
-  announceLevel: (label: string, level: string) => `${label} — ${level}`,
+  featureFailed: (label: string) => `${label}: לא ניתן להחיל את ההגדרה`,
+  announceOn: (label: string) => `${label}: פועל`,
+  announceOff: (label: string) => `${label}: כבוי`,
+  announceLevel: (label: string, level: string) => `${label}: ${level}`,
   /** Position within a stepper, read after the level name: "גדול, 2 מתוך 4". */
   stepOf: (n: number, max: number) => `${n} מתוך ${max}`,
   levelOff: 'רגיל',
@@ -147,4 +129,26 @@ export const HE = {
   // cannot see, the announcement contradicting the effect is the whole failure.
   levelNames: ['רגיל', 'מוגדל', 'גדול', 'גדול מאוד', 'הגדול ביותר'] as const,
   spacingNames: ['רגיל', 'מוגדל', 'רחב'] as const,
+
+  // ---- Panel structure (design-system.md §7 and §11) -------------------
+  // Tab names: the former section-chip strings, kept short on purpose so five
+  // of them share one row on a phone.
+  tabText: 'טקסט',
+  tabColor: 'צבע',
+  tabMotion: 'תנועה',
+  tabNav: 'ניווט',
+  tabInfo: 'באתר',
+  layer: 'השכבה שלך',
+  changes: (n: number) => (n ? (n > 1 ? `${n} שינויים` : 'שינוי אחד') : 'אין שינויים'),
+  layerEmpty: 'כל שינוי שנבחר יופיע כאן, ואפשר להסיר אותו בלחיצה.',
+  remove: (name: string) => `הסרה: ${name}`,
+  more: (n: number) => `עוד ${n}`,
+  fewer: 'פחות',
+  tabsLabel: 'קבוצות הגדרות',
+  hideButton: 'הסתרת הכפתור',
+  hiddenToast: 'הכפתור הוסתר עד סוף הביקור.',
+  undo: 'ביטול',
+  shownAgain: 'הכפתור מוצג שוב.',
+  undoReset: 'ביטול האיפוס',
+  resetUndone: 'האיפוס בוטל.',
 } as const;

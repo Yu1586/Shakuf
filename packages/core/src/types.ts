@@ -104,7 +104,13 @@ export interface WidgetConfig {
   coordinatorName: string | null;
   coordinatorPhone: string | null;
   coordinatorEmail: string | null;
-  /** Accent colour for the launcher and controls. Must meet 4.5:1 on white. */
+  /**
+   * The installer's colour, `#rgb` or `#rrggbb`. Default `#007C80`.
+   *
+   * The launcher uses it exactly. Inside the panel it is adjusted once per theme
+   * (ui/accent.ts) so state marks, links and focus keep their contrast on the
+   * card; a colour that already passes is used unchanged.
+   */
   accent: string;
   /** Attribution link target. See PLAN.md §3.5 — disclosure is mandatory. */
   byUrl: string | null;
@@ -164,6 +170,12 @@ export interface WidgetConfig {
    * visitor has explicitly asked not to see.
    */
   hidden: boolean;
+  /**
+   * Panel theme. `light` or `dark` forces one; `auto` (or absent) follows the
+   * visitor's OS setting. Any other value warns once and follows the OS.
+   * Normalised to `light`, `dark` or `null` (follow the OS).
+   */
+  theme: 'light' | 'dark' | 'auto' | null;
   /**
    * Preferences to start from when this visitor has none stored yet.
    *

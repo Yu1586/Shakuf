@@ -63,8 +63,25 @@ function ensureRegion(): HTMLElement {
 }
 
 let clearTimer: number | undefined;
+let quietTimer: number | undefined;
 
+/** How long the controls must be still before anything is spoken (design-system.md Q13.4). */
+export const ANNOUNCE_QUIET_MS = 250;
+
+/**
+ * Queues one message, spoken after 250 ms of quiet.
+ *
+ * A visitor pressing "+" three times in a row hears the level they landed on,
+ * not three levels queued behind each other. Each call replaces the pending
+ * message and restarts the wait; nothing is spoken, and the region is not even
+ * created, until the wait ends.
+ */
 export function announce(message: string): void {
+  window.clearTimeout(quietTimer);
+  quietTimer = window.setTimeout(() => speak(message), ANNOUNCE_QUIET_MS);
+}
+
+function speak(message: string): void {
   const region = ensureRegion();
 
   // Re-announcing identical text is ignored by most screen readers unless the
@@ -97,6 +114,7 @@ export function retagAnnouncer(): void {
 
 export function destroyAnnouncer(): void {
   window.clearTimeout(clearTimer);
+  window.clearTimeout(quietTimer);
   document.getElementById(LIVE_ID)?.remove();
   container = null;
 }

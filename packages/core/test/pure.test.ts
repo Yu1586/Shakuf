@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { safeSelector } from '../src/config.js';
 import { parseLang } from '../src/i18n/index.js';
 import { sanitizePrefs } from '../src/storage.js';
-import { contrastRatio, foregroundFor } from '../src/ui/color.js';
+import { accentVars, contrast, INK } from '../src/ui/accent.js';
 import { telHref } from '../src/ui/phone.js';
 
 describe('telHref', () => {
@@ -73,21 +73,20 @@ describe('parseLang', () => {
   });
 });
 
-describe('foregroundFor / contrastRatio', () => {
+// ui/color.ts was removed in the rebuild; its contrast maths and the launcher
+// figure colour live in ui/accent.ts (test/accent.test.ts covers the rest).
+describe('contrast / launcher figure colour', () => {
   it('matches the WCAG extremes', () => {
-    expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 1);
-    expect(contrastRatio('#fff', '#ffffff')).toBeCloseTo(1, 5);
+    expect(contrast('#000000', '#ffffff')).toBeCloseTo(21, 1);
+    expect(contrast('#fff', '#ffffff')).toBeCloseTo(1, 5);
   });
 
-  it('picks the more legible text colour', () => {
-    expect(foregroundFor('#0b5fff')).toBe('#ffffff');
-    expect(foregroundFor('#1e4fd8')).toBe('#ffffff');
-    expect(foregroundFor('#ffe600')).toBe('#111111');
-    expect(foregroundFor('#f0f0f0')).toBe('#111111');
-  });
-
-  it('treats garbage as no contrast rather than throwing', () => {
-    expect(contrastRatio('red', '#ffffff')).toBe(1);
+  it('picks the more legible figure colour for the launcher: white, or the panel ink', () => {
+    const fg = (hex: string): string => new Map(accentVars(hex)).get('--sk-launch-fg')!;
+    expect(fg('#0b5fff')).toBe('#FFFFFF');
+    expect(fg('#1e4fd8')).toBe('#FFFFFF');
+    expect(fg('#ffe600')).toBe(INK);
+    expect(fg('#f0f0f0')).toBe(INK);
   });
 });
 

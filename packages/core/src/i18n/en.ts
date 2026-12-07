@@ -28,26 +28,11 @@ export const EN: Strings = {
   panelTitle: 'Accessibility menu',
   close: 'Close',
   reset: 'Reset all settings',
-  resetDone: 'All settings reset',
+  resetDone: 'All settings reset.',
   on: 'On',
   off: 'Off',
   decrease: 'Decrease',
   increase: 'Increase',
-
-  // ---- Group headings --------------------------------------------------
-  groupText: 'Text',
-  groupColor: 'Colour and contrast',
-  groupMotion: 'Motion and focus',
-  groupNav: 'Navigation',
-  groupInfo: 'Site accessibility',
-
-  // ---- Section chips ---------------------------------------------------
-  chipsLabel: 'Jump to section',
-  chipText: 'Text',
-  chipColor: 'Colour',
-  chipMotion: 'Motion',
-  chipNav: 'Navigation',
-  chipInfo: 'Site',
 
   // ---- Text ------------------------------------------------------------
   textSize: 'Text size',
@@ -86,7 +71,6 @@ export const EN: Strings = {
   navLandmarks: 'Landmarks list',
   navLinks: 'Links list',
   navEmpty: 'No items found on this page',
-  navOpen: 'Show',
   navHint: 'Choosing an item jumps to it on the page',
   navCountHeadings: (n: number) => `${n} headings on this page`,
   navCountLandmarks: (n: number) => `${n} landmarks on this page`,
@@ -109,7 +93,7 @@ export const EN: Strings = {
   coordinatorPhone: 'Phone',
   coordinatorEmail: 'Email',
   infoMissing:
-    'The site owner has not provided accessibility statement or coordinator details. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
+    'No accessibility statement or coordinator details are set on this site. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
 
   // ---- Disclaimer — mandatory, not configurable ------------------------
   disclaimerShort: 'This tool adjusts display only',
@@ -122,12 +106,32 @@ export const EN: Strings = {
   newTab: 'opens in a new tab',
 
   // ---- Announcements ---------------------------------------------------
-  featureFailed: (label: string) => `${label} — could not be applied`,
-  announceOn: (label: string) => `${label} — on`,
-  announceOff: (label: string) => `${label} — off`,
-  announceLevel: (label: string, level: string) => `${label} — ${level}`,
+  featureFailed: (label: string) => `${label}: could not be applied`,
+  announceOn: (label: string) => `${label}: on`,
+  announceOff: (label: string) => `${label}: off`,
+  announceLevel: (label: string, level: string) => `${label}: ${level}`,
   stepOf: (n: number, max: number) => `${n} of ${max}`,
   levelOff: 'Normal',
   levelNames: ['Normal', 'Enlarged', 'Large', 'Very large', 'Largest'],
   spacingNames: ['Normal', 'Increased', 'Wide'],
+
+  // ---- Panel structure (design-system.md §7 and §11) -------------------
+  tabText: 'Text',
+  tabColor: 'Colour',
+  tabMotion: 'Motion',
+  tabNav: 'Navigation',
+  tabInfo: 'Site',
+  layer: 'Your layer',
+  changes: (n: number) => (n ? (n > 1 ? `${n} changes` : '1 change') : 'No changes'),
+  layerEmpty: 'Each change chosen appears here and can be removed with one press.',
+  remove: (name: string) => `Remove: ${name}`,
+  more: (n: number) => `${n} more`,
+  fewer: 'Fewer',
+  tabsLabel: 'Setting groups',
+  hideButton: 'Hide the button',
+  hiddenToast: 'The button is hidden until the end of this visit.',
+  undo: 'Undo',
+  shownAgain: 'The button is shown again.',
+  undoReset: 'Undo reset',
+  resetUndone: 'Reset undone.',
 };

@@ -175,21 +175,16 @@ describe('mount', () => {
 });
 
 describe('language', () => {
+  // The groups are tabs since the rebuild (design-system §7.6).
   const groupTitles = (): string[] =>
-    Array.from(shadowOf().querySelectorAll('.group-title')).map((h) => h.textContent ?? '');
+    Array.from(shadowOf().querySelectorAll('[role=tab]')).map((h) => h.textContent ?? '');
 
   it('lang="en" renders English group titles', () => {
     document.documentElement.lang = 'en';
     const w = mount();
     w.open();
-    expect(groupTitles()).toEqual([
-      'Text',
-      'Colour and contrast',
-      'Motion and focus',
-      'Navigation',
-      'Site accessibility',
-    ]);
-    expect(shadowOf().querySelector('.panel')?.getAttribute('dir')).toBe('ltr');
+    expect(groupTitles()).toEqual(['Text', 'Colour', 'Motion', 'Navigation', 'Site']);
+    expect(shadowOf().querySelector('.sk-panel')?.getAttribute('dir')).toBe('ltr');
   });
 
   it('follows <html lang> at runtime, including an open panel', async () => {
@@ -201,8 +196,8 @@ describe('language', () => {
     await settle();
 
     expect(groupTitles()[0]).toBe('Text');
-    expect(shadowOf().querySelector('.panel')?.hasAttribute('hidden')).toBe(false);
-    expect(shadowOf().querySelector('.launcher')?.getAttribute('lang')).toBe('en');
+    expect(shadowOf().querySelector('.sk-panel')?.hasAttribute('hidden')).toBe(false);
+    expect(shadowOf().querySelector('.sk-launch')?.getAttribute('lang')).toBe('en');
   });
 
   it('setLanguage() pins and stops following the document', async () => {
@@ -219,58 +214,57 @@ describe('focus', () => {
   it('Escape closes the panel and returns focus to the launcher', async () => {
     fakeVisibility();
     const w = mount();
-    const launcher = shadowOf().querySelector<HTMLButtonElement>('.launcher')!;
+    const launcher = shadowOf().querySelector<HTMLButtonElement>('.sk-launch')!;
     launcher.focus();
     launcher.click();
     await settle();
 
-    const panel = shadowOf().querySelector<HTMLElement>('.panel')!;
+    const panel = shadowOf().querySelector<HTMLElement>('.sk-panel')!;
     expect(panel.hidden).toBe(false);
     expect(launcher.getAttribute('aria-expanded')).toBe('true');
-    expect(shadowOf().activeElement).toBe(panel);
+    // Focus goes to the title on open (Q13.10).
+    const title = panel.querySelector('h2')!;
+    expect(shadowOf().activeElement).toBe(title);
 
-    panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+    title.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
     expect(panel.hidden).toBe(true);
     expect(launcher.getAttribute('aria-expanded')).toBe('false');
     expect(shadowOf().activeElement).toBe(launcher);
     w.close();
   });
 
-  it('Tab wraps from the last control to the first, Shift+Tab the other way', async () => {
+  it('the panel is non-modal: Tab and Shift+Tab are never caught, and focus may leave it open', async () => {
     fakeVisibility();
     const w = mount();
     w.open();
     await settle();
 
-    const panel = shadowOf().querySelector<HTMLElement>('.panel')!;
+    const panel = shadowOf().querySelector<HTMLElement>('.sk-panel')!;
     const items = Array.from(
       panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea'),
     );
     const first = items[0]!;
     const last = items[items.length - 1]!;
-
-    last.focus();
-    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, composed: true, cancelable: true }));
-    expect(shadowOf().activeElement).toBe(first);
-
-    first.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, composed: true, cancelable: true }),
-    );
-    expect(shadowOf().activeElement).toBe(last);
-
-    // From the freshly opened panel itself, Shift+Tab must not leave the dialog.
-    panel.focus();
-    panel.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, composed: true, cancelable: true }),
-    );
-    expect(shadowOf().activeElement).toBe(last);
+    for (const [el, shiftKey] of [[last, false], [first, true]] as const) {
+      el.focus();
+      const e = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, composed: true, cancelable: true });
+      el.dispatchEvent(e);
+      expect(e.defaultPrevented).toBe(false);
+      expect(shadowOf().activeElement).toBe(el);
+    }
+    // A page control can take focus while the panel stays open.
+    const hostBtn = document.querySelector<HTMLButtonElement>('main button')!;
+    hostBtn.focus();
+    expect(document.activeElement).toBe(hostBtn);
+    expect(panel.hidden).toBe(false);
+    w.close();
   });
 });
 
 describe('panel rendering', () => {
   /**
    * An unsized inline SVG renders at 300×150 or fills its container. 0.4.0
-   * shipped a 184px navigation chevron because `.nav-btn svg` had no rule; the
+   * shipped a 184px navigation chevron because `.sk-nav svg` had no rule; the
    * fix was one line of CSS. jsdom cannot measure, so this checks the rule
    * exists: every SVG in the panel must sit under a class that has an
    * `.<class> svg { width…; height… }` rule.
@@ -278,25 +272,26 @@ describe('panel rendering', () => {
   it('every icon has a sizing rule', () => {
     const w = mount();
     w.open();
+    const sizes = /\b(inline-size|width)\s*:[^;]*;[^}]*\b(block-size|height)\s*:/;
+    // One base rule sizes every icon in the widget; a few icons override it.
+    expect(PANEL_STYLES).toMatch(/:where\(\.sk\) :where\(svg\) \{[^}]*inline-size: 18px; block-size: 18px;/);
     const sized = new Set<string>();
     for (const m of PANEL_STYLES.matchAll(/\.([\w-]+)\s+svg\s*\{([^}]*)\}/g)) {
-      if (/\bwidth\s*:/.test(m[2]!) && /\bheight\s*:/.test(m[2]!)) sized.add(m[1]!);
+      if (sizes.test(m[2]!)) sized.add(m[1]!);
     }
+    expect([...sized].sort()).toEqual(['sk-chip', 'sk-launch', 'sk-opt']);
     const svgs = Array.from(shadowOf().querySelectorAll('svg'));
     expect(svgs.length).toBeGreaterThan(2);
-    for (const svg of svgs) {
-      let ok = false;
-      for (let p = svg.parentElement; p && !ok; p = p.parentElement) {
-        ok = Array.from(p.classList).some((c) => sized.has(c));
-      }
-      expect(ok, `unsized svg under ${svg.parentElement?.outerHTML.slice(0, 80)}`).toBe(true);
-    }
+    // Every one sits inside the .sk wrapper the base rule targets.
+    expect(svgs.every((svg) => svg.closest('.sk'))).toBe(true);
+    // The header mark is 22 px (design-system §7.4).
+    expect(PANEL_STYLES).toMatch(/\.sk-mark \{[^}]*inline-size: 22px; block-size: 22px;/);
   });
 
   it('always shows the disclaimer', () => {
     const w = mount({ byName: null, byUrl: null });
     w.open();
-    const text = shadowOf().querySelector('.panel')?.textContent ?? '';
+    const text = shadowOf().querySelector('.sk-panel')?.textContent ?? '';
     expect(text).toMatch(/5568/);
   });
 

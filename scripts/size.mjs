@@ -9,7 +9,7 @@
  * Run from the repo root or from packages/core — both work.
  */
 import { gzipSync, brotliCompressSync } from 'node:zlib';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,12 +19,26 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // never render — the accepted cost of "one script tag, no language in the URL".
 // If a third language is ever added, split the packs rather than raising this
 // again: the trade only holds while the unused payload stays small.
-const BUDGET_KB = 17;
+//
+// Raised from 17 to 22 for the redesigned panel (H8, decided 2026-12-07): the
+// size spike measured every decided feature at about 20 KB, and each added KB
+// is logged in docs/redesign/decision-log.md.
+const BUDGET_KB = 22;
 
 const target = resolve(ROOT, 'packages/core/dist/shakuf.js');
 
 if (!existsSync(target)) {
   console.error(`\n  no bundle at ${target}\n  run \`npm run build\` first\n`);
+  process.exit(1);
+}
+
+// One file, always (H8). A `.css` import makes tsup emit a second file beside
+// the bundle; the build fails on that too, and this catches a stale dist/.
+const css = readdirSync(dirname(target)).filter((f) => f.endsWith('.css'));
+if (css.length) {
+  console.error(`
+  dist/ contains CSS: ${css.join(', ')}. The widget must stay one file.
+`);
   process.exit(1);
 }
 

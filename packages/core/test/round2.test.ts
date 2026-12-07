@@ -16,7 +16,7 @@ describe('normalizeConfig: one gate for data-* and mount()', () => {
       coordinatorName: null,
       coordinatorPhone: null,
       coordinatorEmail: null,
-      accent: '#0b5fff',
+      accent: '#007C80',
       byUrl: null,
       byName: null,
       mount: null,
@@ -24,6 +24,7 @@ describe('normalizeConfig: one gate for data-* and mount()', () => {
       lang: null,
       hidden: false,
       initialPrefs: null,
+      theme: null,
     });
     expect(console.warn).not.toHaveBeenCalled();
   });
@@ -34,8 +35,8 @@ describe('normalizeConfig: one gate for data-* and mount()', () => {
     ['statementUrl', 'https://example.com/a11y', 'https://example.com/a11y'],
     ['statementUrl', 'mailto:a@b.co', 'mailto:a@b.co'],
     ['byUrl', 'vbscript:x', null],
-    ['accent', 'red', '#0b5fff'],
-    ['accent', '#123; background:url(x)', '#0b5fff'],
+    ['accent', 'red', '#007C80'],
+    ['accent', '#123; background:url(x)', '#007C80'],
     ['accent', '#1E4FD8', '#1E4FD8'],
     ['position', 'middle', 'bottom-right'],
     ['position', 'top-start', 'top-start'],
@@ -82,11 +83,11 @@ describe('normalizeConfig: one gate for data-* and mount()', () => {
     });
     w.open();
     const root = document.getElementById('shakuf-root')!;
-    expect(root.style.getPropertyValue('--accent')).toBe('#0b5fff');
+    const sk = root.shadowRoot!.querySelector<HTMLElement>('.sk')!;
+    expect(sk.style.getPropertyValue('--sk-launch')).toBe(''); // the default accent writes nothing
     const hrefs = Array.from(root.shadowRoot!.querySelectorAll('a')).map((a) => a.href);
     expect(hrefs.some((h) => h.startsWith('javascript:'))).toBe(false);
-    const launcher = root.shadowRoot!.querySelector<HTMLElement>('.launcher')!;
-    expect(launcher.style.bottom).toBe('20px');
+    expect(sk.style.getPropertyValue('--sk-off')).toBe('20px');
     unmount();
   });
 });

@@ -1,6 +1,8 @@
 import type { WidgetConfig } from './types.js';
 
-const DEFAULT_ACCENT = '#0b5fff'; // 5.1:1 on white — passes WCAG 1.4.3 for UI text
+// Turquoise (design-system.md Q3). 5.01:1 on white; ui/accent.ts uses tuned
+// presets for it instead of running the adjust.
+const DEFAULT_ACCENT = '#007C80';
 
 const POSITIONS = new Set([
   'bottom-right',
@@ -8,7 +10,7 @@ const POSITIONS = new Set([
   'top-right',
   'top-left',
   // Logical. Resolved against reading direction at layout time, not here — see
-  // `placement()` in widget.ts. Purely additive: the physical values above keep
+  // the `.sk[data-pos]` rules in ui/styles.ts. Purely additive: the physical values above keep
   // working exactly as before, so no existing install changes.
   'bottom-start',
   'bottom-end',
@@ -200,6 +202,7 @@ const STRING_KEYS = [
   'mount',
   'motionExclude',
   'lang',
+  'theme',
 ] as const;
 
 function text(v: unknown): string | null {
@@ -218,6 +221,12 @@ function checked(
   const ok = check(v);
   if (v !== null && ok === null) warn(`${name} ignored: ${v}`);
   return ok;
+}
+
+/** `light` | `dark` force a theme; `auto` or absent follow the OS; anything else warns and follows the OS. */
+function themeOf(raw: unknown): WidgetConfig['theme'] {
+  const v = checked(raw, 'theme', (x) => (x === 'light' || x === 'dark' || x === 'auto' ? x : null));
+  return v === 'light' || v === 'dark' ? v : null;
 }
 
 /**
@@ -256,6 +265,7 @@ export function normalizeConfig(c: RawConfig): WidgetConfig {
     motionExclude: safeSelector(text(c.motionExclude), 'motion-exclude'),
     lang: text(c.lang),
     hidden: c.hidden === true,
+    theme: themeOf(c.theme),
     // Only the shape is checked here; the widget sanitises the levels against
     // its own feature list.
     initialPrefs:

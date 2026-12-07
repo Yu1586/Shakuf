@@ -4,7 +4,7 @@ import {
   retagAnnouncer,
   setAnnouncerContainer,
 } from './a11y/announcer.js';
-import { FocusTrap } from './a11y/focus-trap.js';
+import { watchFocusCover, type FocusCover } from './a11y/focus-cover.js';
 import { normalizeConfig, readConfig, resolveMount } from './config.js';
 import { getFeature, getFeatures, maxLevel } from './features/index.js';
 import { clearHostAttrs, ensureHostStyles, setHostAttr } from './host/host-styles.js';
@@ -22,33 +22,66 @@ import {
 import { clearJumpTargets } from './nav/outline.js';
 import { clearPrefs, loadPrefs, sanitizePrefs, savePrefs } from './storage.js';
 import type { Feature, HostContext, PrefState, WidgetConfig } from './types.js';
-import { foregroundFor } from './ui/color.js';
+import { accentVars } from './ui/accent.js';
 import { accessibilityIcon, el } from './ui/dom.js';
 import { Panel } from './ui/panel.js';
 import { HOST_Z_INDEX, PANEL_STYLES } from './ui/styles.js';
 
 const ROOT_ID = 'shakuf-root';
 
+/**
+ * The visitor's "hide the button" for this visit (design-system.md §7.13, Q10),
+ * kept beside `localStorage['shakuf:prefs:v1']`. It clears when the tab's session
+ * ends, on the toast's undo, or when the host calls `show()`.
+ */
+const HIDDEN_KEY = 'shakuf:hidden:v1';
+
+/** sessionStorage throws in sandboxed frames and some private modes; the hide then lasts for this page only. */
+function session<T>(op: (s: Storage) => T): T | null {
+  try {
+    return op(sessionStorage);
+  } catch {
+    return null;
+  }
+}
+
 export class A11yWidget {
   private readonly config: WidgetConfig;
   private readonly host: HTMLElement;
   private readonly shadow: ShadowRoot;
+  /**
+   * The one wrapper inside the shadow root (design-system.md §8). Every `--sk-*`
+   * token is declared on it, and the widget writes `dir`, `lang`, `data-pos`,
+   * `--sk-off`, `data-theme`, `data-motion`, `data-fit`, the focus-cover flags and
+   * the accent properties here, and nowhere else.
+   */
+  private readonly sk: HTMLElement;
   private readonly launcher: HTMLButtonElement;
   private readonly scaler = new TextScaler();
   private readonly guide: ReadingGuide;
 
   private state: PrefState;
   private panel: Panel | null = null;
-  private trap: FocusTrap | null = null;
   private panelOpen = false;
-  private langObserver: MutationObserver | null = null;
-  /** Whether this boot took its state from `initialPrefs` rather than storage. */
+  private observer: MutationObserver | null = null;
+  /** Set by a recognised `lang` option or `setLanguage()`: stop following `<html lang>`. */
+  private langPinned: boolean;
   private readonly seeded: boolean;
+  /** The whole state before the panel's reset, kept until the next change to any setting (§7.12). */
+  private undoState: PrefState | null = null;
+  /** The selected tab, remembered for the life of the page, never stored (§7.6). */
+  private readonly view = { tab: 0 };
+  /** Where focus was when the panel opened; it goes back there on close. */
+  private returnFocus: HTMLElement | null = null;
+  private toast: HTMLElement | null = null;
+  /** Where focus goes when the hide toast is dismissed with Escape. */
+  private toastReturn: HTMLElement | null = null;
+  private cover: FocusCover | null = null;
 
   constructor(config?: Partial<WidgetConfig>) {
     // One validator for both paths. The script tag's raw values are the base and
     // a `mount()` caller's override them; everything then passes the same URL,
-    // colour, selector, position and offset checks (see `normalizeConfig`).
+    // colour, selector, position, offset and theme checks (see `normalizeConfig`).
     this.config = normalizeConfig({ ...readConfig(), ...config });
 
     // Stored preferences win. `initialPrefs` is a seed for visitors who have
@@ -61,8 +94,10 @@ export class A11yWidget {
     // Before anything reads a string. `buildLauncher()` below is the first
     // caller of `t()`, and the panel, features and live region all follow.
     setLang(resolveLang(this.config.lang));
+    this.langPinned = !!parseLang(this.config.lang);
 
-    this.host = el('div', { id: ROOT_ID, dir: dirFor(currentLang()) });
+    const lang = currentLang();
+    this.host = el('div', { id: ROOT_ID, dir: dirFor(lang) });
     this.shadow = this.host.attachShadow({ mode: 'open' });
     this.guide = new ReadingGuide(this.shadow);
 
@@ -70,11 +105,37 @@ export class A11yWidget {
     style.textContent = PANEL_STYLES;
     this.shadow.appendChild(style);
 
-    this.applyTheme();
+    this.sk = el('div', {
+      class: 'sk',
+      dir: dirFor(lang),
+      lang,
+      'data-pos': this.config.position,
+      'data-theme': this.config.theme === 'light' || this.config.theme === 'dark' ? this.config.theme : null,
+    });
+    this.sk.style.setProperty('--sk-off', `${this.config.offset}px`);
+    for (const [name, value] of accentVars(this.config.accent)) this.sk.style.setProperty(name, value);
+    this.shadow.appendChild(this.sk);
+
     this.pinHostStacking();
     this.launcher = this.buildLauncher();
-    this.launcher.hidden = this.config.hidden;
-    this.shadow.appendChild(this.launcher);
+    // The host's data-hidden first, then the visitor's hide for this visit (Q10).
+    this.launcher.hidden = this.config.hidden || session((s) => s.getItem(HIDDEN_KEY)) === '1';
+    this.sk.appendChild(this.launcher);
+
+    // Non-modal (§7.3): no focus trap. Escape, pressed anywhere in the widget,
+    // closes the hide toast, else an open navigation list, else the panel, and
+    // goes no further. Escape on the host page is the host's own.
+    this.sk.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (this.toast) this.closeToast(true);
+      else if (this.panelOpen && this.panel) {
+        if (!this.panel.closeList()) this.close();
+      } else return;
+      // As in 0.4.2: an Escape the widget handled is consumed, so the host
+      // page's own keydown listeners (bubble phase) never see it.
+      e.preventDefault();
+      e.stopPropagation();
+    });
 
     ensureHostStyles(this.config.motionExclude);
 
@@ -99,15 +160,10 @@ export class A11yWidget {
     // `applyAll` has already zeroed anything that failed to apply.
     if (this.seeded) savePrefs(this.state);
 
-    this.watchLanguage();
+    this.watchDocument();
   }
 
   // ---- Setup ------------------------------------------------------------
-
-  private applyTheme(): void {
-    this.host.style.setProperty('--accent', this.config.accent);
-    this.host.style.setProperty('--accent-fg', foregroundFor(this.config.accent));
-  }
 
   /**
    * Writes the host's positioning inline, because `:host` cannot be trusted with
@@ -117,137 +173,120 @@ export class A11yWidget {
    * that matches the host element — not by specificity, but categorically.
    * Measured on the live widget: `* { position: static; z-index: auto }`, the
    * weakest selector that exists, erases both. Most applications ship a reset of
-   * exactly that shape, so the widget's entire stacking position was being
-   * switched off on a large share of real installs, leaving the launcher to
-   * paint by DOM order and disappear behind any host overlay. It surfaced as a
-   * report that we set no z-index at all — we do, in the one place a stylesheet
-   * erases for free.
+   * exactly that shape, so the widget's stacking position was being switched off
+   * on a large share of real installs.
    *
-   * This is the worst failure this can have: a visitor pinned behind a blocking
-   * overlay is exactly who needs stop-animations or high contrast, and the
-   * control is gone precisely then.
+   * Position and z-index are deliberately NOT `!important`: a host that means to
+   * move us — mounting inside its own stacking context, say — can still win
+   * with `!important`, and that escape hatch is load-bearing.
    *
-   * Inline beats normal host rules, so resets stop reaching us. Deliberately NOT
-   * `!important`: a host that means to move us — mounting inside its own
-   * stacking context, say — can still win with `!important`, and that escape
-   * hatch is load-bearing for anyone already patching this themselves.
+   * Display, opacity and visibility ARE `!important` (design-system.md Q15): no
+   * host stylesheet can make the launcher disappear by accident. A host that
+   * wants it gone has `data-hidden` and `hide()`, which keep the visitor's
+   * settings reachable through the host's own UI. Print still hides the widget:
+   * the shadow root's `@media print { :host { display: none !important } }`
+   * outranks the inline declaration.
    *
-   * Note `position: fixed` here does NOT make the host a containing block for
-   * the fixed launcher inside it; only transform, filter, perspective, contain
-   * and will-change do that. A host applying any of those to `#shakuf-root`
-   * silently relocates the launcher, which is why the setup guide warns against
-   * it.
+   * `position: fixed` here does NOT make the host a containing block for the
+   * fixed launcher inside it; only transform, filter, perspective, contain and
+   * will-change do that.
    */
   private pinHostStacking(): void {
-    this.host.style.position = 'fixed';
-    this.host.style.zIndex = String(HOST_Z_INDEX);
-  }
-
-  /**
-   * Corner placement for the launcher and the panel that opens beside it.
-   *
-   * `start` and `end` emit `inset-inline-*`, which the browser resolves against
-   * the element's own direction — and ours is set from the widget language on
-   * the shadow host. So a logical placement follows a runtime language switch on
-   * its own, with nothing to re-apply: these strings are written once and the
-   * resolution happens at layout. That is the whole reason to prefer the logical
-   * property over computing left/right ourselves.
-   */
-  private placement(): { launcher: string; panel: string } {
-    const gap = this.config.offset;
-    const [vertical, horizontal] = this.config.position.split('-') as [
-      'top' | 'bottom',
-      'left' | 'right' | 'start' | 'end',
-    ];
-    const side =
-      horizontal === 'start' || horizontal === 'end'
-        ? `inset-inline-${horizontal}`
-        : horizontal;
-    const launcher = `${vertical}:${gap}px;${side}:${gap}px;`;
-    // The panel sits beside the launcher, clear of its 56px diameter.
-    const panelOffset = gap + 56 + 12;
-    // Capped to what is left of the viewport. The stylesheet's 82vh ignored the
-    // offset, so below ~490px of height (landscape phones, 400% zoom) the panel
-    // ran off-screen: the title and Close at bottom placements, Reset and the
-    // disclaimer at top ones. The dvh line is dropped by browsers that lack it.
-    const room = panelOffset + gap;
-    const panel =
-      `${vertical}:${panelOffset}px;${side}:${gap}px;` +
-      `max-height:min(720px,calc(100vh - ${room}px));` +
-      `max-height:min(720px,calc(100dvh - ${room}px));`;
-    return { launcher, panel };
+    const s = this.host.style;
+    s.position = 'fixed';
+    s.zIndex = String(HOST_Z_INDEX);
+    s.setProperty('display', 'block', 'important');
+    s.setProperty('opacity', '1', 'important');
+    s.setProperty('visibility', 'visible', 'important');
   }
 
   private buildLauncher(): HTMLButtonElement {
     const btn = el('button', {
       type: 'button',
-      class: 'launcher',
+      class: 'sk-launch',
       'aria-label': t().launcherLabel,
       'aria-expanded': 'false',
       // Resolved, never hardcoded. The label is translated, so a fixed `he` tag
-      // meant a screen reader read "Open accessibility menu" in a Hebrew voice —
-      // unintelligible, on the one control every visitor meets first. The panel
-      // and the live region already resolve theirs; the launcher was missed.
+      // meant a screen reader read "Open accessibility menu" in a Hebrew voice.
       lang: currentLang(),
     }, [accessibilityIcon()]) as HTMLButtonElement;
-
-    btn.style.cssText = this.placement().launcher;
     btn.addEventListener('click', () => this.toggle());
     return btn;
   }
 
-  // ---- Language ---------------------------------------------------------
+  /**
+   * Chooses the pinned-card layout (§7.3) when the card can be at least 580 px
+   * tall; otherwise the stylesheet's default applies, in which the whole card
+   * scrolls. The phone sheet and the short-screen card are pure CSS.
+   */
+  private fit = (): void => {
+    const pin = innerWidth > 480 && Math.min(720, innerHeight - 2 * this.config.offset - 68) >= 580;
+    if (pin) this.sk.setAttribute('data-fit', 'pin');
+    else this.sk.removeAttribute('data-fit');
+  };
+
+  private onResize = (): void => {
+    this.fit();
+    this.cover?.check();
+  };
+
+  // ---- Language and motion: one observer on <html> ----------------------
 
   /**
-   * Follows `<html lang>` for the life of the page.
+   * Watches `<html>` for the life of the page, for two things.
    *
-   * A single read at boot is not enough. Single-page apps switch language by
-   * rewriting `<html lang>` and `<html dir>` in place, with no navigation — so
-   * a one-shot read leaves the panel stranded in the previous language for the
-   * rest of the session, which is exactly the case a screen-reader user cannot
-   * work around.
+   * `lang`: single-page apps switch language by rewriting `<html lang>` in
+   * place, with no navigation, so a one-shot read would strand the panel in the
+   * previous language. Not followed once the host pins a language.
    *
-   * Skipped when `data-lang` is set: that is the host saying "this language,
-   * regardless", and an observer would keep overriding their choice.
+   * `data-motion`: the panel cannot see `<html>` attributes from inside its
+   * shadow root, so the widget carries a page's `html[data-motion="paused"]`
+   * across to `.sk` (design-system.md §5, F14). Watched even when the language
+   * is pinned.
    */
-  private watchLanguage(): void {
-    if (parseLang(this.config.lang)) return;
-
-    this.langObserver = new MutationObserver(() => this.syncLanguage());
-    this.langObserver.observe(document.documentElement, {
+  private watchDocument(): void {
+    this.observer = new MutationObserver(() => {
+      if (!this.langPinned && setLang(resolveLang(this.config.lang))) this.relanguage();
+      this.syncMotion();
+    });
+    this.observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['lang'],
+      attributeFilter: ['lang', 'data-motion'],
     });
   }
 
-  /** Observer callback: re-resolve from the document, apply only on a change. */
-  private syncLanguage(): void {
-    if (setLang(resolveLang(this.config.lang))) this.relanguage();
+  /**
+   * The motion bridge: `.sk[data-motion=off]` while the widget's own stop-motion
+   * is on, or while the page has `html[data-motion="paused"]`. The OS setting
+   * reaches the panel through its own media query.
+   */
+  private syncMotion(): void {
+    if (this.state['stopMotion'] || document.documentElement.getAttribute('data-motion') === 'paused') {
+      this.sk.setAttribute('data-motion', 'off');
+    } else this.sk.removeAttribute('data-motion');
   }
 
   /** Pushes the already-set language onto everything that renders a string. */
   private relanguage(): void {
-    this.host.dir = dirFor(currentLang());
-    this.launcher.lang = currentLang();
-    this.launcher.setAttribute(
-      'aria-label',
-      this.panelOpen ? t().launcherLabelClose : t().launcherLabel,
-    );
+    const lang = currentLang();
+    this.host.dir = this.sk.dir = dirFor(lang);
+    this.sk.lang = this.launcher.lang = lang;
+    this.launcher.setAttribute('aria-label', this.panelOpen ? t().launcherLabelClose : t().launcherLabel);
     retagAnnouncer();
 
     // Nothing rendered yet — the next open builds it in the new language.
     if (!this.panel) return;
 
-    // The panel is built once and cached, and every string in it was resolved
-    // at build time, so a language switch has to discard it. Re-opening moves
-    // focus back into the panel, which is a visible jolt for anyone who had it
-    // open — accepted deliberately, because the alternative is leaving them
-    // reading a panel in a language the page has already left.
+    // The panel is built once and every string in it was resolved at build
+    // time, so a language switch has to discard it. If focus was in the panel
+    // it goes back to the new panel's title; a visitor who is on the page keeps
+    // their place.
     const wasOpen = this.panelOpen;
-    if (wasOpen) this.close();
+    const inside = wasOpen && this.panel.root.contains(this.shadow.activeElement);
+    if (wasOpen) this.closePanel(inside);
     this.panel.root.remove();
     this.panel = null;
-    if (wasOpen) this.open();
+    if (wasOpen) this.openPanel(inside);
   }
 
   // ---- Feature state ----------------------------------------------------
@@ -267,14 +306,10 @@ export class A11yWidget {
    * Runs one feature's `apply`, containing anything it throws.
    *
    * A feature reaches into the host page — other people's DOM, other people's
-   * media elements, occasionally cross-origin — so it can fail for reasons that
-   * have nothing to do with us. Unguarded, one throw took the rest of the loop
-   * with it: on boot that meant the visitor's other stored preferences silently
-   * never applied, and on a click it meant `savePrefs` and `panel.sync()` never
-   * ran, so the control the visitor just pressed sat there looking dead.
-   *
-   * Returns false so callers can roll the state back rather than persist a
-   * level that is not actually in effect.
+   * media elements — so it can fail for reasons that have nothing to do with us.
+   * Unguarded, one throw took the rest of the loop with it. Returns false so
+   * callers can roll the state back rather than persist a level that is not
+   * actually in effect.
    */
   private tryApply(feature: Feature, level: number): boolean {
     try {
@@ -299,16 +334,18 @@ export class A11yWidget {
 
     if (!this.tryApply(feature, clamped)) {
       // Put the state back so the panel keeps telling the truth about what is
-      // applied, and say so out loud. Silence is the wrong failure mode here:
-      // a visitor who cannot see the page has no other way to learn that the
-      // control they just pressed did nothing.
+      // applied, and say so out loud: a visitor who cannot see the page has no
+      // other way to learn that the control they just pressed did nothing.
       this.state[id] = previous;
       this.panel?.sync();
       announce(t().featureFailed(feature.label));
       return false;
     }
 
+    // Any change ends the chance to undo a reset (§7.12).
+    this.undoState = null;
     savePrefs(this.state);
+    this.syncMotion();
     this.panel?.sync();
     return true;
   };
@@ -317,20 +354,9 @@ export class A11yWidget {
    * Replays the incoming state onto the page, and normalises it on the way.
    *
    * Rebuilt from the feature list rather than edited in place, so what survives
-   * is exactly what this build can actually render: known ids only, each clamped
-   * to its own feature's max. Both matter, and for the same reason — state
-   * arrives from localStorage, which a stale or hand-edited value can populate,
-   * and now also from a host's `initialPrefs`. An unknown id used to be carried
-   * along and written straight back out by `savePrefs`, so `getPrefs()` returned
-   * entries that were not features at all, contradicting its own contract and
-   * disagreeing with `setPrefs`, which has always dropped them. An out-of-range
-   * level would leave the page scaled while the panel reported "רגיל" and lit no
-   * dots.
-   *
-   * Nothing is applied at level 0 here: at boot there is nothing to undo, and no
-   * announcement is made — speaking on page load would be its own accessibility
-   * problem. Isolated per feature, so one that cannot restore itself does not
-   * stop the rest.
+   * is exactly what this build can render: known ids only, each clamped to its
+   * own feature's max. Nothing is applied at level 0 and nothing is announced:
+   * speaking on page load would be its own accessibility problem.
    */
   private applyAll(): void {
     const incoming = this.state;
@@ -340,6 +366,7 @@ export class A11yWidget {
       const level = Math.max(0, Math.min(maxLevel(feature), incoming[feature.id] ?? 0));
       if (level > 0 && this.tryApply(feature, level)) this.state[feature.id] = level;
     }
+    this.syncMotion();
   }
 
   private resetAll = (): void => {
@@ -349,15 +376,15 @@ export class A11yWidget {
     // Replay every feature at level 0 so each one runs its OWN undo. The three
     // sweeps below cover the attribute, scaling and overlay channels, but a
     // feature that touches anything else — `stopMotion` clearing `autoplay` on
-    // host media, for instance — is only undone by its own `apply(0)`.
-    // Isolated for the same reason, and it matters most here: reset is the
-    // visitor's escape hatch. If one feature throws while undoing itself, every
-    // feature after it in the list must still get its chance to clean up.
+    // host media, for instance — is only undone by its own `apply(0)`. Isolated,
+    // because reset is the visitor's escape hatch: one feature that throws while
+    // undoing itself must not stop the rest.
     for (const feature of getFeatures()) this.tryApply(feature, 0);
 
     clearHostAttrs();
     this.scaler.reset();
     this.guide.set(false);
+    this.syncMotion();
     this.panel?.sync();
   };
 
@@ -366,17 +393,35 @@ export class A11yWidget {
   private ensurePanel(): Panel {
     if (this.panel) return this.panel;
 
-    this.panel = new Panel(this.config, {
+    const panel = new Panel(this.config, this.view, {
       getLevel: this.getLevel,
       setLevel: this.setLevel,
-      reset: this.resetAll,
+      reset: () => {
+        // The panel's reset can be undone; the host API's cannot (`reset()` below).
+        this.undoState = { ...this.state };
+        this.resetAll();
+      },
+      undo: () => {
+        const previous = this.undoState;
+        this.undoState = null;
+        if (previous) this.setPrefs(previous);
+      },
+      canUndo: () => this.undoState !== null,
+      hide: () => this.hideForVisit(),
       close: () => this.close(),
       announce,
     });
-    this.panel.root.style.cssText = this.placement().panel;
-    this.panel.root.hidden = true;
-    this.shadow.appendChild(this.panel.root);
-    return this.panel;
+    panel.root.hidden = true;
+
+    // Phone (Q5.4): the bottom sheet covers the page, so focus leaving it for
+    // the page closes it and the launcher returns. Focus stays where it went.
+    panel.root.addEventListener('focusout', (e) => {
+      const to = e.relatedTarget;
+      if (innerWidth <= 480 && to instanceof Node && !panel.root.contains(to)) this.closePanel(false);
+    });
+
+    this.sk.appendChild(panel.root);
+    return (this.panel = panel);
   }
 
   toggle(): void {
@@ -384,72 +429,166 @@ export class A11yWidget {
     else this.open();
   }
 
-  // ---- Launcher visibility ----------------------------------------------
+  /**
+   * Opens the panel. It is non-modal (§7.3): there is no focus trap, and focus
+   * moves to the panel title, so a screen reader hears "תפריט נגישות, אזור";
+   * the next Tab reaches "סגירה".
+   */
+  open(): void {
+    this.openPanel(true);
+  }
+
+  private openPanel(takeFocus: boolean): void {
+    if (this.panelOpen) return;
+    this.closeToast(false);
+
+    // `shadow.activeElement` first: `document.activeElement` retargets across
+    // the shadow boundary and reports the host div, which cannot take focus.
+    const active = this.shadow.activeElement ?? document.activeElement;
+    this.returnFocus = active instanceof HTMLElement ? active : null;
+
+    const panel = this.ensurePanel();
+    panel.sync();
+    this.fit();
+    panel.root.hidden = false;
+    this.panelOpen = true;
+
+    this.launcher.setAttribute('aria-expanded', 'true');
+    this.launcher.setAttribute('aria-label', t().launcherLabelClose);
+
+    if (takeFocus) panel.title.focus();
+    this.cover = watchFocusCover(this.sk, this.host, panel.root);
+    addEventListener('resize', this.onResize, { passive: true });
+  }
 
   /**
-   * Hides the launcher without unmounting.
-   *
-   * `unmount()` also removes the button, but it tears down the whole widget:
-   * the visitor's applied preferences are reset, and re-mounting costs a full
-   * rebuild. Hosts that expose a "hide the accessibility button" setting are
-   * toggling *chrome*, not asking to undo someone's contrast choice, so this
-   * leaves everything applied and only takes the button off screen.
-   *
-   * Not persisted. The host owns this preference — it is theirs to store and
-   * re-apply, and writing it to our own localStorage would mean two sources of
-   * truth disagreeing the first time they diverge.
+   * Closes the panel and hands focus back to where it was when the panel opened
+   * — the launcher, or the host control that called `open()` — when focus is
+   * still in the widget. A visitor who has moved onto the page keeps their
+   * place, and if the element is gone, focus is not moved at all.
+   */
+  close(): void {
+    this.closePanel(true);
+  }
+
+  private closePanel(restore: boolean): void {
+    if (!this.panelOpen || !this.panel) return;
+    const target = this.returnFocus;
+    this.returnFocus = null;
+    const active = document.activeElement;
+    const focusIsOurs = !active || active === document.body || this.host.contains(active);
+
+    this.panel.root.hidden = true;
+    this.panelOpen = false;
+    this.cover?.stop();
+    this.cover = null;
+    removeEventListener('resize', this.onResize);
+
+    this.launcher.setAttribute('aria-expanded', 'false');
+    this.launcher.setAttribute('aria-label', t().launcherLabel);
+
+    if (!restore || !focusIsOurs || !target?.isConnected) return;
+    target.focus();
+    // If that did not land (a non-focusable target), hand focus to the launcher
+    // rather than leave the visitor at the top of the document. Checked in the
+    // document too: shadow.activeElement is null when focus is on the host page.
+    if (this.shadow.activeElement !== target && document.activeElement !== target) this.launcher.focus();
+  }
+
+  // ---- Hide for this visit (§7.13) --------------------------------------
+
+  /**
+   * The panel's "הסתרת הכפתור": hides the launcher until the tab's session ends
+   * and shows a toast where it was, with undo. The toast is not a live region;
+   * its words go through the light-DOM announcer. It has no timer: it closes on
+   * its undo, on Escape, or on a press anywhere outside the widget.
+   */
+  private hideForVisit(): void {
+    const back = this.returnFocus;
+    this.closePanel(false);
+    this.launcher.hidden = true;
+    session((s) => s.setItem(HIDDEN_KEY, '1'));
+
+    this.closeToast(false);
+    this.toastReturn = back;
+    const undo = el('button', { type: 'button', class: 'sk-fbtn', text: t().undo });
+    undo.addEventListener('click', () => {
+      this.show();
+      announce(t().shownAgain);
+      this.launcher.focus();
+    });
+    this.toast = el('div', { class: 'sk-toast' }, [el('p', { text: t().hiddenToast }), undo]);
+    this.sk.appendChild(this.toast);
+    document.addEventListener('pointerdown', this.onPointerDown, true);
+    announce(t().hiddenToast);
+    undo.focus();
+  }
+
+  private onPointerDown = (e: PointerEvent): void => {
+    if (!e.composedPath().includes(this.host)) this.closeToast(false);
+  };
+
+  /**
+   * Removes the toast. With `refocus` (Escape), focus goes to where it was
+   * before the panel opened; when that was the launcher, now hidden, focus goes
+   * back to the document.
+   */
+  private closeToast(refocus: boolean): void {
+    if (!this.toast) return;
+    const hadFocus = this.toast.contains(this.shadow.activeElement);
+    this.toast.remove();
+    this.toast = null;
+    document.removeEventListener('pointerdown', this.onPointerDown, true);
+    const back = this.toastReturn;
+    this.toastReturn = null;
+    if (!refocus || !hadFocus) return;
+    if (back?.isConnected && !this.host.contains(back) && back !== this.launcher) back.focus();
+    else (document.activeElement as HTMLElement | null)?.blur();
+  }
+
+  // ---- Launcher visibility (host API) -----------------------------------
+
+  /**
+   * Hides the launcher without unmounting, keeping every applied preference.
+   * Not persisted: the host owns this preference. The host's last call wins:
+   * `hide()` hides, `show()` shows and clears the visitor's hide for this visit.
    */
   hide(): void {
     if (this.launcher.hidden) return;
-    // An open panel with no launcher to return focus to is an orphan, and
-    // `deactivate()` would hand focus to a hidden element.
+    // An open panel with no launcher to return focus to would be an orphan.
     this.close();
     this.launcher.hidden = true;
   }
 
   show(): void {
     this.launcher.hidden = false;
+    session((s) => s.removeItem(HIDDEN_KEY));
+    this.closeToast(false);
   }
 
   get hidden(): boolean {
     return this.launcher.hidden;
   }
 
-  /** Clears every preference and undoes everything applied to the page. */
+  /** Clears every preference and undoes everything applied to the page. Cannot be undone. */
   reset(): void {
+    this.undoState = null;
     this.resetAll();
   }
 
   /**
-   * The visitor's current preferences, as feature id → level.
-   *
-   * A copy, so a host cannot mutate our state by holding the object. Levels
-   * absent from it are off. Pair this with `setPrefs` to store a visitor's
-   * settings against a server-side profile — an accessibility preference that
-   * only survives on one device is the weaker half of the feature.
-   *
-   * Reading this is not a licence to transmit it without asking. "High
-   * contrast" is arguably an inference about disability (PLAN.md §4), which is
-   * why the widget itself never sends it anywhere; a host that does is making
-   * its own decision under its own privacy policy.
+   * The visitor's current preferences, as feature id → level. A copy, so a host
+   * cannot mutate our state by holding the object. Reading this is not a licence
+   * to transmit it without asking (PLAN.md §4).
    */
   getPrefs(): PrefState {
     return { ...this.state };
   }
 
   /**
-   * Replaces the visitor's preferences wholesale and applies the result.
-   *
-   * Replace, not merge, and deliberately: this is how a host restores a saved
-   * profile, and a merge would leave whatever the visitor had turned on locally
-   * silently mixed into a state the host thinks it fully specified. Every
+   * Replaces the visitor's preferences wholesale and applies the result. Every
    * feature is re-applied, including at level 0, so anything previously on runs
-   * its own undo — the same mechanism `reset()` relies on. To change one setting
-   * without disturbing the rest, spread over `getPrefs()`.
-   *
-   * Input is sanitised and then clamped per feature, so a stale level from an
-   * older version, an unknown feature id, or a hand-built object cannot put the
-   * widget into a state the panel cannot render or the visitor cannot reset.
+   * its own undo. Input is sanitised and clamped per feature.
    */
   setPrefs(prefs: unknown): void {
     const next = sanitizePrefs(prefs);
@@ -457,12 +596,13 @@ export class A11yWidget {
 
     for (const feature of getFeatures()) {
       const level = Math.max(0, Math.min(maxLevel(feature), next[feature.id] ?? 0));
-      // Isolated per feature, as everywhere else: one feature that cannot apply
-      // must not stop the rest of the profile from being restored.
+      // Isolated per feature: one that cannot apply must not stop the rest.
       if (this.tryApply(feature, level) && level > 0) this.state[feature.id] = level;
     }
 
+    this.undoState = null;
     savePrefs(this.state);
+    this.syncMotion();
     this.panel?.sync();
   }
 
@@ -470,62 +610,23 @@ export class A11yWidget {
     return currentLang();
   }
 
-  // ---- Language ---------------------------------------------------------
-
   /**
    * Sets the language imperatively, and stops following the host document.
-   *
-   * An explicit call is a stronger signal than the attribute, so this pins:
-   * otherwise the next `<html lang>` mutation would silently undo it, and a
-   * host driving language through both channels would fight itself. Hosts that
-   * want the widget to keep tracking the document should change `<html lang>`
-   * instead of calling this.
-   *
-   * Unknown tags are ignored rather than throwing — a bad value should not take
-   * a host page down (see `auto.ts`), and the current language remains valid.
+   * Unknown tags are ignored rather than throwing.
    */
   setLanguage(lang: string): void {
     const parsed = parseLang(lang);
     if (!parsed) return;
-
-    this.langObserver?.disconnect();
-    this.langObserver = null;
-
+    this.langPinned = true;
     if (setLang(parsed)) this.relanguage();
-  }
-
-  open(): void {
-    if (this.panelOpen) return;
-    const panel = this.ensurePanel();
-    panel.sync();
-    panel.root.hidden = false;
-    this.panelOpen = true;
-
-    this.launcher.setAttribute('aria-expanded', 'true');
-    this.launcher.setAttribute('aria-label', t().launcherLabelClose);
-
-    this.trap = new FocusTrap(panel.root, this.shadow, () => this.close());
-    this.trap.activate();
-  }
-
-  close(): void {
-    if (!this.panelOpen || !this.panel) return;
-    this.panel.root.hidden = true;
-    this.panelOpen = false;
-
-    this.launcher.setAttribute('aria-expanded', 'false');
-    this.launcher.setAttribute('aria-label', t().launcherLabel);
-
-    // Deactivate returns focus to whatever opened the panel.
-    this.trap?.deactivate();
-    this.trap = null;
   }
 
   /** Removes every trace of the widget and undoes everything it applied. */
   destroy(): void {
+    this.closeToast(false);
     this.close();
-    this.langObserver?.disconnect();
-    this.langObserver = null;
+    this.observer?.disconnect();
+    this.observer = null;
     this.resetAll();
     this.guide.destroy();
     clearJumpTargets();
@@ -534,8 +635,7 @@ export class A11yWidget {
     document.getElementById('shakuf-host-styles')?.remove();
 
     // `destroy()` is public alongside `mount()`, so clear the singleton here
-    // too. Otherwise `mount()` after `destroy()` returned the dead instance —
-    // detached host, no widget on the page, and no error to explain it.
+    // too, or `mount()` after `destroy()` would return the dead instance.
     if (instance === this) instance = null;
   }
 }
