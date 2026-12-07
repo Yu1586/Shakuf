@@ -84,7 +84,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=22e06e67">
+<link rel="stylesheet" href="/style.css?v=e55f0866">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -123,7 +123,7 @@
       <nav class="toc" aria-label="בעמוד הזה">
         <ul>
           <li><a href="#attrs">מאפייני התג</a></li>
-          <li><a href="#v05">מה משתנה בגרסה 0.5</a></li>
+          <li><a href="#v05">מה השתנה בגרסה 0.5</a></li>
           <li><a href="#cases">מקרים מיוחדים</a></li>
           <li><a href="#api">שליטה מתוך קוד</a></li>
           <li><a href="#tech">פרטים טכניים</a></li>
@@ -153,9 +153,10 @@
         <tr role="row"><td role="cell" class="v">data-coordinator-phone</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">טלפון רכז הנגישות</td></tr>
         <tr role="row"><td role="cell" class="v">data-coordinator-email</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">דוא״ל רכז הנגישות</td></tr>
         <tr role="row"><td role="cell" class="v">data-position</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>bottom-right</bdi></td><td role="cell">גם <code>bottom-left</code>, <code>top-right</code>, <code>top-left</code>. ועוד ארבעה ערכים <strong>לוגיים</strong>: <code>bottom-start</code>, <code>bottom-end</code>, <code>top-start</code>, <code>top-end</code>, שהולכים לפי כיוון הקריאה של העמוד ומתהפכים כשהשפה מתחלפת</td></tr>
-        <tr role="row"><td role="cell" class="v">data-offset</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>20</bdi></td><td role="cell">המרחק של הכפתור משולי המסך, בפיקסלים, מ־0 עד 200</td></tr>
-        <tr role="row"><td role="cell" class="v">data-accent</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>#0B5FFF</bdi></td><td role="cell">צבע ההדגשה, בכתיב <span class="ltr">hex</span> של 3 או 6 ספרות. בגרסה 0.4.2 צבע הטקסט עליו, לבן או כהה, נבחר אוטומטית, והצבע עצמו לא מותאם: כדאי לבחור צבע עם ניגודיות של 4.5:1 לפחות מול אחד מהם. <span class="tag">מגרסה 0.5</span> ברירת המחדל <span class="ltr">#007C80</span> והצבע מותאם לניגודיות, <a href="#accent">הפירוט למטה</a></td></tr>
+        <tr role="row"><td role="cell" class="v">data-offset</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>20</bdi></td><td role="cell">המרחק של כפתור הנגישות משולי המסך, בפיקסלים, מ־0 עד 200</td></tr>
+        <tr role="row"><td role="cell" class="v">data-accent</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>#007C80</bdi> (עד 0.4.2: <bdi>#0B5FFF</bdi>)</td><td role="cell">צבע ההדגשה, בכתיב <span class="ltr">hex</span> של 3 או 6 ספרות. הכפתור מקבל את הצבע כמו שהוא, ובתוך תפריט הנגישות הצבע מותאם לניגודיות, <a href="#accent">הפירוט למטה</a>. עד גרסה 0.4.2 הצבע לא הותאם.</td></tr>
         <tr role="row"><td role="cell" class="v">data-theme</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>auto</bdi></td><td role="cell"><span class="tag">מגרסה 0.5</span> ערכת הצבעים של התפריט: <code>light</code>, <code>dark</code> או <code>auto</code>. גרסה 0.4.2 לא קוראת את המאפיין. <a href="#theme">הפירוט למטה</a></td></tr>
+        <tr role="row"><td role="cell" class="v">data-z-index</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>2147483000</bdi></td><td role="cell"><span class="tag">מגרסה 0.5</span> רמת השכבה (<code>z-index</code>) של הכפתור, של התפריט ושל ההודעה על הסתרת הכפתור: מספר שלם מ־0 עד <span class="ltr">2147483647</span>. ערך נמוך יותר, למשל <code>data-z-index="1000"</code>, משאיר את החלונות של האתר עצמו, כמו הודעת העוגיות, מעל התוסף. בתפריט מוטמע הערך חל על סרגל הקריאה בלבד. ערך לא תקין נרשם כאזהרה ב־Console, וברירת המחדל חלה. ב־<code>mount()</code>: <code>zIndex</code></td></tr>
         <tr role="row"><td role="cell" class="v">data-lang</td><td role="cell" data-label="ברירת מחדל">לפי <code>&lt;html lang&gt;</code></td><td role="cell"><code>he</code> או <code>en</code>. בלי המאפיין התוסף עוקב אחרי שפת העמוד, גם כשהיא מתחלפת בלי טעינה מחדש. כששפת העמוד לא עברית ולא אנגלית, התפריט בעברית</td></tr>
         <tr role="row"><td role="cell" class="v">data-hidden</td><td role="cell" data-label="ברירת מחדל">אין</td><td role="cell">הכפתור מתחיל מוסתר. לאתרים ששומרים בעצמם בחירה להסתיר את כפתור הנגישות, כדי שהכפתור לא יופיע לרגע בכל טעינה. <code>data-hidden="false"</code> משאיר אותו גלוי. <a href="#hide">הסתרה לביקור</a></td></tr>
         <tr role="row"><td role="cell" class="v">data-mount</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>body</bdi></td><td role="cell">סלקטור <span class="ltr">CSS</span> של האלמנט שהתוסף נטען לתוכו. נדרש באפליקציות שמסמנות <code>inert</code> על הילדים של <code>body</code>, <a href="#mount">הפירוט למטה</a></td></tr>
@@ -184,7 +185,7 @@
   <p><code>light</code> או <code>dark</code> קובעים את ערכת הצבעים של התפריט. בלי המאפיין, או עם <code>auto</code>, התפריט הולך לפי הגדרת המכשיר. ערך אחר נרשם כאזהרה אחת ב־Console, והתפריט הולך לפי הגדרת המכשיר.</p>
 
   <h3 id="hide">הסתרת הכפתור עד סוף הביקור</h3>
-  <p>בתפריט תהיה פעולה שמסתירה את הכפתור עד שהלשונית נסגרת, עם הודעה שמאפשרת לבטל. הבחירה נשמרת ב־<code>sessionStorage</code> במפתח <code>shakuf:hidden:v1</code>, וההעדפות שהופעלו נשארות פעילות.</p>
+  <p>בתפריט יש פעולה שמסתירה את הכפתור עד שהלשונית נסגרת, עם הודעה שמאפשרת לבטל. הבחירה נשמרת ב־<code>sessionStorage</code> במפתח <code>shakuf:hidden:v1</code>, וההגדרות שהופעלו נשארות פעילות.</p>
   <p><code>data-hidden</code>, <code>hide()</code> ו־<code>show()</code> שומרים על המשמעות שלהם, והקריאה האחרונה של האתר קובעת: <code>show()</code> מחזיר את הכפתור ומבטל גם הסתרה לביקור.</p>
 
   <h3 id="inline">תפריט מוטמע בעמוד: <code>data-inline</code></h3>
@@ -227,7 +228,7 @@
       <div class="callout">
         <p><strong>לא לעצב את <code>#shakuf-root</code> עם <span class="ltr">transform</span>, <span class="ltr">filter</span>, <span class="ltr">perspective</span>, <span class="ltr">contain</span> או <span class="ltr">will-change</span>.</strong> כל אחת מהן הופכת אותו ל־<span class="ltr">containing block</span> של הכפתור, שממוקם ב־<code>fixed</code>. התוצאה: הכפתור זז למקום לא צפוי, נגלל עם העמוד ולפעמים יוצא מהמסך, בלי שגיאה. <code>position: relative</code> רגיל לא עושה את זה.</p>
       </div>
-      <p><strong>מיקום בערימה.</strong> מגרסה 0.3.1 התוסף כותב <code>position</code> ו־<code>z-index</code> ישירות על אלמנט השורש שלו, כדי שאיפוס גורף באתר, למשל <code>* { z-index: auto }</code>, לא יבטל אותם ויסתיר את הכפתור מאחורי שכבות של האתר. כדי להעלות את התוסף מעל שכבה של האתר, או להוריד אותו מתחתיה, אפשר לגבור על כך במפורש:</p>
+      <p><strong>מיקום בערימה.</strong> מגרסה 0.3.1 התוסף כותב <code>position</code> ו־<code>z-index</code> ישירות על אלמנט השורש שלו, כדי שאיפוס גורף באתר, למשל <code>* { z-index: auto }</code>, לא יבטל אותם ויסתיר את הכפתור מאחורי שכבות של האתר. כדי להעלות את התוסף מעל שכבה של האתר, או להוריד אותו מתחתיה, הדרך הפשוטה מגרסה 0.5 היא המאפיין <code>data-z-index</code> (בטבלה למעלה). אפשר גם לגבור על כך ב־CSS:</p>
       <div class="code" data-copy="כלל הערימה">
         <div class="code-bar"><span lang="en">css</span></div>
         <pre tabindex="0" aria-label="דוגמת קוד: העלאת התוסף מעל שכבות האתר"><code>#shakuf-root { position: relative !important; z-index: 10001 !important; }</code></pre>
@@ -315,7 +316,7 @@ html[data-shakuf-motion="off"] .logos-marquee { mask-image: none }</code></pre>
   <details data-open-wide>
     <summary><h3 id="page">מה התוסף עושה לעמוד</h3></summary>
     <div class="details-body">
-      <p>מוסיף ל־<code>&lt;body&gt;</code> (או ליעד של <code>data-mount</code>) את התוסף עצמו, בתוך <strong><span lang="en">Shadow DOM</span></strong>, כך שהעיצוב שלו לא דולף לאתר ולא נשבר ממנו, ואזור הכרזות מוסתר לקוראי מסך. ל־<code>&lt;head&gt;</code> הוא מוסיף גיליון סגנון אחד. ההתאמות מוחלות דרך מאפייני <code>data-shakuf-*</code> על <code>&lt;html&gt;</code>.</p>
+      <p>מוסיף ל־<code>&lt;body&gt;</code> (או ליעד של <code>data-mount</code>) את התוסף עצמו, בתוך <strong><span lang="en">Shadow DOM</span></strong>, כך שהעיצוב שלו לא דולף לאתר ולא נשבר ממנו, ואזור הכרזות מוסתר לקוראי מסך. ל־<code>&lt;head&gt;</code> הוא מוסיף גיליון סגנון אחד. ההגדרות מוחלות דרך מאפייני <code>data-shakuf-*</code> על <code>&lt;html&gt;</code>.</p>
       <p>התוסף <strong>לא</strong> משנה ARIA, תפקידים או סמנטיקה, ולא מתערב בטכנולוגיה מסייעת. כל שינוי מתבטל בכפתור האיפוס.</p>
     </div>
   </details>
@@ -331,7 +332,7 @@ html[data-shakuf-motion="off"] .logos-marquee { mask-image: none }</code></pre>
   <details data-open-wide>
     <summary><h3 id="csp"><span lang="en">Content-Security-Policy</span></h3></summary>
     <div class="details-body">
-      <p>באתר עם <span lang="en">CSP</span> צריך להתיר את מקור הסקריפט <strong>וגם</strong> סגנונות מוטמעים. התוסף יוצר שני רכיבי <code>&lt;style&gt;</code>, אחד בתוך ה־<span lang="en">Shadow DOM</span> ואחד ב־<code>&lt;head&gt;</code>, ו־<code>style-src</code> חל על שניהם. בלי זה התפריט מופיע בלי עיצוב וההתאמות לא חלות.</p>
+      <p>באתר עם <span lang="en">CSP</span> צריך להתיר את מקור הסקריפט <strong>וגם</strong> סגנונות מוטמעים. התוסף יוצר שני רכיבי <code>&lt;style&gt;</code>, אחד בתוך ה־<span lang="en">Shadow DOM</span> ואחד ב־<code>&lt;head&gt;</code>, ו־<code>style-src</code> חל על שניהם. בלי זה התפריט מופיע בלי עיצוב וההגדרות לא חלות.</p>
       <div class="code" data-copy="הנחיית CSP">
         <div class="code-bar"><span lang="en">csp</span></div>
         <pre tabindex="0" aria-label="דוגמת CSP"><code>script-src 'self' https://cdn.jsdelivr.net;
@@ -351,11 +352,11 @@ img-src 'self' data:;</code></pre>
   <details data-open-wide>
     <summary><h3 id="pin">גודל, ביצועים ונעיצת גרסה</h3></summary>
     <div class="details-body">
-      <p>גרסה 0.5 שוקלת <span class="ltr">20.75 KB</span> דחוס ב־gzip (<code>npm run size</code>, 7 בדצמבר 2026), לעומת <span class="ltr">16.23 KB</span> בגרסה 0.4.2. לתוסף אין תלויות בזמן ריצה. הוא נטען עם <code>defer</code> ולכן לא מעכב את הצגת העמוד. התפריט נבנה רק כשפותחים אותו.</p>
+      <p>גרסה 0.5 שוקלת <span class="ltr">21.26 KB</span> דחוס ב־gzip (<code>npm run size</code>, 7 בדצמבר 2026), לעומת <span class="ltr">16.23 KB</span> בגרסה 0.4.2. לתוסף אין תלויות בזמן ריצה. הוא נטען עם <code>defer</code> ולכן לא מעכב את הצגת העמוד. התפריט נבנה רק כשפותחים אותו.</p>
       <p><strong>הכתובת בלי מספר גרסה טוענת תמיד את הגרסה האחרונה, וזו ההמלצה.</strong> כך תיקונים מגיעים לאתר בלי לגעת בקוד. דוגמאות מ<a href="/changelog/">יומן הגרסאות</a>: בגרסאות 0.1.0 עד 0.2.0 ארבע הגדרות צבע לא עשו דבר כשהופעלו לבד, לפני 0.3.1 הכפתור היה עלול להיעלם מאחורי שכבות של האתר, ולפני 0.4.0 עצירת האנימציות הייתה עלולה להעלים תוכן שמופיע דרך אנימציה. אתר שנעץ גרסה נשאר עם תקלות כאלה עד שהוא מעדכן.</p>
       <p><strong>נעיצת גרסה</strong> מתאימה כשצריך שליטה בשינויים: סביבות מבוקרות, בדיקות רגרסיה, או מדיניות אבטחה שדורשת <code>integrity</code>, שאפשרי רק על כתובת של גרסה מדויקת. המחיר: <strong>העדכונים באחריות האתר</strong>, כולל תיקוני נגישות. <a href="/changelog/">יומן הגרסאות</a> מפרט כל שינוי.</p>
       <div class="code" data-copy="נעיצת גרסה">
-        <div class="code-bar"><span lang="en">html · pinned</span></div>
+        <div class="code-bar"><span lang="en">html</span> · נעיצת גרסה</div>
         <pre tabindex="0" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
       </div>
       <p>אפשר גם לנעוץ טווח: <code>@0.5</code> מקבל עדכונים בתוך 0.5 ולא עובר לגרסה 0.6. זו פשרה בין השניים.</p>
@@ -372,7 +373,7 @@ img-src 'self' data:;</code></pre>
   https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js</code></pre>
       </div>
       <div class="code" data-copy="תג לאירוח עצמי">
-        <div class="code-bar"><span lang="en">html · self-hosted</span></div>
+        <div class="code-bar"><span lang="en">html</span> · אירוח עצמי</div>
         <pre tabindex="0" aria-label="תג script לאירוח עצמי"><code>&lt;script src="/assets/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
       </div>
       <p>כל המאפיינים נקראים מהתג כמו קודם, ו־<code>script-src 'self'</code> מספיק.</p>
@@ -399,7 +400,7 @@ img-src 'self' data:;</code></pre>
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.26 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
@@ -420,7 +421,7 @@ img-src 'self' data:;</code></pre>
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=ce028957" defer></script>
+<script src="/app.js?v=2ca95a35" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>

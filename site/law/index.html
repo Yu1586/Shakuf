@@ -7,7 +7,7 @@
   (#answer) so it can be quoted alone. The Commission's FAQ gives two answers about
   widgets; the three facts drawn from them are the sentences in
   _partials/law-facts.html, repeated here word for word as questions and
-  answers and again in the FAQPage JSON-LD. scripts/copy-lint.mjs (rule
+  answers (and again in the FAQPage JSON-LD once the draft is approved). scripts/copy-lint.mjs (rule
   law-facts) fails the build if any copy drifts from the partial. Every fact here is in
   docs/redesign/research/_verification.md (#6, #7) with its primary source.
   Do not add a legal claim without a primary source and its date.
@@ -17,6 +17,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>האם תוסף נגישות מספיק לפי החוק? · שקוף</title>
 <meta name="description" content="לא. לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן. עם המקורות והתאריכים.">
+<!-- DRAFT (Phase 8, 2026-12-07): while this page carries the "טיוטה" mark it is kept out of search.
+     It has robots noindex, no FAQPage JSON-LD, no sitemap.xml entry (draft flag in scripts/build-site-partials.mjs)
+     and no IndexNow entry (DRAFTS in scripts/indexnow.mjs). ALL FOUR are reversed when Yuval approves the wording
+     and removes the "טיוטה" mark: delete this meta, restore the FAQPage node (git show 4ed8524:site/law/index.html),
+     drop the draft flag and the DRAFTS entry. Internal links to /law/ stay. -->
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/law/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="שקוף">
@@ -64,53 +70,6 @@
       ]
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://shakuf.yuvalrahamim.com/law/#faq",
-      "inLanguage": "he",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "האם תוסף נגישות מספיק לפי החוק?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "לא. לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "האם סרגל נגישות פוטר אתר מהחובה?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "לא. סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "האם חייבים להתקין סרגל נגישות?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "לא. אין חובה להתקין סרגל נגישות באתר."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "האם הנציבות נותנת תו תקן לאתרים?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "לא. הנציבות לא נותנת תו תקן לאתרים."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "לאיזו גרסה של WCAG מפנה ת״י 5568?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ל־WCAG 2.0, לא ל־2.1. התקן הישראלי לנגישות אתרים, ת״י 5568 חלק 1, פורסם במהדורה הנוכחית ב־28.09.2023 ובא במקום המהדורה של מאי 2021. לפי נוסחו, הוא אימוץ של WCAG 2.0 של W3C, מ־11 בדצמבר 2008, עם שינויים ותוספות לאומיים. WCAG 2.1 לא מוזכר בו."
-          }
-        }
-      ]
-    },
-    {
       "@type": "BreadcrumbList",
       "@id": "https://shakuf.yuvalrahamim.com/law/#breadcrumb",
       "itemListElement": [
@@ -144,7 +103,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=22e06e67">
+<link rel="stylesheet" href="/style.css?v=e55f0866">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -193,13 +152,13 @@
   <p>לא. אין חובה להתקין סרגל נגישות באתר.</p>
   <h3 id="q-seal">האם הנציבות נותנת תו תקן לאתרים?</h3>
   <p>לא. הנציבות לא נותנת תו תקן לאתרים.</p>
-  <p class="src">מקור: <a href="https://www.gov.il/he/pages/website_accessibility_faq">נציבות שוויון זכויות לאנשים עם מוגבלות, שאלות ותשובות בנושא נגישות אתרי אינטרנט</a>, עודכן ב־24.12.2025. אין כאן ייעוץ משפטי.</p>
+  <p class="src">מקור: <a href="https://www.gov.il/he/pages/website_accessibility_faq">נציבות שוויון זכויות לאנשים עם מוגבלות, שאלות ותשובות בנושא נגישות אתרי אינטרנט<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>, עודכן ב־24.12.2025. אין כאן ייעוץ משפטי.</p>
 </div></div></section>
 
 <section class="row" aria-labelledby="std-h"><div class="wrap"><div class="doc">
   <h2 id="std-h">לאיזו גרסה של <span class="ltr">WCAG</span> מפנה ת״י 5568?</h2>
   <p>ל־<span class="ltr">WCAG 2.0</span>, לא ל־<span class="ltr">2.1</span>. התקן הישראלי לנגישות אתרים, ת״י 5568 חלק 1, פורסם במהדורה הנוכחית ב־28.09.2023 ובא במקום המהדורה של מאי 2021. לפי נוסחו, הוא אימוץ של <span class="ltr">WCAG 2.0</span> של W3C, מ־11 בדצמבר 2008, עם שינויים ותוספות לאומיים. <span class="ltr">WCAG 2.1</span> לא מוזכר בו.</p>
-  <p>מקורות: <a href="https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf">נוסח התקן, ספטמבר 2023 (gov.il, PDF)</a>; <a href="https://www.sii.org.il/he/lobby/standardization/standard-page?id=6751">דף התקן בקטלוג מכון התקנים</a>, עם תאריך הפרסום 28.09.2023.</p>
+  <p>מקורות: <a href="https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf">נוסח התקן, ספטמבר 2023 (gov.il, PDF)<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>; <a href="https://www.sii.org.il/he/lobby/standardization/standard-page?id=6751">דף התקן בקטלוג מכון התקנים<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>, עם תאריך הפרסום 28.09.2023.</p>
 </div></div></section>
 
 <section class="row" aria-labelledby="us-h"><div class="wrap"><div class="doc">
@@ -223,7 +182,7 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.26 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
@@ -244,7 +203,7 @@
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=ce028957" defer></script>
+<script src="/app.js?v=2ca95a35" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>

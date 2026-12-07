@@ -8,8 +8,8 @@
 # 'unsafe-inline' is present for style-src only. The real reason is the widget:
 # it creates two <style> elements of its own (one in its shadow root, one in
 # <head>), and style-src governs both. A few inline style attributes on the pages
-# need it too (the homepage lens and the /setup/ preview set custom properties
-# from script), but removing those would not let it go. There is no inline
+# need it too (the homepage demo pointer and the /setup/ preview set inline
+# styles from script), but removing those would not let it go. There is no inline
 # script: app.js, home.js, setup.js, accent.js and shakuf.js are all
 # same-origin files, so script-src stays 'self'. JSON-LD blocks are data, not
 # script, and are not governed by script-src.

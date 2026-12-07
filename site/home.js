@@ -216,6 +216,8 @@
       .then(function () { return go(plus(), 1000, ep); })
       .then(function () { return click(plus(), ep); })
       .then(function () { return wait(650, ep); })
+      // The first press adds a layer chip, which can push the button down: aim again before the second press.
+      .then(function () { return go(plus(), 300, ep); })
       .then(function () { return click(plus(), ep); })
       .then(function () { return wait(1300, ep); })
       .then(function () { return go(tab('צבע'), 800, ep); })

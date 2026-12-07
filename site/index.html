@@ -19,8 +19,8 @@
      describes what the tool is, with no compliance claim. The WebSite node
      gives search engines the site name (audit SG-02). The old FAQPage node
      here is gone because it stated legal duties without a source. The sourced
-     Q&A now lives on /law/, whose FAQPage node is kept for engines other than
-     Google, which stopped showing FAQ results. -->
+     Q&A now lives on /law/. Its FAQPage node is removed while /law/ is a
+     draft (noindex), and comes back when Yuval removes "טיוטה". -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,7 +61,7 @@
       },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "softwareVersion": "0.5.0",
-      "fileSize": "20.75 KB (gzip)",
+      "fileSize": "21.26 KB (gzip)",
       "downloadUrl": "https://cdn.jsdelivr.net/npm/@shakuf-widget/widget",
       "description": "תוסף נגישות חינמי בקוד פתוח לאתרים בעברית. המבקרים מגדילים טקסט, מחזקים ניגודיות ועוצרים תנועה; בלי שרת ובלי איסוף מידע. משנה תצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר.",
       "author": {
@@ -99,7 +99,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=22e06e67">
+<link rel="stylesheet" href="/style.css?v=e55f0866">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body class="home">
@@ -133,7 +133,7 @@
       <h1 id="hero-h">האתר שלכם. <em>התצוגה שלהם.<svg class="swash" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 5, 120 4, 196 10"/></svg></em></h1>
       <p class="lead">שקוף: תוסף נגישות חינמי בקוד פתוח. טקסט גדול, ניגודיות חזקה, בלי תנועה.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="/setup/">להוספה בחינם</a>
+        <a class="btn btn-primary" href="/setup/">למדריך ההתקנה</a>
       </div>
     </div>
 
@@ -151,7 +151,7 @@
         <p class="stage-cap"><span class="demo-tag">הדגמה</span><span>ככה זה נראה אצל המבקרים.</span></p>
         <button class="hbtn demo-toggle" type="button" data-demo-toggle hidden><svg class="i-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg><span class="dl">עצירת ההדגמה</span></button>
       </div>
-      <p class="sr-only">בהדגמה: באתר של בית מרקחת, סמן עכבר פותח את תפריט הנגישות, מגדיל את הטקסט פעמיים ומפעיל ניגודיות גבוהה, והאתר משתנה עם כל בחירה. בסוף הכול מתאפס.</p>
+      <p class="sr-only">בהדגמה: באתר של בית מרקחת, סמן עכבר פותח את תפריט הנגישות, מגדיל את הטקסט פעמיים, מפעיל ניגודיות גבוהה ומדגיש קישורים, והאתר משתנה עם כל בחירה. בסוף הכול מתאפס והתפריט נסגר.</p>
       <div class="demo-frame" id="demo-frame">
         <div class="ps" id="demo-site" aria-hidden="true">
           <div class="ps-head"><b class="ps-logo"><span class="ps-mark"></span>בית מרקחת הגפן</b><span class="ps-nav"><span>מוצרים</span><span>מרשמים</span><span>שעות פתיחה</span><span>יצירת קשר</span></span></div>
@@ -213,7 +213,7 @@
     <ol class="h-steps">
       <li><span class="n" aria-hidden="true">1</span><h3>בוחרים צבע ומיקום</h3><p>במדריך. אפשר גם קישור להצהרת הנגישות.</p></li>
       <li><span class="n" aria-hidden="true">2</span><h3>מעתיקים שורה אחת</h3><p>ומדביקים באתר. יש הוראות ל־WordPress, ל־Wix ועוד.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>בודקים</h3><p>בחלון פרטי: הכפתור בפינה. זהו.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>בודקים</h3><p>בחלון פרטי: כפתור הנגישות בפינה. זהו.</p></li>
     </ol>
     <div class="code-row">
       <div class="snip" role="group" aria-label="שורת ההתקנה" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code><span class="t">&lt;script</span> <span class="a">src=</span>"https://<wbr>cdn.jsdelivr.net/<wbr>npm/<wbr><span class="nb">@shakuf-widget/</span><wbr>widget" <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></code><button class="copy" type="button" aria-label="העתקה: השורה הבסיסית" hidden><span class="cl">העתקה</span></button></div>
@@ -230,7 +230,7 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.75 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.26 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>
@@ -251,8 +251,8 @@
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=ce028957" defer></script>
-<script src="/home.js?v=cb08462c" defer></script>
+<script src="/app.js?v=2ca95a35" defer></script>
+<script src="/home.js?v=2364993e" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>

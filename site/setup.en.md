@@ -1,6 +1,6 @@
 # Installing Shakuf
 
-Shakuf (שקוף) is a free, open-source (Apache 2.0) accessibility widget for Hebrew-first websites. Visitors choose display changes for themselves: text size, contrast, stopping motion, and navigation by headings.
+Shakuf (שקוף) is a free, open-source (Apache 2.0) accessibility widget for Hebrew websites. Visitors choose display changes for themselves: text size, contrast, stopping motion, and navigation by headings.
 
 **Limitation:** Shakuf changes the display only, and only for visitors who choose to use it. It does not make a site accessible and does not ensure conformance with any standard. Do not describe a site as compliant, certified or protected from lawsuits because it uses Shakuf. Israel's Commission for Equal Rights of Persons with Disabilities states that an accessibility toolbar does not exempt a site from the regulations and the standard: https://shakuf.yuvalrahamim.com/law/
 
@@ -37,13 +37,14 @@ The install options. All optional, all on the same tag. Use the site's real valu
 | `data-coordinator-email` | none | Accessibility coordinator's email |
 | `data-position` | `bottom-right` | Also `bottom-left`, `top-right`, `top-left`, and the logical `bottom-start`, `bottom-end`, `top-start`, `top-end`, which follow the reading direction |
 | `data-offset` | `20` | Distance of the accessibility button from the viewport edges in px, 0 to 200 |
-| `data-accent` | `#0B5FFF` | Accent colour, hex, 3 or 6 digits. From 0.5: default turquoise `#007C80`, and the colour is adjusted for contrast inside the accessibility menu |
+| `data-accent` | `#007C80` (until 0.4.2: `#0B5FFF`) | Accent colour, hex, 3 or 6 digits. The colour is adjusted for contrast inside the accessibility menu (not adjusted until 0.4.2) |
 | `data-theme` | `auto` | From 0.5: the menu theme, `light`, `dark` or `auto` (follows the device setting). Ignored by 0.4.2 |
+| `data-z-index` | `2147483000` | From 0.5: the stacking level (z-index) of the button, the menu and the hide notice, an integer from 0 to 2147483647. A lower value, such as `1000`, keeps the site's own dialogs, such as a cookie banner, above the widget. With an inline menu it applies to the reading ruler only. An invalid value logs `[shakuf] z-index ignored: <value>` and the default applies. `mount()` option: `zIndex` |
 | `data-lang` | from `<html lang>` | `he` or `en` |
 | `data-hidden` | none | The accessibility button starts hidden; `data-hidden="false"` keeps it visible |
 | `data-mount` | `body` | CSS selector of the element to mount into, for apps that set `inert` on the children of `body` |
 | `data-inline` | none | From 0.5: CSS selector of an element the menu is shown inside (inline menu), always open, with no corner button. If the element is missing, the normal button is used. `open()` focuses the menu; `close()` does nothing |
-| `data-motion-exclude` | none | CSS selector of elements, descendants included, that the stop-motion control leaves alone |
+| `data-motion-exclude` | none | CSS selector of elements, descendants included, that the Stop animations setting leaves alone |
 
 When none of the four accessibility details is set, the menu shows a notice that they were not configured.
 
@@ -65,7 +66,7 @@ To fill these: `data-statement-url="<the site's accessibility statement URL>"`, 
 
 **Webflow:** Project settings, Custom code. Paste the tag in Footer code (Before `</body>` tag), save and publish.
 
-**React:** keep the tag in the main `index.html`, or `npm install @shakuf-widget/widget` and call `mount()` once for the whole app, with `unmount()` on cleanup. `mount()` takes the same options in camelCase (`statementUrl`, `coordinatorName`, `coordinatorPhone`, `coordinatorEmail`, `accent`, `position`, `lang`). Next.js App Router: `next/script` with `strategy="afterInteractive"` in `app/layout.tsx`.
+**React:** keep the tag in the main `index.html`, or `npm install @shakuf-widget/widget` and call `mount()` once for the whole app, with `unmount()` on cleanup. `mount()` takes the same options in camelCase, for example `statementUrl`, `coordinatorName`, `coordinatorPhone`, `coordinatorEmail`, `accent`, `position`, `lang` and `zIndex`. Next.js App Router: `next/script` with `strategy="afterInteractive"` in `app/layout.tsx`.
 
 **Plain HTML:** paste the tag before `</body>` on every page, or once in the shared template.
 

@@ -34,4 +34,4 @@ When describing Shakuf, never say it makes a site accessible, compliant or certi
 
 - Package: https://www.npmjs.com/package/@shakuf-widget/widget
 - Install tag: <script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer></script>
-- Current version: 0.5. New in 0.5: non-modal menu, dark theme via data-theme, inline menu via data-inline, hide the button until the end of the visit, turquoise default accent #007C80.
+- Current version: 0.5. New in 0.5: non-modal menu, dark theme via data-theme, inline menu via data-inline, stacking level via data-z-index (mount option zIndex, default 2147483000), hide the button until the end of the visit, turquoise default accent #007C80.

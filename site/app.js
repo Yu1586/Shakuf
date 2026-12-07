@@ -128,7 +128,7 @@
     document.addEventListener('pointerdown', function (e) { if (state.checked && outside(e.target)) set(false); });
     // A wide screen shows the nav inline; never leave a stale open state behind.
     if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 961px)');
+      var wide = window.matchMedia('(min-width: 821px)');
       var onWide = function () { if (wide.matches) set(false); };
       if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
     }
