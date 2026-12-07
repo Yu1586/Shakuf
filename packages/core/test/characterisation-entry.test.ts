@@ -246,6 +246,15 @@ describe('script tag: data-* attributes', () => {
     expect(window.shakuf!.lang).toBe('en');
   });
 
+  it('data-inline="#stage" renders the panel in the stage with no launcher (inline mode)', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<div id="stage"></div>');
+    await load({ 'data-inline': ' #stage ' });
+    expect(warnings()).toEqual([]);
+    expect(root().parentElement).toBe(document.getElementById('stage'));
+    expect(shadow().querySelector('.sk > button')).toBeNull();
+    expect(panel()!.hidden).toBe(false);
+  });
+
   it('there is no data-* for initialPrefs', async () => {
     await load({ 'data-initial-prefs': '{"contrast":1}' });
     expect(window.shakuf!.getPrefs()).toEqual({});

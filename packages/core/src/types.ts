@@ -177,6 +177,14 @@ export interface WidgetConfig {
    */
   theme: 'light' | 'dark' | 'auto' | null;
   /**
+   * Inline mode: the element, or a CSS selector for it, that the panel renders
+   * inside, always open and statically positioned (for a demo stage or a page
+   * that is itself about accessibility settings). No corner launcher is created.
+   * If the target is missing, the widget warns once and falls back to the
+   * launcher. Every feature still applies to the whole page.
+   */
+  inline: Element | string | null;
+  /**
    * Preferences to start from when this visitor has none stored yet.
    *
    * For hosts replacing another accessibility tool. Without it, everyone who

@@ -19,8 +19,9 @@
 // Covers: tokens and themes inside the shadow root, the motion bridge, a
 // hostile host, placement (8 positions x 3 offsets x 3 viewports), focus-cover
 // (scroll, flip, fold, and step 3: the card hides until focus returns), the
-// 22 px header mark, and the phone sheet leaving at least 250 px of page
-// visible at 390x844 and 360x640.
+// 22 px header mark, the phone sheet leaving at least 250 px of page
+// visible at 390x844 and 360x640, and inline mode docked in a transformed,
+// clipping stage.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -91,7 +92,13 @@ try {
     return r.result.value;
   };
   const size = (w, h) => cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }, s);
-  const media = (features) => cdp.send('Emulation.setEmulatedMedia', { features }, s);
+  // Every call sets both features, so the machine's own settings (a Windows
+  // "show animations" switch, say) never leak into a check.
+  const emulated = { 'prefers-color-scheme': 'light', 'prefers-reduced-motion': 'no-preference' };
+  const media = (features) => {
+    for (const f of features) emulated[f.name] = f.value;
+    return cdp.send('Emulation.setEmulatedMedia', { features: Object.entries(emulated).map(([name, value]) => ({ name, value })) }, s);
+  };
 
   /** Writes a page with the bundle inlined and the given script attributes, and waits for mount. */
   const page = async (attrs = {}, { css = '', body = '<main><h1>כותרת</h1><p>טקסט</p></main>', lang = 'he' } = {}) => {
@@ -299,6 +306,44 @@ try {
   check('focus back to the widget brings the card back', !back2.fold && back2.shown, JSON.stringify(back2));
   const away = await ev(`(async () => { const sk = ${SK}; document.getElementById('corner').focus(); await new Promise((r) => setTimeout(r, 50)); return !sk.hasAttribute('data-fold') && !sk.hasAttribute('data-flip'); })()`);
   check('focus on a page element the card does not cover: the card stays whole', away);
+
+  // 7. Inline mode: the panel docked in a sample-site stage (docs/redesign/directions/c-premium/v2-light.html).
+  // The stage is transformed and clips, the worst case for anything fixed inside it.
+  const STAGE = (h) => `<main><h1>כותרת</h1>${links}</main>
+    <div id="stage" style="position:relative;height:560px;margin:20px;overflow:hidden;transform:translateZ(0);background:#eef">
+      <div id="dock" style="position:absolute;inset-block-end:92px;inset-inline-end:20px;inline-size:380px;${h}"></div></div>`;
+  for (const [w, h] of [[1280, 720], [390, 844]]) {
+    await size(w, h);
+    await page({ 'data-inline': '#dock' }, { body: STAGE('block-size:420px') });
+    const r = await ev(`(() => { const sk = ${SK}; const panel = sk.querySelector(':scope > section'); const p = panel.getBoundingClientRect();
+      const d = document.getElementById('dock').getBoundingClientRect();
+      return { launcher: !!sk.querySelector(':scope > button'), close: !!sk.querySelector('${SEL.close}'), inDock: p.left >= d.left - 0.5 && p.right <= d.right + 0.5 && p.top >= d.top - 0.5 && p.bottom <= d.bottom + 0.5,
+        pos: getComputedStyle(panel).position, scrolls: panel.scrollHeight > panel.clientHeight + 1, h: Math.round(p.height), dockH: Math.round(d.height),
+        inRoot: document.getElementById('shakuf-root').parentElement.id }; })()`);
+    check(`inline ${w}x${h}: in the dock, static, no launcher, no close, scrolls inside a shorter container`,
+      !r.launcher && !r.close && r.inDock && r.pos === 'static' && r.scrolls && r.h === r.dockH && r.inRoot === 'dock', JSON.stringify(r));
+  }
+  await size(1280, 720);
+  await page({ 'data-inline': '#dock' }, { body: STAGE('') });
+  const tall = await ev(`(() => { const panel = ${SK}.querySelector(':scope > section'); return { scrolls: panel.scrollHeight > panel.clientHeight + 1, h: Math.round(panel.getBoundingClientRect().height) }; })()`);
+  check('inline, container with no height: the panel takes its natural height, no inner scroll', !tall.scrolls && tall.h > 400, JSON.stringify(tall));
+  await page({ 'data-inline': '#dock' }, { body: STAGE('block-size:420px') });
+  const focus = await ev(`(async () => { window.shakuf.open(); await new Promise((r) => setTimeout(r, 50)); return ${ROOT}.activeElement?.tagName; })()`);
+  check('inline: shakuf.open() focuses the title', focus === 'H2', focus);
+  const page1 = await ev(`(async () => { window.shakuf.setPrefs({ readingGuide: 1, contrast: 1 }); await new Promise((r) => setTimeout(r, 50));
+    const ruler = document.getElementById('shakuf-ruler'); const band = ruler.shadowRoot.querySelector('.a11y-reading-guide');
+    const hostPos = getComputedStyle(ruler).position;
+    return { contrast: document.documentElement.getAttribute('data-shakuf-contrast'), rulerParent: ruler.parentElement.tagName, hostPos }; })()`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 600, y: 300 }, s);
+  await sleep(100);
+  const band = await ev(`(() => { const b = document.getElementById('shakuf-ruler').shadowRoot.querySelector('.a11y-reading-guide'); const r = b.getBoundingClientRect(); return { hidden: b.hidden, w: Math.round(r.width), top: Math.round(r.top), bottom: Math.round(r.bottom) }; })()`);
+  check('inline: features apply page-wide; the ruler spans the viewport from its own fixed host, outside the transformed stage',
+    page1.contrast === 'high' && page1.rulerParent === 'BODY' && page1.hostPos === 'fixed' && !band.hidden && band.w === 1280 && band.top < 300 && band.bottom > 300,
+    JSON.stringify({ ...page1, band }));
+  const hid = await ev(`(() => { window.shakuf.hide(); const p = ${SK}.querySelector(':scope > section'); const a = getComputedStyle(p).display; window.shakuf.show(); return [a, getComputedStyle(p).display]; })()`);
+  check('inline: hide() / show() hide and show the panel', hid[0] === 'none' && hid[1] !== 'none', JSON.stringify(hid));
+  await page({ 'data-inline': '#missing' });
+  check('inline target missing: the normal launcher', await ev(`!!${SK}.querySelector(':scope > button')`));
 } catch (e) {
   results.push(`ERROR ${e.stack || e}`);
 } finally {

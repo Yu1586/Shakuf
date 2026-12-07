@@ -143,6 +143,30 @@ export function resolveMount(selector: string | null): HTMLElement {
   return document.body;
 }
 
+/**
+ * The inline-mode target, or null for the normal launcher. A selector that is
+ * invalid or matches nothing, or an element no longer in the page, warns once:
+ * the visitor still gets the launcher, so the settings stay reachable.
+ */
+export function resolveInline(target: Element | string | null): HTMLElement | null {
+  if (!target) return null;
+  if (typeof target !== 'string') {
+    if (target instanceof HTMLElement && target.isConnected) return target;
+    warn('inline element is not in the page. Showing the launcher instead.');
+    return null;
+  }
+  let found: Element | null = null;
+  try {
+    found = document.querySelector(target);
+  } catch {
+    warn(`data-inline is not a valid CSS selector: ${target}. Showing the launcher instead.`);
+    return null;
+  }
+  if (found instanceof HTMLElement) return found;
+  warn(`data-inline matched no element: ${target}. Showing the launcher instead.`);
+  return null;
+}
+
 function warn(message: string): void {
   if (typeof console !== 'undefined') console.warn(`[shakuf] ${message}`);
 }
@@ -203,6 +227,7 @@ const STRING_KEYS = [
   'motionExclude',
   'lang',
   'theme',
+  'inline',
 ] as const;
 
 function text(v: unknown): string | null {
@@ -266,6 +291,8 @@ export function normalizeConfig(c: RawConfig): WidgetConfig {
     lang: text(c.lang),
     hidden: c.hidden === true,
     theme: themeOf(c.theme),
+    // An element from mount() passes as is; a selector is resolved at mount.
+    inline: c.inline instanceof Element ? c.inline : text(c.inline),
     // Only the shape is checked here; the widget sanitises the levels against
     // its own feature list.
     initialPrefs:

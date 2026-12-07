@@ -337,6 +337,14 @@ export const PANEL_STYLES = /* css */ `
   background: var(--sk-bg); box-shadow: var(--sk-shadow); font-size: 15px;
 }
 
+/* ---- Inline mode (data-inline): the card sits in its container's flow --- */
+/* No data-pos, so no corner, sheet or short-screen placement applies. The card
+   is as wide as the container and at most as tall: a shorter container scrolls it. */
+.sk[data-inline] { block-size: 100%; }
+.sk[data-inline] .sk-panel {
+  position: static; inline-size: auto; max-block-size: 100%; animation: none;
+}
+
 /* ---- Forced colours --------------------------------------------------- */
 @media (forced-colors: active) {
   .sk-launch { border: 2px solid ButtonText; }

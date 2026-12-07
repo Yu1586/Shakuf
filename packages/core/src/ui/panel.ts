@@ -43,6 +43,8 @@ export interface PanelHandlers {
 /** The widget's memory of the selected tab, which outlives a panel rebuilt for a language switch. */
 export interface PanelView {
   tab: number;
+  /** Inline mode: the panel is always open on the page, so it has no close button and no "hide the button". */
+  inline: boolean;
 }
 
 const GROUPS: GroupId[] = ['text', 'color', 'motion', 'nav', 'info'];
@@ -118,9 +120,13 @@ export class Panel {
       lang,
     });
 
-    const closeBtn = el('button', { type: 'button', class: 'sk-close' }, [closeIcon(), t().close]);
-    closeBtn.addEventListener('click', () => this.handlers.close());
-    panel.appendChild(el('header', { class: 'sk-head' }, [markIcon(), this.title, closeBtn]));
+    const head = el('header', { class: 'sk-head' }, [markIcon(), this.title]);
+    if (!this.view.inline) {
+      const closeBtn = el('button', { type: 'button', class: 'sk-close' }, [closeIcon(), t().close]);
+      closeBtn.addEventListener('click', () => this.handlers.close());
+      head.appendChild(closeBtn);
+    }
+    panel.appendChild(head);
 
     panel.appendChild(this.buildLayer());
 
@@ -546,7 +552,7 @@ export class Panel {
     line.push(link(this.config.byUrl ?? BRAND.url, byName), ` ${s.byMiddle} `, link(BRAND.authorUrl, authorName));
 
     return el('div', { class: 'sk-foot' }, [
-      el('div', { class: 'sk-acts' }, [reset, hide, done, undo]),
+      el('div', { class: 'sk-acts' }, this.view.inline ? [reset, done, undo] : [reset, hide, done, undo]),
       // Mandatory (PLAN.md §2.4 layer 1): always present, at 15 px, and neither
       // optional nor themeable.
       el('p', { class: 'sk-disc' }, [el('strong', { text: s.disclaimerShort }), ` ${s.disclaimerLong}`]),

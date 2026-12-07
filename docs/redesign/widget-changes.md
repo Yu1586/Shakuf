@@ -178,8 +178,33 @@ disclaimer and attribution text; printing never shows the widget.
     and others) no longer matches.
 - **Browser floor**: Safari 14.1, Chrome 88, Firefox 85. The panel CSS is built
   for those targets with lightningcss (a new devDependency, build time only).
-- **Size**: `dist/shakuf.js` is 20.24 KB gzip (17.87 KB brotli). 0.4.2 measured
+- **Size**: `dist/shakuf.js` is 20.77 KB gzip (18.37 KB brotli), inline mode
+  included; it cost 0.52 KB gzip over the rebuild's 20.25 KB. 0.4.2 measured
   16,617 bytes gzip and 14,666 brotli (`spike/REPORT.md`). The budget is now 22 KB (decision log, H8). It is still one file:
   the build fails if `dist/` has a `.css` file.
-- **Type** `WidgetConfig` gains `theme: 'light' | 'dark' | 'auto' | null`.
-  `normalizeConfig({})` includes `theme: null`.
+- **Type** `WidgetConfig` gains `theme: 'light' | 'dark' | 'auto' | null` and
+  `inline: Element | string | null`. `normalizeConfig({})` includes
+  `theme: null` and `inline: null`.
+- **Inline mode** (new): `data-inline="<css selector>"` on the script tag, or
+  `mount({ inline: Element | selector })`.
+  - The panel renders inside the target, in the page flow (`#shakuf-root` is
+    `position: relative; height: 100%` there), always open and non-modal.
+  - No corner launcher, no close button, no "הסתרת הכפתור". Placement, the
+    layouts, the phone sheet and focus-cover do not apply. Focus is not moved on
+    mount.
+  - The panel is as wide as the target and at most as tall: a shorter target
+    scrolls it; a target with no set height gets the panel's natural height.
+  - Every feature still applies to the whole page. The reading ruler is drawn
+    from a second fixed host, `#shakuf-ruler`, in the mount target, so a
+    transformed or clipping container cannot trap it. Storage, announcements,
+    the motion bridge, `data-theme` and the accent are unchanged.
+  - API: `open()` focuses the panel title and scrolls it into view (nothing
+    while hidden); `close()` is a no-op, and `toggle()` acts as `open()`;
+    `hide()` / `show()` hide and show the inline panel, and `hidden` reports
+    it; `data-hidden` / `hidden: true` start it hidden. The session hide key is
+    not read or written.
+  - Escape closes an open navigation list and is consumed; with none open it is
+    left to the page.
+  - A target that is missing, an invalid selector or a detached element: one
+    console warning (`[shakuf] data-inline matched no element: <sel>. Showing
+    the launcher instead.`, or the matching wording) and the normal launcher.

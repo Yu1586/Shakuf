@@ -13,7 +13,15 @@ export class ReadingGuide {
   private pending = false;
   private y = 0;
 
-  constructor(private readonly root: ShadowRoot) {}
+  /**
+   * @param root   where the band is drawn
+   * @param ignore focus inside this element does not move the band (the widget's
+   *               own host; in inline mode the panel's host, not the band's)
+   */
+  constructor(
+    private readonly root: ShadowRoot,
+    private readonly ignore: Element = root.host,
+  ) {}
 
   private create(): HTMLElement {
     const el = document.createElement('div');
@@ -53,7 +61,7 @@ export class ReadingGuide {
       // document retargeted to the host element, which `contains` catches.
       this.onFocus = (e) => {
         const target = e.target;
-        if (!(target instanceof Element) || this.root.host.contains(target)) return;
+        if (!(target instanceof Element) || this.ignore.contains(target)) return;
         const box = target.getBoundingClientRect();
         if (box.height) this.moveTo(box.top + box.height / 2);
       };

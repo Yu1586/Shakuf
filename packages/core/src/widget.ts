@@ -5,7 +5,7 @@ import {
   setAnnouncerContainer,
 } from './a11y/announcer.js';
 import { watchFocusCover, type FocusCover } from './a11y/focus-cover.js';
-import { normalizeConfig, readConfig, resolveMount } from './config.js';
+import { normalizeConfig, readConfig, resolveInline, resolveMount } from './config.js';
 import { getFeature, getFeatures, maxLevel } from './features/index.js';
 import { clearHostAttrs, ensureHostStyles, setHostAttr } from './host/host-styles.js';
 import { ReadingGuide } from './host/reading-guide.js';
@@ -56,7 +56,21 @@ export class A11yWidget {
    * the accent properties here, and nowhere else.
    */
   private readonly sk: HTMLElement;
-  private readonly launcher: HTMLButtonElement;
+  /** The corner launcher; null in inline mode. */
+  private readonly launcher: HTMLButtonElement | null;
+  /**
+   * Inline mode (`data-inline` / `inline`): the element the panel renders in,
+   * always open and in the page flow. Null for the normal launcher and card.
+   */
+  private readonly inline: HTMLElement | null;
+  /** Inline mode: the host's `hide()` / `data-hidden`, which hide the inline panel. */
+  private inlineHidden = false;
+  /**
+   * Inline mode only: a separate fixed host for the reading ruler. The panel's
+   * host sits in the page flow, where a transformed or stacking ancestor could
+   * trap a fixed band; the ruler has to stay above the whole viewport.
+   */
+  private readonly rulerHost: HTMLElement | null = null;
   private readonly scaler = new TextScaler();
   private readonly guide: ReadingGuide;
 
@@ -70,7 +84,7 @@ export class A11yWidget {
   /** The whole state before the panel's reset, kept until the next change to any setting (§7.12). */
   private undoState: PrefState | null = null;
   /** The selected tab, remembered for the life of the page, never stored (§7.6). */
-  private readonly view = { tab: 0 };
+  private readonly view = { tab: 0, inline: false };
   /** Where focus was when the panel opened; it goes back there on close. */
   private returnFocus: HTMLElement | null = null;
   private toast: HTMLElement | null = null;
@@ -83,6 +97,8 @@ export class A11yWidget {
     // a `mount()` caller's override them; everything then passes the same URL,
     // colour, selector, position, offset and theme checks (see `normalizeConfig`).
     this.config = normalizeConfig({ ...readConfig(), ...config });
+    this.inline = resolveInline(this.config.inline);
+    this.view.inline = !!this.inline;
 
     // Stored preferences win. `initialPrefs` is a seed for visitors who have
     // none yet, so a host migrating from another tool can carry settings across
@@ -99,7 +115,15 @@ export class A11yWidget {
     const lang = currentLang();
     this.host = el('div', { id: ROOT_ID, dir: dirFor(lang) });
     this.shadow = this.host.attachShadow({ mode: 'open' });
-    this.guide = new ReadingGuide(this.shadow);
+    if (this.inline) {
+      this.rulerHost = el('div', { id: 'shakuf-ruler' });
+      this.pinHostStacking(this.rulerHost, false);
+      const rulerShadow = this.rulerHost.attachShadow({ mode: 'open' });
+      rulerShadow.appendChild(el('style', { text: PANEL_STYLES }));
+      this.guide = new ReadingGuide(rulerShadow, this.host);
+    } else {
+      this.guide = new ReadingGuide(this.shadow);
+    }
 
     const style = document.createElement('style');
     style.textContent = PANEL_STYLES;
@@ -109,18 +133,26 @@ export class A11yWidget {
       class: 'sk',
       dir: dirFor(lang),
       lang,
-      'data-pos': this.config.position,
+      // Inline mode has no placement, so none of the corner, sheet or
+      // short-screen rules (all keyed on data-pos) apply.
+      'data-pos': this.inline ? null : this.config.position,
+      'data-inline': this.inline ? '' : null,
       'data-theme': this.config.theme === 'light' || this.config.theme === 'dark' ? this.config.theme : null,
     });
     this.sk.style.setProperty('--sk-off', `${this.config.offset}px`);
     for (const [name, value] of accentVars(this.config.accent)) this.sk.style.setProperty(name, value);
     this.shadow.appendChild(this.sk);
 
-    this.pinHostStacking();
-    this.launcher = this.buildLauncher();
-    // The host's data-hidden first, then the visitor's hide for this visit (Q10).
-    this.launcher.hidden = this.config.hidden || session((s) => s.getItem(HIDDEN_KEY)) === '1';
-    this.sk.appendChild(this.launcher);
+    this.pinHostStacking(this.host, !!this.inline);
+    if (this.inline) {
+      this.launcher = null;
+      this.inlineHidden = this.config.hidden;
+    } else {
+      this.launcher = this.buildLauncher();
+      // The host's data-hidden first, then the visitor's hide for this visit (Q10).
+      this.launcher.hidden = this.config.hidden || session((s) => s.getItem(HIDDEN_KEY)) === '1';
+      this.sk.appendChild(this.launcher);
+    }
 
     // Non-modal (§7.3): no focus trap. Escape, pressed anywhere in the widget,
     // closes the hide toast, else an open navigation list, else the panel, and
@@ -129,7 +161,11 @@ export class A11yWidget {
       if (e.key !== 'Escape') return;
       if (this.toast) this.closeToast(true);
       else if (this.panelOpen && this.panel) {
-        if (!this.panel.closeList()) this.close();
+        if (!this.panel.closeList()) {
+          // The inline panel cannot close: its Escape stays the page's.
+          if (this.inline) return;
+          this.close();
+        }
       } else return;
       // As in 0.4.2: an Escape the widget handled is consumed, so the host
       // page's own keydown listeners (bubble phase) never see it.
@@ -144,7 +180,8 @@ export class A11yWidget {
     // ahead of `applyAll()` below.
     const target = resolveMount(this.config.mount);
     setAnnouncerContainer(target);
-    target.appendChild(this.host);
+    (this.inline ?? target).appendChild(this.host);
+    if (this.rulerHost) target.appendChild(this.rulerHost);
 
     // Re-apply what this visitor previously chose.
     //
@@ -161,6 +198,9 @@ export class A11yWidget {
     if (this.seeded) savePrefs(this.state);
 
     this.watchDocument();
+
+    // Inline mode: the panel is on the page from the start, without taking focus.
+    if (this.inline) this.openPanel(false);
   }
 
   // ---- Setup ------------------------------------------------------------
@@ -191,10 +231,13 @@ export class A11yWidget {
    * fixed launcher inside it; only transform, filter, perspective, contain and
    * will-change do that.
    */
-  private pinHostStacking(): void {
-    const s = this.host.style;
-    s.position = 'fixed';
-    s.zIndex = String(HOST_Z_INDEX);
+  private pinHostStacking(host: HTMLElement, inFlow: boolean): void {
+    const s = host.style;
+    // Inline mode: the panel's host is part of its container, as tall as it is,
+    // so a container shorter than the panel scrolls the panel inside it.
+    s.position = inFlow ? 'relative' : 'fixed';
+    if (inFlow) s.height = '100%';
+    else s.zIndex = String(HOST_Z_INDEX);
     s.setProperty('display', 'block', 'important');
     s.setProperty('opacity', '1', 'important');
     s.setProperty('visibility', 'visible', 'important');
@@ -270,8 +313,11 @@ export class A11yWidget {
   private relanguage(): void {
     const lang = currentLang();
     this.host.dir = this.sk.dir = dirFor(lang);
-    this.sk.lang = this.launcher.lang = lang;
-    this.launcher.setAttribute('aria-label', this.panelOpen ? t().launcherLabelClose : t().launcherLabel);
+    this.sk.lang = lang;
+    if (this.launcher) {
+      this.launcher.lang = lang;
+      this.launcher.setAttribute('aria-label', this.panelOpen ? t().launcherLabelClose : t().launcherLabel);
+    }
     retagAnnouncer();
 
     // Nothing rendered yet — the next open builds it in the new language.
@@ -417,7 +463,7 @@ export class A11yWidget {
     // the page closes it and the launcher returns. Focus stays where it went.
     panel.root.addEventListener('focusout', (e) => {
       const to = e.relatedTarget;
-      if (innerWidth <= 480 && to instanceof Node && !panel.root.contains(to)) this.closePanel(false);
+      if (!this.inline && innerWidth <= 480 && to instanceof Node && !panel.root.contains(to)) this.closePanel(false);
     });
 
     this.sk.appendChild(panel.root);
@@ -425,7 +471,7 @@ export class A11yWidget {
   }
 
   toggle(): void {
-    if (this.panelOpen) this.close();
+    if (this.panelOpen && !this.inline) this.close();
     else this.open();
   }
 
@@ -433,9 +479,17 @@ export class A11yWidget {
    * Opens the panel. It is non-modal (§7.3): there is no focus trap, and focus
    * moves to the panel title, so a screen reader hears "תפריט נגישות, אזור";
    * the next Tab reaches "סגירה".
+   *
+   * Inline mode: the panel is always open, so this moves focus to its title and
+   * scrolls it into view. It does nothing while the host has hidden the panel.
    */
   open(): void {
-    this.openPanel(true);
+    if (!this.inline) return this.openPanel(true);
+    // Inline: already open. Bring the visitor to it, unless the host hid it.
+    const title = this.panel?.title;
+    if (!title || this.inlineHidden) return;
+    title.focus();
+    title.scrollIntoView?.({ block: 'nearest' });
   }
 
   private openPanel(takeFocus: boolean): void {
@@ -449,14 +503,15 @@ export class A11yWidget {
 
     const panel = this.ensurePanel();
     panel.sync();
-    this.fit();
-    panel.root.hidden = false;
+    panel.root.hidden = this.inlineHidden;
     this.panelOpen = true;
+    if (takeFocus) panel.title.focus();
+    // Layouts and focus-cover are for the floating card only.
+    if (!this.launcher) return;
 
+    this.fit();
     this.launcher.setAttribute('aria-expanded', 'true');
     this.launcher.setAttribute('aria-label', t().launcherLabelClose);
-
-    if (takeFocus) panel.title.focus();
     this.cover = watchFocusCover(this.sk, this.host, panel.root);
     addEventListener('resize', this.onResize, { passive: true });
   }
@@ -468,7 +523,8 @@ export class A11yWidget {
    * place, and if the element is gone, focus is not moved at all.
    */
   close(): void {
-    this.closePanel(true);
+    // Inline mode: the panel stays on the page; close() is a no-op.
+    if (!this.inline) this.closePanel(true);
   }
 
   private closePanel(restore: boolean): void {
@@ -484,15 +540,15 @@ export class A11yWidget {
     this.cover = null;
     removeEventListener('resize', this.onResize);
 
-    this.launcher.setAttribute('aria-expanded', 'false');
-    this.launcher.setAttribute('aria-label', t().launcherLabel);
+    this.launcher?.setAttribute('aria-expanded', 'false');
+    this.launcher?.setAttribute('aria-label', t().launcherLabel);
 
     if (!restore || !focusIsOurs || !target?.isConnected) return;
     target.focus();
     // If that did not land (a non-focusable target), hand focus to the launcher
     // rather than leave the visitor at the top of the document. Checked in the
     // document too: shadow.activeElement is null when focus is on the host page.
-    if (this.shadow.activeElement !== target && document.activeElement !== target) this.launcher.focus();
+    if (this.shadow.activeElement !== target && document.activeElement !== target) this.launcher?.focus();
   }
 
   // ---- Hide for this visit (§7.13) --------------------------------------
@@ -504,9 +560,11 @@ export class A11yWidget {
    * its undo, on Escape, or on a press anywhere outside the widget.
    */
   private hideForVisit(): void {
+    const launcher = this.launcher;
+    if (!launcher) return; // inline mode has no such button
     const back = this.returnFocus;
     this.closePanel(false);
-    this.launcher.hidden = true;
+    launcher.hidden = true;
     session((s) => s.setItem(HIDDEN_KEY, '1'));
 
     this.closeToast(false);
@@ -515,7 +573,7 @@ export class A11yWidget {
     undo.addEventListener('click', () => {
       this.show();
       announce(t().shownAgain);
-      this.launcher.focus();
+      launcher.focus();
     });
     this.toast = el('div', { class: 'sk-toast' }, [el('p', { text: t().hiddenToast }), undo]);
     this.sk.appendChild(this.toast);
@@ -552,8 +610,14 @@ export class A11yWidget {
    * Hides the launcher without unmounting, keeping every applied preference.
    * Not persisted: the host owns this preference. The host's last call wins:
    * `hide()` hides, `show()` shows and clears the visitor's hide for this visit.
+   * In inline mode they hide and show the inline panel itself.
    */
   hide(): void {
+    if (!this.launcher) {
+      this.inlineHidden = true;
+      if (this.panel) this.panel.root.hidden = true;
+      return;
+    }
     if (this.launcher.hidden) return;
     // An open panel with no launcher to return focus to would be an orphan.
     this.close();
@@ -561,13 +625,18 @@ export class A11yWidget {
   }
 
   show(): void {
+    if (!this.launcher) {
+      this.inlineHidden = false;
+      if (this.panel) this.panel.root.hidden = false;
+      return;
+    }
     this.launcher.hidden = false;
     session((s) => s.removeItem(HIDDEN_KEY));
     this.closeToast(false);
   }
 
   get hidden(): boolean {
-    return this.launcher.hidden;
+    return this.launcher ? this.launcher.hidden : this.inlineHidden;
   }
 
   /** Clears every preference and undoes everything applied to the page. Cannot be undone. */
@@ -632,6 +701,7 @@ export class A11yWidget {
     clearJumpTargets();
     destroyAnnouncer();
     this.host.remove();
+    this.rulerHost?.remove();
     document.getElementById('shakuf-host-styles')?.remove();
 
     // `destroy()` is public alongside `mount()`, so clear the singleton here
