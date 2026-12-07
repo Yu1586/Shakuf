@@ -221,16 +221,17 @@ strong, b { font-weight: var(--w-semibold); }
    widget inside a same-origin iframe. The sample is someone else's everyday site (a neighbourhood pharmacy), in its own
    system font and colours, never site UI. Inside the frame it is the whole page, so the real widget's text size and
    contrast act on it exactly as on any installer's site. */
-.demo-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-block-end: var(--s-5); }
+.demo-cap { max-inline-size: 840px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-block-end: var(--s-5); }
 .demo .stage-cap { margin: 0; }
 .demo-tag { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--bg); }
 .demo-toggle { background: var(--bg); }
 .demo-toggle:hover { background: var(--accent-soft-2); }
 .demo-toggle .i-play, .demo[data-state="playing"] .demo-toggle .i-stop { display: block; }
 .demo-toggle .i-stop, .demo[data-state="playing"] .demo-toggle .i-play { display: none; }
-.demo-frame { position: relative; block-size: 560px; border-radius: var(--r-4); overflow: hidden; background: #FFFFFF; box-shadow: var(--e-card); }
-.demo-iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
-@media (max-width: 820px) { .demo-frame { block-size: 600px; } }
+/* The frame renders the sample at full size and shows it at 75%, so the demo reads as a preview, not a second page. */
+.demo-frame { position: relative; max-inline-size: 840px; margin-inline: auto; block-size: 420px; border-radius: var(--r-4); overflow: hidden; background: #FFFFFF; box-shadow: var(--e-card); }
+.demo-iframe { position: absolute; top: 0; left: 0; display: block; inline-size: calc(100% / 0.75); block-size: calc(100% / 0.75); border: 0; transform: scale(0.75); transform-origin: 0 0; }
+@media (max-width: 820px) { .demo-frame { block-size: 480px; } }
 
 /* inside the frame */
 html.demo-doc, html.demo-doc body { background: #FFFFFF; }
