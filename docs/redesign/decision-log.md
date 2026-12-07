@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Fonts: Playpen Sans Hebrew and Secular One
+
+- **Decided by:** Yuval, from a sheet of 15 Hebrew fonts: "7 and 8" (Playpen Sans Hebrew, Secular One). None of the three earlier pairings (Fredoka; Suez One + Assistant; Bellefair + Noto Sans Hebrew) was liked, nor their wording or overall feel; the simpler structure was not rejected.
+- **Next:** the simplified homepage in combinations of the two fonts, plus short samples of the opening in different tones, for Yuval to pick. Body-text readability of Playpen is checked, since this is an accessibility product.
+
 ## 2026-12-07 · Site feedback: too complex; language and fonts not great
 
 - **Said by:** Yuval, after the density pass: "it's a bit too much, too complex, the language and fonts are also not so great."
