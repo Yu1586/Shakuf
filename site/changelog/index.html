@@ -19,20 +19,31 @@
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/changelog/">
 <meta property="og:title" content="יומן גרסאות · שקוף">
 <meta property="og:description" content="יומן הגרסאות של תוסף הנגישות שקוף: מה נוסף, מה תוקן ומה השתנה בכל גרסה.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://shakuf.yuvalrahamim.com/changelog/#webpage",
+  "name": "יומן גרסאות",
+  "url": "https://shakuf.yuvalrahamim.com/changelog/",
+  "inLanguage": "he",
+  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" }
+}
+</script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f5f7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקר בוחר איך האתר נראה. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9d82b772">
+<link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=a41f161a">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -40,60 +51,45 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <!-- HEADER:START — generated from site/_partials/header.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M16 16 L16 2 A14 14 0 0 1 28.1 23 Z" fill="#1e4fd8"/>
-        <path d="M16 16 L28.1 23 A14 14 0 0 1 3.9 23 Z" fill="currentColor"/>
-        <path d="M16 16 L3.9 23 A14 14 0 0 1 16 2 Z" fill="#dfe7ff"/>
-      </svg>
-      <b>שקוף</b>
-    </a>
-    <input type="checkbox" id="nav-open" class="nav-state">
-    <label for="nav-open" class="nav-toggle">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-      תפריט
-    </label>
-    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
+    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
-        <li><a href="/">ראשי</a></li>
         <li><a href="/setup/">מדריך התקנה</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/changelog/" aria-current="page">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
-      <label class="btn btn-sm btn-line motion-toggle" id="motion-toggle">
-        <input type="checkbox" id="motion-pause">
-        עצירת תנועה
-      </label>
     </nav>
-    <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
+    <div class="head-end">
+      <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
+      <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
+    </div>
   </div>
 </header>
 <!-- HEADER:END -->
 
-<main id="main" class="prose">
+<main id="main">
 
-  <section class="page-head">
-    <div class="wrap-text">
-      <h1>יומן גרסאות</h1>
-      <p class="lead">
-        כל גרסה שפורסמה ומה באמת השתנה בה. שינויים שוברים מסומנים במפורש.
-      </p>
-      <p class="dim" style="font-size:14px">
-        מתפרסם ב-npm בשם
-        <a href="https://www.npmjs.com/package/@shakuf-widget/widget">@shakuf-widget/widget</a>.
-        התקנה עם מספר גרסה מפורש נועצת אותה; בלי מספר מקבלים את האחרונה.
-      </p>
+<div class="page-head"><div class="wrap">
+  <div class="cells c-7-5">
+    <div>
+      <h1 class="display">יומן גרסאות</h1>
+      <p class="lead">כל גרסה שפורסמה ומה השתנה בה. שינויים שוברים מסומנים במפורש.</p>
     </div>
-  </section>
+    <div>
+      <p class="faint">מתפרסם ב-npm בשם <a href="https://www.npmjs.com/package/@shakuf-widget/widget"><span class="ltr">@shakuf-widget/widget</span><span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>. התקנה עם מספר גרסה מפורש נועצת אותה; בלי מספר מקבלים את האחרונה.</p>
+      <nav class="toc" aria-label="גרסאות"><ul><li><a href="#v-0-4-2"><span class="ltr">0.4.2</span></a></li><li><a href="#v-0-4-1"><span class="ltr">0.4.1</span></a></li><li><a href="#v-0-4-0"><span class="ltr">0.4.0</span></a></li><li><a href="#v-0-3-1"><span class="ltr">0.3.1</span></a></li><li><a href="#v-0-3-0"><span class="ltr">0.3.0</span></a></li><li><a href="#v-0-2-1"><span class="ltr">0.2.1</span></a></li><li><a href="#v-0-2-0"><span class="ltr">0.2.0</span></a></li><li><a href="#v-0-1-1"><span class="ltr">0.1.1</span></a></li><li><a href="#v-0-1-0"><span class="ltr">0.1.0</span></a></li></ul></nav>
+    </div>
+  </div>
+</div></div>
 
-  <!-- ================= 0.4.2 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.4.2 <span class="dim" style="font-weight:400;font-size:.6em">· 4 בדצמבר 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-4-2"><div class="wrap"><div class="doc">
+      <h2 id="v-0-4-2"><span class="ltr">0.4.2</span></h2>
+      <p class="faint">4 בדצמבר 2026</p>
       <p>
         שלושה תיקונים מסבב הביקורת של אוקטובר, וטבעת מיקוד ברורה יותר על
         הכפתור הצף. אין שינוי בהתקנה ובהעדפות שנשמרו.
@@ -129,14 +125,11 @@
         <li>בדיקת הזמינות של <code>localStorage</code> רצה פעם אחת בטעינת העמוד, לא בכל קריאה וכתיבה של העדפות.</li>
         <li>לתוסף יש עכשיו בדיקות אוטומטיות (Vitest ו-jsdom), ו-<code>npm test</code> מריץ בנייה, בדיקות ושער גודל. בין השאר נבדק שאיפוס מחזיר את העמוד בדיוק למצבו הקודם, שהתוסף לא כותב ARIA לאתר, ושאין בקשות רשת.</li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.4.1 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.4.1 <span class="dim" style="font-weight:400;font-size:.6em">· 19 באוקטובר 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-4-1"><div class="wrap"><div class="doc">
+      <h2 id="v-0-4-1"><span class="ltr">0.4.1</span></h2>
+      <p class="faint">19 באוקטובר 2026</p>
       <p>
         תיקון לבאג ויזואלי אחד שנשלח ב-0.4.0, ושיפורים בחלונית שעלו מבדיקה
         ידנית באוקטובר: ניגודיות כארבעה כפתורים במקום סרגל, הכרזות מדויקות
@@ -148,7 +141,7 @@
       <ul>
         <li>
           <strong>החץ בשלושת כפתורי הניווט בחלונית צויר בגודל 184 פיקסלים, והכפתורים נמתחו לגובה של כ-205.</strong>
-          החץ שבקצה כל כפתור, ״רשימת כותרות״, ״רשימת אזורים״ ו״רשימת קישורים״,
+          החץ שבקצה כל כפתור, ”רשימת כותרות”, ”רשימת אזורים” ו”רשימת קישורים”,
           הוא SVG בלי גודל מוצהר, וגיליון הסגנון קבע גודל רק לאייקונים של
           הכפתור הצף ושל כפתור הסגירה. הדפדפן צייר אותו לכן בגודל ברירת המחדל
           של SVG, והכפתור נמתח סביבו. החץ הוא עכשיו 18 פיקסלים וכל כפתור חזר
@@ -159,19 +152,19 @@
       <h3>שונה</h3>
       <ul>
         <li>
-          <strong>ניגודיות היא ארבעה כפתורים, לא סרגל.</strong> ״רגיל״,
-          ״ניגודיות גבוהה״, ״צבעים הפוכים״ ו״גווני אפור״ אינם רמות של דבר אחד,
-          ולחיצה על ״+״ כדי להגיע מגבוהה לאפור החילה צבעים הפוכים על העמוד
+          <strong>ניגודיות היא ארבעה כפתורים, לא סרגל.</strong> ”רגיל”,
+          ”ניגודיות גבוהה”, ”צבעים הפוכים” ו”גווני אפור” אינם רמות של דבר אחד,
+          ולחיצה על ”+” כדי להגיע מגבוהה לאפור החילה צבעים הפוכים על העמוד
           בדרך. כל מצב הוא עכשיו כפתור משלו עם <code>aria-pressed</code>,
-          באותו עיצוב של המתגים, ולחיצה חוזרת על המצב הפעיל מחזירה ל״רגיל״.
-          ההעדפה שנשמרה בדפדפן נשארת באותה צורה, ולכן מבקר שבחר ניגודיות
-          גבוהה ב-0.4.0 מקבל אותה גם עכשיו.
+          באותו עיצוב של המתגים, ולחיצה חוזרת על המצב הפעיל מחזירה ל”רגיל”.
+          ההעדפה שנשמרה בדפדפן נשארת באותה צורה, ולכן מבקרים שבחרו ניגודיות
+          גבוהה ב-0.4.0 מקבלים אותה גם עכשיו.
         </li>
         <li>
-          <strong>מחווני הרמה אומרים איפה הם.</strong> כפתורי ״−״ ו-״+״ של
+          <strong>מחווני הרמה אומרים איפה הם.</strong> כפתורי ”−” ו-”+” של
           גודל טקסט ושל המרווחים מתארים עכשיו את הערך הנוכחי דרך
           <code>aria-describedby</code>, וההכרזה אחרי כל לחיצה כוללת את
-          המיקום, למשל ״גודל טקסט — גדול, 2 מתוך 4״. קודם קורא מסך שמע את שם
+          המיקום, למשל ”גודל טקסט — גדול, 2 מתוך 4”. קודם קורא מסך שמע את שם
           הרמה בלבד, בלי לדעת כמה נשאר.
         </li>
         <li>
@@ -200,16 +193,13 @@
           מושפעות.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.4.0 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.4.0 <span class="dim" style="font-weight:400;font-size:.6em">· 13 באוקטובר 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-4-0"><div class="wrap"><div class="doc">
+      <h2 id="v-0-4-0"><span class="ltr">0.4.0</span></h2>
+      <p class="faint">13 באוקטובר 2026</p>
       <p>
-        הבקר ״עצירת אנימציות״ הסיר אנימציות במקום לעצור אותן, ובתבנית נפוצה זה
+        הבקר ”עצירת אנימציות” הסיר אנימציות במקום לעצור אותן, ובתבנית נפוצה זה
         אומר שהמבקר איבד את התוכן במקום לראות אותו עומד במקום. אם אתם מסתמכים על
         הבקר הזה, שדרגו. הגרסה מתקנת גם ליקויי נגישות בחלונית של התוסף עצמו,
         שנמצאו בביקורת באוקטובר, וקריסה של import במסלול ה-npm. כל השאר תוספות.
@@ -218,7 +208,7 @@
       <h3>תוקן</h3>
       <ul>
         <li>
-          <strong>״עצירת אנימציות״ הייתה עלולה להעלים תוכן.</strong> הכלל הצהיר
+          <strong>”עצירת אנימציות” הייתה עלולה להעלים תוכן.</strong> הכלל הצהיר
           <code>animation: none</code>, שמסיר אנימציה במקום להשהות אותה. כל רכיב
           שמצבו הנראה נוצר על ידי אנימציה חזר לכן למצב הבסיס שלו, ובכל משפחת
           ה-reveal-on-scroll, <code>.reveal { opacity: 0; animation: fadein 1s
@@ -266,17 +256,17 @@
         <li>
           <strong>חלוניות באנגלית הציגו כותרות קבוצה בעברית.</strong> חמש
           כותרות הקבוצות חושבו פעם אחת בטעינת המודול, לפני שהשפה נקבעה, ולכן
-          כל התקנה אנגלית הקריאה ״טקסט״, ״צבע וניגודיות״ והשאר בקול אנגלי.
+          כל התקנה אנגלית הקריאה ”טקסט”, ”צבע וניגודיות” והשאר בקול אנגלי.
           החלפת שפה בזמן ריצה לא יכלה לתקן זאת. הן נקבעות עכשיו בזמן הרינדור.
         </li>
         <li>
-          <strong>״הסתרת תמונות״ הסירה טקסט חלופי מקוראי מסך.</strong> היא
+          <strong>”הסתרת תמונות” הסירה טקסט חלופי מקוראי מסך.</strong> היא
           השתמשה ב-<code>visibility: hidden</code>, שמוציא רכיב מעץ הנגישות:
           טקסט חלופי אינפורמטיבי נעלם וקישורים שכולם תמונה איבדו את שמם. עכשיו
           היא משתמשת ב-<code>opacity: 0</code>, שמסתיר את הפיקסלים ושומר על
           הפריסה ועל העץ. וידאו כבר לא מוסתר על ידי הבקר הזה, כי וידאו בלתי
           נראה היה משאיר את הפקדים שלו ניתנים למיקוד; עצירת תנועה היא התפקיד של
-          ״עצירת אנימציות״.
+          ”עצירת אנימציות”.
         </li>
         <li>
           <strong>החלונית הייתה עלולה לגלוש מחוץ למסכים נמוכים.</strong> הגובה
@@ -298,7 +288,7 @@
           המיקוד חזר לבקר הזה ואז הוזז שוב אל הכפתור הצף. עכשיו הוא נשאר במקומו.
         </li>
         <li>
-          <strong>״עצירת אנימציות״ פספסה גלילה חלקה שהוגדרה על
+          <strong>”עצירת אנימציות” פספסה גלילה חלקה שהוגדרה על
           <code>html</code>.</strong> הכלל תאם רק רכיבים בתוך <code>body</code>,
           ו-<code>html</code> הוא המקום הנפוץ ביותר שבו מגדירים
           <code>scroll-behavior: smooth</code>.
@@ -306,7 +296,7 @@
         <li>
           <strong>שתי טבעות מיקוד של העמוד המארח הוסתרו.</strong> ניגודיות
           גבוהה הסירה כל <code>box-shadow</code>, שזו הדרך שבה רוב מערכות העיצוב
-          מציירות מיקוד, ו״הדגשת קישורים״ נתנה לכל קישור את אותו קו מתאר, כך
+          מציירות מיקוד, ו”הדגשת קישורים” נתנה לכל קישור את אותו קו מתאר, כך
           שהקישור הממוקד נראה כמו שכניו. ניגודיות גבוהה מוסיפה עכשיו קו מיקוד
           צהוב ב-16.6:1, וקישור ממוקד מקבל טבעת כבדה יותר באופן נראה.
         </li>
@@ -320,7 +310,7 @@
       <h3>שונה</h3>
       <ul>
         <li>
-          <strong>הודעת ״הפרטים חסרים״ בחלונית מנוסחת בזהירות רבה יותר.</strong>
+          <strong>הודעת ”הפרטים חסרים” בחלונית מנוסחת בזהירות רבה יותר.</strong>
           היא קבעה שהדין הישראלי מחייב כל אתר לפרסם הצהרת נגישות ולמנות רכז.
           חובת הרכז בפרט תלויה בבעל האתר, ולכן ההודעה אומרת עכשיו שהדין מחייב
           אתרים רבים בשניהם. אותו שינוי נעשה ב-README, במדריך ההתקנה ובהבהרה.
@@ -339,7 +329,7 @@
           ציבורי ויציב.</strong> עמוד לא יכול לגרום
           ל-<code>prefers-reduced-motion: reduce</code> להתקיים מתוך סקריפט, ולכן
           כל בלוק <code>@media (prefers-reduced-motion: reduce)</code> שאתר כתב
-          נשאר רדום כשמבקר משתמש בבקר שלנו במקום בהגדרת מערכת ההפעלה. ככל
+          נשאר רדום כשמבקרים משתמשים בבקר של שקוף במקום בהגדרת מערכת ההפעלה. ככל
           שעבודת ה-reduced-motion של האתר טובה יותר, כך זה היה גרוע יותר.
           <br>
           מקרה אמיתי: marquee של לוגואים של לקוחות הוא מסילה של 7500px עם חמישה
@@ -348,20 +338,20 @@
           את המסכה. כשהוא עומד במקום בלי כל השאר, הוא נראה כמו קרוסלה תקועה,
           בדיוק מה שה-media query הזה קיים כדי למנוע.
           <br>
-          חזרה על מצב השקט תחת המאפיין שלנו מספיקה כדי לתקן: הכלל שלנו נוגע רק
+          חזרה על מצב השקט תחת המאפיין של שקוף מספיקה כדי לתקן: הכלל של שקוף נוגע רק
           ב-<code>animation-*</code>, ב-<code>transition-*</code>
           וב-<code>scroll-behavior</code>, ולכן הצהרות הפריסה של האתר יושבות לצד
-          שלנו ללא פגע. יש מתכון להעתקה
+          אלה של שקוף ללא פגע. יש מתכון להעתקה
           ב<a href="/setup/#motion-css">מדריך ההתקנה</a>.
         </li>
         <li>
           <strong><code>data-motion-exclude</code></strong>, סלקטור CSS לרכיבים
-          ש״עצירת אנימציות״ חייבת להשאיר בשקט, <strong>כולל הצאצאים
+          ש”עצירת אנימציות” חייבת להשאיר בשקט, <strong>כולל הצאצאים
           שלהם</strong>. מסילת marquee והילדים שלה הם יחידה אחת, והחרגה שנעצרת
           ברכיב עצמו הייתה מפספסת את העניין.
           <br>
           זה מיועד למקרה הצר יותר שהמתכון שלמעלה לא מכסה: מצב שקט שצריך לשלוט
-          באנימציה בעצמו, למשל להאט אותה במקום לעצור. ההצהרות שלנו הן
+          באנימציה בעצמו, למשל להאט אותה במקום לעצור. ההצהרות של שקוף הן
           <code>!important</code>, ואי-התאמה מלכתחילה היא הדבר היחיד שדורס אותן
           באופן אמין. רוב האתרים לא צריכים את זה.
           <br>
@@ -425,14 +415,11 @@
           ל-15.02 KB ב-gzip.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.3.1 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.3.1 <span class="dim" style="font-weight:400;font-size:.6em">· 14 באוגוסט 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-3-1"><div class="wrap"><div class="doc">
+      <h2 id="v-0-3-1"><span class="ltr">0.3.1</span></h2>
+      <p class="faint">14 באוגוסט 2026</p>
       <p>
         תיקון אחד, והוא משפיע על הרבה יותר התקנות מהדיווח שמצא אותו. אם האתר
         שלכם כולל CSS reset, ורובם כוללים, שדרגו.
@@ -450,17 +437,17 @@
           הסלקטור החלש ביותר שקיים, מחק את שניהם. הכפתור הצף צויר אז לפי סדר
           ה-DOM ונעלם מאחורי כל דבר עם <code>z-index</code>.
           <br>
-          זה דווח כ״ה-bundle לא מגדיר z-index״. הוא תמיד הגדיר, במקום היחיד
+          זה דווח כ”ה-bundle לא מגדיר z-index”. הוא תמיד הגדיר, במקום היחיד
           שגיליון סגנון מוחק בחינם.
           <br>
           הגרסה הגרועה ביותר של זה היא שכבה חוסמת: מבקר שתקוע מאחורי מסך עדכון
-          כפוי או מסך ״אין חיבור״ הוא בדיוק מי שעשוי להזדקק לעצירת אנימציות או
+          כפוי או מסך ”אין חיבור” הוא בדיוק מי שעשוי להזדקק לעצירת אנימציות או
           לניגודיות גבוהה, וזה בדיוק הרגע שבו הכפתור נעלם. שוחזר עם
           <code>elementFromPoint</code> מול שכבה אטומה ב-<code>z-index: 10000</code>,
           ואומת שתוקן.
           <br>
           שני המאפיינים נכתבים עכשיו inline על רכיב המארח, שכללי מארח רגילים לא
-          יכולים לדרוס. בכוונה לא <code>!important</code>: אתר שמתכוון למקם אותנו
+          יכולים לדרוס. בכוונה לא <code>!important</code>: אתר שמתכוון למקם את התוסף
           מחדש עדיין יכול לנצח עם <code>!important</code> משלו, כך שמעקפים קיימים
           ממשיכים לעבוד.
         </li>
@@ -477,14 +464,11 @@
           הוא בטוח ולא עושה את זה.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.3.0 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.3.0 <span class="dim" style="font-weight:400;font-size:.6em">· 14 באוגוסט 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-3-0"><div class="wrap"><div class="doc">
+      <h2 id="v-0-3-0"><span class="ltr">0.3.0</span></h2>
+      <p class="faint">14 באוגוסט 2026</p>
       <p>
         שתי תוספות לאתרים שמאמצים את התוסף, שתיהן התבקשו על ידי אינטגרציה. שום
         דבר לא נשבר: כל אפשרות קיימת שומרת על משמעותה.
@@ -514,9 +498,9 @@
           בשבילה. זה גם מאפשר לאתר לשחזר הגדרות מפרופיל משלו, כך שהעדפה לא
           נשארת תקועה במכשיר אחד.
           <br>
-          בחרנו לחשוף את זה במקום לתעד את מפתח ה-<code>localStorage</code> כחוזה
+          ההחלטה הייתה לחשוף את זה במקום לתעד את מפתח ה-<code>localStorage</code> כחוזה
           נתמך. הקפאת פורמט אחסון פנימי כדי לשרת הגירה חד-פעמית פירושה שכל שינוי
-          מאוחר שובר צרכן שאיננו רואים.
+          מאוחר שובר צרכנים שאי אפשר לראות.
         </li>
       </ul>
 
@@ -525,9 +509,9 @@
         <li>
           התוסף עדיין לא משדר דבר ועדיין אין לו שרת. אם אתם שומרים את הפלט של
           <code>getPrefs()</code> בפרופיל משתמש, זו החלטה שלכם תחת מדיניות
-          הפרטיות שלכם, וכדאי לקבל אותה בכוונה, כי ערכים כמו ״ניגודיות גבוהה״
-          או ״גופן ידידותי לדיסלקציה״ עשויים להיקרא כהסקה על מוגבלות. זו הסיבה
-          שאנחנו לא נוגעים בהם.
+          הפרטיות שלכם, וכדאי לקבל אותה בכוונה, כי ערכים כמו ”ניגודיות גבוהה”
+          או ”גופן ידידותי לדיסלקציה” עשויים להיקרא כהסקה על מוגבלות. זו הסיבה
+          שהתוסף לא נוגע בהם.
         </li>
       </ul>
 
@@ -540,14 +524,11 @@
           וזה מה שפינה מקום לשני הפיצ׳רים שלמעלה.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.2.1 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.2.1 <span class="dim" style="font-weight:400;font-size:.6em">· לא שוחררה</span></h2>
-
+<section class="row" aria-labelledby="v-0-2-1"><div class="wrap"><div class="doc">
+      <h2 id="v-0-2-1"><span class="ltr">0.2.1</span></h2>
+      <p class="faint">לא שוחררה</p>
       <div class="callout">
         <strong>הגרסה הזו מעולם לא פורסמה ב-npm.</strong> התקנה של
         <code>@shakuf-widget/widget@0.2.1</code> תיכשל. שלושת התיקונים שלמטה
@@ -590,14 +571,11 @@
           ואזור ההכרזות כבר עשו, ועוקב אחרי שינוי שפה בזמן ריצה.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.2.0 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.2.0 <span class="dim" style="font-weight:400;font-size:.6em">· 13 באוגוסט 2026</span></h2>
-
+<section class="row" aria-labelledby="v-0-2-0"><div class="wrap"><div class="doc">
+      <h2 id="v-0-2-0"><span class="ltr">0.2.0</span></h2>
+      <p class="faint">13 באוגוסט 2026</p>
       <h3>נוסף</h3>
       <ul>
         <li>
@@ -671,13 +649,11 @@
           script אחד בלי שפה בכתובת.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.1.1 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.1.1 <span class="dim" style="font-weight:400;font-size:.6em">· 12 באוגוסט 2026</span></h2>
+<section class="row" aria-labelledby="v-0-1-1"><div class="wrap"><div class="doc">
+      <h2 id="v-0-1-1"><span class="ltr">0.1.1</span></h2>
+      <p class="faint">12 באוגוסט 2026</p>
       <p class="dim">תיעוד בלבד. ה-bundle זהה ל-0.1.0.</p>
       <ul>
         <li>
@@ -693,13 +669,11 @@
           404 לכל מי שקרא את העותק שפורסם.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
-  <!-- ================= 0.1.0 ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>0.1.0 <span class="dim" style="font-weight:400;font-size:.6em">· 12 באוגוסט 2026</span></h2>
+<section class="row" aria-labelledby="v-0-1-0"><div class="wrap"><div class="doc">
+      <h2 id="v-0-1-0"><span class="ltr">0.1.0</span></h2>
+      <p class="faint">12 באוגוסט 2026</p>
       <p class="dim">גרסה ראשונה. עברית בלבד.</p>
       <ul>
         <li>
@@ -721,35 +695,25 @@
           על ידו.
         </li>
       </ul>
-    </div>
-  </section>
+</div></div></section>
 
 </main>
 
 <!-- FOOTER:START — generated from site/_partials/footer.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<footer class="site-footer">
-  <div class="wrap">
-    <nav aria-label="קישורי האתר">
-      <ul class="foot-links">
-        <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/disclaimer/">הבהרה</a></li>
-        <li><a href="/terms/">תנאי שימוש</a></li>
-        <li><a href="/accessibility/">הצהרת נגישות</a></li>
-        <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a class="ext" href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-      </ul>
-    </nav>
-    <p>
-      שקוף מתאים את התצוגה בלבד ואינו מבטיח עמידה בת״י 5568. הנגשה מלאה מחייבת
-      תיקונים באתר עצמו, פרסום הצהרת נגישות, מינוי רכז נגישות ובדיקה של מורשה
-      נגישות. האחריות לעמידה בדין חלה על בעל האתר בלבד.
-    </p>
+<footer class="foot">
+  <div class="wrap cells c-foot">
+    <div>
+      <a class="brand" href="/"><svg aria-hidden="true" width="71" height="32" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+      <p class="about">תוסף נגישות חינמי בקוד פתוח. משנה את התצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר עצמו.</p>
+    </div>
+    <nav aria-labelledby="f-install"><h2 id="f-install">התקנה</h2><ul><li><a href="/setup/">מדריך התקנה</a></li><li><a href="/setup/reference/">כל ההגדרות</a></li><li><a href="/changelog/">יומן גרסאות</a></li></ul></nav>
+    <nav aria-labelledby="f-explain"><h2 id="f-explain">הסברים</h2><ul><li><a href="/law/">האם תוסף מספיק?</a></li><li><a href="/disclaimer/">הבהרה</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></nav>
+    <nav aria-labelledby="f-more"><h2 id="f-more">עוד</h2><ul><li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="/terms/">תנאי שימוש</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></nav>
   </div>
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=f9478d54" defer></script>
-<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#1e4fd8" defer></script>
+<script src="/app.js?v=5c9c11ee" defer></script>
+<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>

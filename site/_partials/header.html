@@ -1,52 +1,34 @@
 <!--
-  The header of every page.
+  The header of every Hebrew page. Injected between HEADER:START/END by
+  scripts/build-site-partials.mjs, which also adds aria-current="page" to the
+  nav link that points at the page being built.
 
-  Injected between HEADER:START/END by scripts/build-site-partials.mjs, which
-  also adds aria-current="page" to whichever nav link points at the page being
-  built, so the partial itself never carries one. There is a home link in the
-  list, not only the brand, so every page has a highlighted item.
+  Source order is the order on screen and the order Tab follows: wordmark,
+  the phone-menu toggle (shown at 960 px and below, beside the wordmark), the
+  nav, then the pause control and the install link at the far end.
 
-  Source order is brand, menu toggle, nav, install: the order Tab follows.
-  It matches what is on screen at both widths (the toggle is hidden on wide
-  screens; on phones the nav opens below the bar). The install button used to
-  come second in the source while sitting last on screen.
-
-  The menu toggle and the motion pause are both native checkboxes read by CSS,
-  so the header works with JavaScript off. With JavaScript, app.js swaps the
-  toggle's label for a real <button aria-expanded aria-controls>, because a
-  screen reader announces the checkbox as "Menu, checkbox" with no expanded
-  state. On phones the nav list is hidden until #nav-open is checked; on wider
-  screens the toggle is hidden and the list is always visible. The motion pause only shows on pages whose <body>
-  carries class="has-motion", because it only has loops to pause there.
+  Works with JavaScript off: the phone menu is a native checkbox read by CSS.
+  app.js swaps its label for a real <button aria-expanded aria-controls>,
+  closes the menu on Escape and when focus leaves it, and unhides the pause
+  control, which sets html[data-motion="paused"] (one of the three motion stop
+  paths, H10). The pause stays outside the phone menu at every width.
 -->
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M16 16 L16 2 A14 14 0 0 1 28.1 23 Z" fill="#1e4fd8"/>
-        <path d="M16 16 L28.1 23 A14 14 0 0 1 3.9 23 Z" fill="currentColor"/>
-        <path d="M16 16 L3.9 23 A14 14 0 0 1 16 2 Z" fill="#dfe7ff"/>
-      </svg>
-      <b>שקוף</b>
-    </a>
-    <input type="checkbox" id="nav-open" class="nav-state">
-    <label for="nav-open" class="nav-toggle">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-      תפריט
-    </label>
-    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
+    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
-        <li><a href="/">ראשי</a></li>
         <li><a href="/setup/">מדריך התקנה</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
-      <label class="btn btn-sm btn-line motion-toggle" id="motion-toggle">
-        <input type="checkbox" id="motion-pause">
-        עצירת תנועה
-      </label>
     </nav>
-    <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
+    <div class="head-end">
+      <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
+      <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
+    </div>
   </div>
 </header>

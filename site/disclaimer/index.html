@@ -8,35 +8,54 @@
   drift between the version a visitor reads and the version bundled with the
   code is worse than having only one. The package copy is canonical; this page
   exists because raw markdown on a CDN is an unreadable landing for a document
-  PLAN.md §2.4 treats as layer 3 of the disclaimer strategy — and because this
+  PLAN.md §2.4 treats as layer 3 of the disclaimer strategy, and because this
   copy can be corrected by a deploy rather than a version bump.
+
+  2026-12-07 redesign port: the requirements table (and its "five of six"
+  line, its WCAG 2.1 reference and the "display adjustment: yes" row) was
+  replaced by the sourced Commission facts (LAW_FACTS), and the accessiBe
+  paragraph was cut back to what the FTC release of 22.04.2025 states.
+  DISCLAIMER.md has not been updated yet: bring it in line before the next
+  package release.
 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הבהרה · שקוף</title>
-<meta name="description" content="מה שקוף עושה ומה הוא לא עושה. הכלי אינו הופך אתר לנגיש ואינו מבטיח עמידה בת״י 5568. פירוט מלא של הדרישות שהאחריות עליהן חלה על בעל האתר.">
+<meta name="description" content="מה שקוף עושה ומה הוא לא עושה. הכלי אינו הופך אתר לנגיש ואינו מבטיח עמידה בת״י 5568, והתקנתו לא מעבירה לאיש את האחריות של בעלי האתר.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/disclaimer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/disclaimer/">
 <meta property="og:title" content="הבהרה · שקוף">
-<meta property="og:description" content="מה שקוף עושה ומה הוא לא עושה. הכלי אינו הופך אתר לנגיש ואינו מבטיח עמידה בת״י 5568. פירוט מלא של הדרישות שהאחריות עליהן חלה על בעל האתר.">
+<meta property="og:description" content="מה שקוף עושה ומה הוא לא עושה. הכלי אינו הופך אתר לנגיש ואינו מבטיח עמידה בת״י 5568, והתקנתו לא מעבירה לאיש את האחריות של בעלי האתר.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://shakuf.yuvalrahamim.com/disclaimer/#webpage",
+  "name": "הבהרה: מה הכלי הזה עושה ומה הוא לא עושה",
+  "url": "https://shakuf.yuvalrahamim.com/disclaimer/",
+  "inLanguage": "he",
+  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" },
+  "dateModified": "2026-12-07"
+}
+</script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f5f7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקר בוחר איך האתר נראה. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9d82b772">
+<link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=a41f161a">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -44,228 +63,125 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <!-- HEADER:START — generated from site/_partials/header.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M16 16 L16 2 A14 14 0 0 1 28.1 23 Z" fill="#1e4fd8"/>
-        <path d="M16 16 L28.1 23 A14 14 0 0 1 3.9 23 Z" fill="currentColor"/>
-        <path d="M16 16 L3.9 23 A14 14 0 0 1 16 2 Z" fill="#dfe7ff"/>
-      </svg>
-      <b>שקוף</b>
-    </a>
-    <input type="checkbox" id="nav-open" class="nav-state">
-    <label for="nav-open" class="nav-toggle">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-      תפריט
-    </label>
-    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
+    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
-        <li><a href="/">ראשי</a></li>
         <li><a href="/setup/">מדריך התקנה</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
-      <label class="btn btn-sm btn-line motion-toggle" id="motion-toggle">
-        <input type="checkbox" id="motion-pause">
-        עצירת תנועה
-      </label>
     </nav>
-    <a class="btn btn-sm btn-solid header-cta" href="/setup/">התקנה</a>
+    <div class="head-end">
+      <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
+      <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
+    </div>
   </div>
 </header>
 <!-- HEADER:END -->
 
-<main id="main" class="prose">
+<main id="main">
 
-  <section class="page-head">
-    <div class="wrap-text">
-      <h1>הבהרה: מה הכלי הזה עושה ומה הוא לא עושה</h1>
-      <p class="lead">
-        עדכון אחרון: 10 באוקטובר 2026 · מפרסם: יובל רחמים
-      </p>
-      <div class="callout">
-        <strong>קראו את המסמך הזה לפני התקנת הכלי</strong> באתר שלכם או באתר של
-        לקוח.
-      </div>
+<div class="page-head"><div class="wrap">
+  <div class="cells c-7-5">
+    <div>
+      <h1 class="display">הבהרה: מה הכלי הזה עושה ומה הוא לא עושה</h1>
+      <p class="lead">כדאי לקרוא את המסמך הזה לפני התקנת הכלי באתר, שלכם או של לקוחות.</p>
     </div>
-  </section>
-
-  <!-- ================= בקצרה ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>בקצרה</h2>
-      <div class="notice">
-        <p style="margin-top:0">
-          הכלי הזה <strong>אינו הופך אתר לנגיש</strong> ו<strong>אינו מבטיח
-          עמידה בת״י 5568</strong> או בכל דין אחר.
-        </p>
-        <p style="margin-bottom:0">
-          הוא כלי עזר שמאפשר למבקר באתר להתאים לעצמו את התצוגה: גודל טקסט,
-          ניגודיות, מרווחים, עצירת אנימציות וכדומה. זו עזרה אמיתית לחלק
-          מהמשתמשים, אבל היא לא מחליפה הנגשה.
-        </p>
-      </div>
+    <div>
+      <p class="meta">עדכון אחרון: 7 בדצמבר 2026 · מפרסם: יובל רחמים</p>
     </div>
-  </section>
+  </div>
+</div></div>
 
-  <!-- ================= טבלה ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>מה שהחוק בישראל דורש, ומה הכלי הזה מכסה</h2>
+<section class="row" aria-labelledby="short-h"><div class="wrap"><div class="doc">
+  <div class="notice">
+    <h2 id="short-h">בקצרה</h2>
+    <p>הכלי הזה <strong>אינו הופך אתר לנגיש</strong> ו<strong>אינו מבטיח עמידה בת״י 5568</strong> או בכל דין אחר.</p>
+    <p>הוא כלי עזר שמאפשר למבקרים באתר להתאים לעצמם את התצוגה: גודל טקסט, ניגודיות, מרווחים, עצירת אנימציות וכדומה. זו עזרה אמיתית לחלק מהמבקרים, אבל היא לא מחליפה הנגשה.</p>
+  </div>
+</div></div></section>
 
-      <!-- COMPLIANCE_TABLE:START — generated from site/_partials/compliance-table.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<div class="tablewrap" style="margin:28px 0" tabindex="0" role="region"
-     aria-label="דרישות הדין מול מה ששקוף מספק">
-  <table>
-    <caption class="sr-only">דרישות הדין מול מה ששקוף מספק</caption>
-    <thead><tr><th scope="col">הדרישה</th><th scope="col">האם הכלי מספק?</th></tr></thead>
-    <tbody>
-      <tr><td>שהאתר עצמו יעמוד בת״י 5568 (WCAG 2.1 AA), כולל קוד, תוכן, טפסים, ניווט מקלדת, טקסט חלופי לתמונות</td><td class="no">לא, מחייב תיקונים באתר עצמו</td></tr>
-      <tr><td>פרסום <strong>הצהרת נגישות</strong></td><td class="no">לא, רק מקשר להצהרה שבעל האתר כתב</td></tr>
-      <tr><td>מינוי <strong>רכז נגישות</strong>, כשהחובה חלה</td><td class="no">לא, רק מציג את פרטיו</td></tr>
-      <tr><td>ערוץ לפניות בנושא נגישות</td><td class="no">לא, רק מציג את פרטי הקשר</td></tr>
-      <tr><td>בדיקה של <strong>מורשה נגישות</strong></td><td class="no">לא</td></tr>
-      <tr><td>התאמת תצוגה אישית למבקר</td><td class="yes">כן, זה כל מה שהכלי עושה</td></tr>
-    </tbody>
-  </table>
-</div>
-<!-- COMPLIANCE_TABLE:END -->
+<section class="row" aria-labelledby="law-h"><div class="wrap"><div class="doc">
+  <h2 id="law-h">האם תוסף נגישות מספיק?</h2>
+  <p>לא. נציבות שוויון זכויות לאנשים עם מוגבלות עונה על כך בעמוד השאלות והתשובות שלה:</p>
+<!-- LAW_FACTS:START — generated from site/_partials/law-facts.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
+<ul class="ftab" aria-label="מה אומרת הנציבות">
+  <li><span>סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן.</span><b>הנציבות</b></li>
+  <li><span>אין חובה להתקין סרגל נגישות באתר.</span><b>הנציבות</b></li>
+  <li><span>הנציבות לא נותנת תו תקן לאתרים.</span><b>הנציבות</b></li>
+</ul>
+<p class="src">מקור: <a href="https://www.gov.il/he/pages/website_accessibility_faq">נציבות שוויון זכויות לאנשים עם מוגבלות, שאלות ותשובות בנושא נגישות אתרי אינטרנט</a>, עודכן ב־24.12.2025. אין כאן ייעוץ משפטי.</p>
+<p class="src std">בנוסף: התקן הישראלי, <span class="ltr">SI 5568-1:2023</span>, מפנה ל־<span class="ltr">WCAG 2.0</span> (<a href="https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf">נוסח התקן, ספטמבר 2023</a>).</p>
+<!-- LAW_FACTS:END -->
+  <p><a class="lnk" href="/law/">להסבר המלא, עם המקורות</a></p>
+</div></div></section>
 
-      <p><strong>חמש מתוך שש השורות בטבלה הזו הן באחריות בעל האתר בלבד.</strong></p>
-    </div>
-  </section>
+<section class="row" aria-labelledby="does"><div class="wrap"><div class="doc">
+  <h2 id="does">מה הכלי עושה בפועל</h2>
+  <ul>
+    <li>מוסיף כפתור וחלונית שבהם המבקרים בוחרים העדפות תצוגה.</li>
+    <li>כל שינוי מופעל <strong>רק ביוזמת המבקרים</strong>, אפשר לבטל אותו בפעולה אחת, והוא לא נשמר בשום מקום מלבד <code>localStorage</code> בדפדפן של המבקרים עצמם, על הדומיין של האתר.</li>
+    <li>הכלי <strong>אינו</strong> משנה ARIA, תפקידים (<span lang="en">roles</span>) או מבנה סמנטי באתר.</li>
+    <li>הכלי <strong>אינו</strong> מתערב בטכנולוגיה מסייעת של המבקרים ואינו מחליף קורא מסך.</li>
+    <li>הכלי <strong>אינו</strong> שולח מידע לשום שרת. אין שרת, אין חשבון, אין מפתח רישוי ואין איסוף נתונים כלשהו.</li>
+  </ul>
+</div></div></section>
 
-  <!-- ================= מה הכלי עושה ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2 id="does">מה הכלי עושה בפועל</h2>
-      <ul>
-        <li>מוסיף כפתור וחלונית שבהם המבקר יכול לבחור העדפות תצוגה.</li>
-        <li>
-          כל שינוי מופעל <strong>רק ביוזמת המבקר</strong>, ניתן לביטול בלחיצה
-          אחת, ואינו נשמר בשום מקום מלבד <code>localStorage</code> בדפדפן של
-          המבקר עצמו, על הדומיין של האתר.
-        </li>
-        <li>הכלי <strong>אינו</strong> משנה ARIA, תפקידים (roles) או מבנה סמנטי באתר.</li>
-        <li>הכלי <strong>אינו</strong> מתערב בטכנולוגיה מסייעת של המבקר ואינו מחליף קורא מסך.</li>
-        <li>
-          הכלי <strong>אינו</strong> שולח מידע לשום שרת. אין שרת, אין חשבון, אין
-          מפתח רישוי ואין איסוף נתונים כלשהו.
-        </li>
-      </ul>
-    </div>
-  </section>
+<section class="row" aria-labelledby="why"><div class="wrap"><div class="doc">
+  <h2 id="why">למה זה כתוב כל כך במפורש</h2>
+  <p>כלים מסוג זה (<span lang="en">overlay</span>) נמכרו בשנים האחרונות כפתרון מלא לנגישות, והם אינם כאלה.</p>
+  <p>ב־22 באפריל 2025 הודיעה רשות הסחר הפדרלית של ארצות הברית (FTC) שאישרה צו סופי שמחייב את חברת accessiBe לשלם <strong>מיליון דולר</strong>. הצו אוסר על החברה לטעון שהמוצרים האוטומטיים שלה יכולים להביא כל אתר לעמידה ב־<span class="ltr">WCAG</span>, או להבטיח עמידה כזו לאורך זמן, בלי ראיות שתומכות בכך (<a href="https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million">הודעת ה-FTC לעיתונות, 22.04.2025<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>).</p>
+  <p>ארגוני נגישות ואנשים שמשתמשים בטכנולוגיה מסייעת מתייחסים לכלים כאלה בחשדנות מוצדקת, משום שכלים שמשנים ARIA באופן אוטומטי פוגעים לעיתים קרובות דווקא באנשים שהם אמורים לשרת.</p>
+  <p><strong>לכן הכלי הזה בנוי אחרת:</strong> הוא נוגע בתצוגה בלבד, לא נוגע בסמנטיקה, ולא טוען שהוא מה שהוא לא.</p>
+</div></div></section>
 
-  <!-- ================= למה ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2 id="why">למה זה כתוב כל כך במפורש</h2>
-      <p>
-        כלים מסוג זה (״overlay״) נמכרו בשנים האחרונות כפתרון מלא לנגישות, והם
-        אינם כאלה.
-      </p>
-      <p>
-        בינואר 2025 הטיל ה-FTC בארצות הברית קנס של <strong>מיליון דולר</strong>
-        על חברת accessiBe בגין טענות שיווקיות ולפיהן הכלי שלה הופך אתרים לתואמי
-        WCAG 2.1 AA. הצו הסופי, שאושר באפריל 2025, אוסר על החברה לטעון שמוצר
-        אוטומטי יכול להביא אתר לעמידה בתקן או לשמור על עמידה כזו לאורך זמן, ללא
-        ראיות התומכות בכך.
-      </p>
-      <p>
-        ארגוני נגישות ומשתמשי טכנולוגיה מסייעת מתייחסים לכלים כאלה בחשדנות
-        מוצדקת, משום שכלים שמשנים ARIA באופן אוטומטי פוגעים לעיתים קרובות דווקא
-        במשתמשים שהם אמורים לשרת.
-      </p>
-      <p>
-        <strong>לכן הכלי הזה בנוי אחרת:</strong> הוא נוגע בתצוגה בלבד, לא נוגע
-        בסמנטיקה, ולא טוען שהוא מה שהוא לא.
-      </p>
-    </div>
-  </section>
+<section class="row" aria-labelledby="dont-h"><div class="wrap"><div class="doc">
+  <h2 id="dont-h">מה אסור לומר על הכלי</h2>
+  <p>מי שמתקינים את הכלי אצל לקוחות, או משלבים אותו במוצר, <strong>אינם רשאים להציג אותו</strong> באף אחת מהאמירות הבאות. הן אינן נכונות, ומי שמפרסמים אותן אחראים להן בעצמם:</p>
+  <ul>
+    <li>”האתר שלך עומד בתקן / כשיר לתקן 5568”</li>
+    <li>”נגישות מלאה / אוטומטית / 100%”</li>
+    <li>”הגנה מפני תביעות נגישות” · ”חסינות משפטית”</li>
+    <li>”AI שמתקן את הנגישות באתר”</li>
+    <li>”מאושר על ידי הנציבות” · ”תו תקן”</li>
+  </ul>
+  <div class="callout">ניסוח נכון: <strong>”כלי עזר להתאמת תצוגה, בנוסף להנגשת האתר. לא במקומה.”</strong></div>
+</div></div></section>
 
-  <!-- ================= מה אסור לומר ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>מה אסור לומר על הכלי</h2>
-      <p>
-        אם אתם מתקינים את הכלי אצל לקוחות, או משלבים אותו במוצר שלכם,
-        <strong>אין להציג אותו</strong> באמצעות אף אחת מהאמירות הבאות. הן אינן
-        נכונות, והשימוש בהן חושף אתכם לאחריות משפטית משלכם:
-      </p>
-      <ul>
-        <li>״האתר שלך עומד בתקן / כשיר לתקן 5568״</li>
-        <li>״נגישות מלאה / אוטומטית / 100%״</li>
-        <li>״הגנה מפני תביעות נגישות״ · ״חסינות משפטית״</li>
-        <li>״AI שמתקן את הנגישות באתר״</li>
-        <li>״מאושר על ידי הנציבות״ · ״תו תקן״</li>
-      </ul>
-      <div class="callout">
-        ניסוח נכון:
-        <strong>״כלי עזר להתאמת תצוגה, בנוסף להנגשת האתר. לא במקומה.״</strong>
-      </div>
-    </div>
-  </section>
+<section class="row" aria-labelledby="liab-h"><div class="wrap"><div class="doc">
+  <h2 id="liab-h">אחריות</h2>
+  <p>התוכנה מסופקת כמות שהיא (<span lang="en">AS IS</span>), ללא כל אחריות, במסגרת <a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון <span class="ltr">Apache License 2.0</span><span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>. כתב הוויתור על אחריות נמצא בסעיף 7 שלו, והגבלת האחריות בסעיף 8.</p>
+  <p><strong>האחריות לעמידת האתר בדרישות הדין חלה על בעלי האתר בלבד.</strong> התקנת הכלי אינה מעבירה אחריות זו לאיש.</p>
+  <p class="dim">תנאי השימוש באתר ובכלי, כולל מעמדו של המידע המשפטי המוצג כאן: <a href="/terms/">תנאי שימוש</a>.</p>
+</div></div></section>
 
-  <!-- ================= אחריות ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>אחריות</h2>
-      <p>
-        התוכנה מסופקת כמות שהיא (AS IS), ללא כל אחריות, במסגרת רישיון
-        <a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">Apache License 2.0</a>.
-        ראו את כתב הוויתור על אחריות בסעיף 7 ואת הגבלת האחריות בסעיף 8.
-      </p>
-      <p>
-        <strong>האחריות לעמידת האתר בדרישות הדין חלה על בעל האתר בלבד.</strong>
-        התקנת הכלי אינה מעבירה אחריות זו לאיש.
-      </p>
-      <p class="dim">
-        תנאי השימוש באתר ובכלי, לרבות מעמדו של המידע המשפטי המוצג כאן:
-        <a href="/terms/">תנאי שימוש</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= שאלות ================= -->
-  <section class="rule">
-    <div class="wrap-text">
-      <h2>שאלות</h2>
-      <p>
-        לדיווח על תקלה או על בעיית אבטחה:
-        <a href="mailto:shakuf@yuvalrahamim.com" dir="ltr">shakuf@yuvalrahamim.com</a>.
-        אין לפתוח issue ציבורי בנושא אבטחה.
-      </p>
-    </div>
-  </section>
+<section class="row" aria-labelledby="q-h"><div class="wrap"><div class="doc">
+  <h2 id="q-h">שאלות</h2>
+  <p>לדיווח על תקלה או על בעיית אבטחה: <a href="mailto:shakuf@yuvalrahamim.com" dir="ltr">shakuf@yuvalrahamim.com</a>. אין לפתוח <span lang="en">issue</span> ציבורי בנושא אבטחה.</p>
+</div></div></section>
 
 </main>
 
 <!-- FOOTER:START — generated from site/_partials/footer.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<footer class="site-footer">
-  <div class="wrap">
-    <nav aria-label="קישורי האתר">
-      <ul class="foot-links">
-        <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/disclaimer/">הבהרה</a></li>
-        <li><a href="/terms/">תנאי שימוש</a></li>
-        <li><a href="/accessibility/">הצהרת נגישות</a></li>
-        <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a class="ext" href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-      </ul>
-    </nav>
-    <p>
-      שקוף מתאים את התצוגה בלבד ואינו מבטיח עמידה בת״י 5568. הנגשה מלאה מחייבת
-      תיקונים באתר עצמו, פרסום הצהרת נגישות, מינוי רכז נגישות ובדיקה של מורשה
-      נגישות. האחריות לעמידה בדין חלה על בעל האתר בלבד.
-    </p>
+<footer class="foot">
+  <div class="wrap cells c-foot">
+    <div>
+      <a class="brand" href="/"><svg aria-hidden="true" width="71" height="32" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+      <p class="about">תוסף נגישות חינמי בקוד פתוח. משנה את התצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר עצמו.</p>
+    </div>
+    <nav aria-labelledby="f-install"><h2 id="f-install">התקנה</h2><ul><li><a href="/setup/">מדריך התקנה</a></li><li><a href="/setup/reference/">כל ההגדרות</a></li><li><a href="/changelog/">יומן גרסאות</a></li></ul></nav>
+    <nav aria-labelledby="f-explain"><h2 id="f-explain">הסברים</h2><ul><li><a href="/law/">האם תוסף מספיק?</a></li><li><a href="/disclaimer/">הבהרה</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></nav>
+    <nav aria-labelledby="f-more"><h2 id="f-more">עוד</h2><ul><li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="/terms/">תנאי שימוש</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></nav>
   </div>
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=f9478d54" defer></script>
-<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#1e4fd8" defer></script>
+<script src="/app.js?v=5c9c11ee" defer></script>
+<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>

@@ -53,12 +53,14 @@ const PARTIALS_DIR = join(SITE_DIR, '_partials');
 const ORIGIN = 'https://shakuf.yuvalrahamim.com';
 
 // Every page. A page that lacks a given marker pair is simply skipped for that
-// partial (/changelog/ is English and has no HEADER or FOOTER pair, for
+// partial (/en/ is English and has its own head, header and footer, for
 // instance). The URL is what aria-current and the sitemap are keyed on; the
 // 404 page has none because it is not a page of its own.
 const TARGETS = [
   { file: 'site/index.html', url: '/' },
   { file: 'site/setup/index.html', url: '/setup/' },
+  { file: 'site/setup/reference/index.html', url: '/setup/reference/' },
+  { file: 'site/law/index.html', url: '/law/' },
   { file: 'site/disclaimer/index.html', url: '/disclaimer/' },
   { file: 'site/terms/index.html', url: '/terms/' },
   { file: 'site/changelog/index.html', url: '/changelog/' },
@@ -97,7 +99,7 @@ function markCurrent(block, url) {
  * markup on the hour-old stylesheet, which is how the demo pointer once
  * rendered as a giant unstyled arrow.
  */
-const HASHED_ASSETS = ['/style.css', '/app.js'];
+const HASHED_ASSETS = ['/style.css', '/app.js', '/home.js', '/setup.js', '/accent.js'];
 
 /**
  * Hashed with line endings normalised. Git stores LF, but a Windows checkout
@@ -161,6 +163,9 @@ function main() {
     process.exit(1);
   }
 
+  // Longest names first, so HEAD_ASSETS_EN is never matched by HEAD_ASSETS's
+  // regex (the marker regex is anchored on the name, but order keeps it plain).
+  partialFiles.sort((a, b) => b.length - a.length);
   const partials = partialFiles.map((filename) => {
     const name = markerName(filename);
     const raw = readFileSync(join(PARTIALS_DIR, filename), 'utf8');

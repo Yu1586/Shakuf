@@ -1,31 +1,53 @@
 <!doctype html>
 <html lang="he" dir="rtl">
+<!--
+  /setup/: the short install page (Phase 6). The limitation sits under the lead,
+  before any snippet. The configurator (setup.js + accent.js) builds the tag
+  from what was typed only: every field starts empty, and nothing a page shows
+  as a sample value can reach a copy button. Everything long (all attributes,
+  API, CSP, self-hosting) is on /setup/reference/; setup.js forwards old
+  fragments such as #selfhost and #motion-css there.
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>התקנת תוסף הנגישות שקוף: WordPress, Wix, Shopify, React ועוד · שקוף</title>
-<meta name="description" content="מדריך התקנה של תוסף הנגישות שקוף: תג script אחד, הוראות ל-WordPress, Wix, Shopify, React ועוד, ופרומפט מוכן להעתקה עבור Claude Code, Cursor, Lovable ו-Base44.">
+<title>התקנת שקוף: תג אחד, הגדרות והוראות לפי פלטפורמה · שקוף</title>
+<meta name="description" content="התקנת תוסף הנגישות שקוף בתג script אחד: מחולל תג עם צבע, מיקום ופרטי נגישות, הוראות ל־WordPress, Wix, Shopify, Webflow ו־React, ופרומפט לעורכי AI.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/setup/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/setup/">
-<meta property="og:title" content="התקנת תוסף הנגישות שקוף: WordPress, Wix, Shopify, React ועוד">
-<meta property="og:description" content="מדריך התקנה של תוסף הנגישות שקוף: תג script אחד, הוראות ל-WordPress, Wix, Shopify, React ועוד, ופרומפט מוכן להעתקה עבור Claude Code, Cursor, Lovable ו-Base44.">
+<meta property="og:title" content="התקנת שקוף · שקוף">
+<meta property="og:description" content="תג script אחד, מחולל תג עם צבע, מיקום ופרטי נגישות, והוראות לפי פלטפורמה.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://shakuf.yuvalrahamim.com/setup/#article",
+  "headline": "התקנת שקוף",
+  "inLanguage": "he",
+  "url": "https://shakuf.yuvalrahamim.com/setup/",
+  "isPartOf": { "@id": "https://shakuf.yuvalrahamim.com/#website" },
+  "about": { "@id": "https://shakuf.yuvalrahamim.com/#app" },
+  "author": { "@type": "Person", "@id": "https://yuvalrahamim.com/#person", "name": "יובל רחמים" },
+  "abstract": "התקנת תוסף הנגישות שקוף בתג script אחד, עם הוראות ל־WordPress, Wix, Shopify, Webflow, React ו־HTML. התוסף משנה את התצוגה בלבד, אצל המבקרים שבוחרים בכך, ולא מבטיח עמידה בתקן."
+}
+</script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f5f7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://shakuf.yuvalrahamim.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="שקוף: המבקר בוחר איך האתר נראה. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
+<meta property="og:image:alt" content="שקוף: תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/rubik-hebrew-v31.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/karantina-700-hebrew-v13.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9d82b772">
+<link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=a41f161a">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -33,682 +55,397 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <!-- HEADER:START — generated from site/_partials/header.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M16 16 L16 2 A14 14 0 0 1 28.1 23 Z" fill="#1e4fd8"/>
-        <path d="M16 16 L28.1 23 A14 14 0 0 1 3.9 23 Z" fill="currentColor"/>
-        <path d="M16 16 L3.9 23 A14 14 0 0 1 16 2 Z" fill="#dfe7ff"/>
-      </svg>
-      <b>שקוף</b>
-    </a>
-    <input type="checkbox" id="nav-open" class="nav-state">
-    <label for="nav-open" class="nav-toggle">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-      תפריט
-    </label>
-    <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
+    <label for="nav-open" class="hbtn menu-btn">תפריט</label>
+    <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
-        <li><a href="/">ראשי</a></li>
         <li><a href="/setup/" aria-current="page">מדריך התקנה</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
         <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
-      <label class="btn btn-sm btn-line motion-toggle" id="motion-toggle">
-        <input type="checkbox" id="motion-pause">
-        עצירת תנועה
-      </label>
     </nav>
-    <a class="btn btn-sm btn-solid header-cta" href="/setup/" aria-current="page">התקנה</a>
+    <div class="head-end">
+      <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
+      <a class="hbtn hbtn-ink" href="/setup/" aria-current="page">למדריך ההתקנה</a>
+    </div>
   </div>
 </header>
 <!-- HEADER:END -->
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
-  <section class="page-head">
-    <div class="wrap">
-      <h1 style="max-width:16ch">חיבור שקוף לאתר שלכם</h1>
-      <p class="lead">
-        תג <code>script</code> אחד. אין הרשמה, אין מפתח רישוי ואין בקשת רשת
-        מהתוסף. עובד בכל אתר, בכל טכנולוגיה.
-      </p>
-      <nav class="toc" aria-label="בעמוד זה">
+<div class="page-head"><div class="wrap">
+  <div class="cells c-7-5">
+    <div>
+      <span class="label"><span class="no">התקנה</span>תג אחד, בלי הרשמה</span>
+      <h1 class="display">התקנת שקוף באתר</h1>
+      <p class="lead">מדביקים תג <span class="ltr">script</span> אחד לפני <code>&lt;/body&gt;</code>. אין הרשמה ואין מפתח רישוי, והתוסף עצמו לא שולח בקשות רשת.</p>
+      <p class="limit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="currentColor"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="currentColor"/></svg><span><strong>שקוף משנה רק את התצוגה,</strong> ורק אצל המבקרים שבוחרים בכך. הוא לא הופך אתר לנגיש ולא מבטיח עמידה בתקן.</span></p>
+    </div>
+    <div class="side">
+      <nav class="toc" aria-label="בעמוד הזה">
         <ul>
-          <li><a href="#quick-h">התקנה מהירה</a></li>
-          <li><a href="#ai-h">פרומפט ל-AI</a></li>
+          <li><a href="#build-h">מחולל התג</a></li>
           <li><a href="#plat-h">לפי פלטפורמה</a></li>
-          <li><a href="#cfg-h">הגדרות</a></li>
-          <li><a href="#tech-h">פרטים טכניים</a></li>
-          <li><a href="#after-h">מה עוד צריך</a></li>
+          <li><a href="#check-h">בדיקה שזה עובד</a></li>
+          <li><a href="#trouble-h">כשמשהו לא עובד</a></li>
+          <li><a href="#ai-h">פרומפט לעורכי AI</a></li>
         </ul>
       </nav>
+      <p><a class="lnk" href="/setup/reference/">כל ההגדרות, ה־API, ‏CSP ואירוח עצמי</a></p>
     </div>
-  </section>
+  </div>
+</div></div>
 
-  <!-- ================= QUICK INSTALL ================= -->
-  <section class="rule" aria-labelledby="quick-h">
-    <div class="wrap-text">
-      <h2 id="quick-h">ההתקנה המהירה</h2>
-      <p class="dim">הדביקו את השורה הזו לפני תג <code>&lt;/body&gt;</code> באתר שלכם.</p>
+<!-- ================= CONFIGURATOR ================= -->
+<section class="row" aria-labelledby="build-h"><div class="wrap">
+  <div class="cells c-7-5 cfg-cells">
+    <div>
+      <h2 id="build-h">מחולל התג</h2>
+      <p class="dim">כל השדות רשות. התג כולל רק את מה שנבחר או הוקלד כאן, וערך שלא השתנה מברירת המחדל לא נכנס אליו. הערכים נשארים בעמוד הזה ולא נשלחים לשום מקום.</p>
+      <p class="dim" id="cfg-nojs">בלי JavaScript המחולל לא פועל. התג הבסיסי מופיע כאן, וכל המאפיינים מפורטים ב<a href="/setup/reference/#attrs">עמוד ההגדרות</a>.</p>
 
-      <div class="code wrap" data-copy="תג ההתקנה">
-        <div class="code-bar"><span lang="en">html · minimal</span></div>
-        <pre dir="ltr" tabindex="0" role="region" aria-label="קוד התקנה בסיסי"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;</code></pre>
-      </div>
+      <div class="cfg" id="cfg" hidden>
 
-      <div class="callout">
-        <p>
-          <strong>מומלץ מאוד להוסיף גם את פרטי הנגישות של האתר.</strong>
-          אם לא תוסיפו אותם, החלונית תציג למבקר הודעה שהאתר חסר הצהרת נגישות
-          ורכז נגישות, משום שהדין הישראלי מחייב אתרים רבים בשניהם.
-        </p>
-      </div>
+        <fieldset class="picker" aria-describedby="acc-hint">
+          <legend id="acc-l">צבע ההדגשה</legend>
+          <p class="hint" id="acc-hint">הכפתור מקבל את הצבע כמו שהוא. <span class="tag">מגרסה 0.5</span> ברירת המחדל היא טורקיז <span class="ltr">#007C80</span>, ובתוך התפריט צבע עם ניגודיות נמוכה מוחלף בגוון כהה או בהיר יותר מאותו צבע. בגרסה 0.4.2, שנטענת היום מהכתובת בלי מספר הגרסה, ברירת המחדל היא כחול <span class="ltr">#0B5FFF</span> והצבע לא מותאם.</p>
+          <div class="swatches" role="group" aria-labelledby="acc-l">
+            <button class="sw-btn sw-1" type="button" data-c="#007C80" aria-pressed="true" aria-label="טורקיז, ברירת המחדל, #007C80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button class="sw-btn sw-2" type="button" data-c="#0B5FFF" aria-pressed="false" aria-label="כחול, ברירת המחדל הקודמת, #0B5FFF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button class="sw-btn sw-3" type="button" data-c="#7C3AED" aria-pressed="false" aria-label="סגול, #7C3AED"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button class="sw-btn sw-4" type="button" data-c="#E4572E" aria-pressed="false" aria-label="כתום אדום, #E4572E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button class="sw-btn sw-5" type="button" data-c="#FFD400" aria-pressed="false" aria-label="צהוב, #FFD400"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button class="sw-btn sw-6" type="button" data-c="#0F1E22" aria-pressed="false" aria-label="כמעט שחור, #0F1E22"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          </div>
+          <div class="pick-row">
+            <div class="field">
+              <label for="acc-pick">בחירה חופשית</label>
+              <input class="color-in" type="color" id="acc-pick" value="#007c80">
+            </div>
+            <div class="field">
+              <label for="acc-hex">קוד צבע</label>
+              <input class="input" id="acc-hex" type="text" dir="ltr" value="#007C80" autocomplete="off" spellcheck="false" aria-describedby="acc-hex-h">
+              <span class="hint" id="acc-hex-h">שלוש או שש ספרות הקסדצימליות אחרי <span class="ltr">#</span></span>
+              <p class="err" id="acc-hex-e" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>קוד הצבע לא תקין, ולכן הוא לא נכנס לתג. צריך שלוש או שש ספרות מ־0 עד 9 ומ־A עד F.</span></p>
+            </div>
+          </div>
+        </fieldset>
 
-      <div class="code wrap" data-copy="תג ההתקנה המלא">
-        <div class="code-bar"><span lang="en">html · recommended</span></div>
-        <pre dir="ltr" tabindex="0" role="region" aria-label="קוד התקנה מלא"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
-        data-statement-url="/accessibility"
-        data-coordinator-name="שם הרכז"
-        data-coordinator-phone="03-0000000"
-        data-coordinator-email="access@example.co.il"
-        defer&gt;&lt;/script&gt;</code></pre>
-      </div>
-    </div>
-  </section>
+        <fieldset aria-describedby="pos-hint">
+          <legend>מיקום הכפתור</legend>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="pos" value="bottom-right" checked> למטה מימין (ברירת המחדל)</label>
+            <label class="radio"><input type="radio" name="pos" value="bottom-left"> למטה משמאל</label>
+            <label class="radio"><input type="radio" name="pos" value="top-right"> למעלה מימין</label>
+            <label class="radio"><input type="radio" name="pos" value="top-left"> למעלה משמאל</label>
+            <label class="radio"><input type="radio" name="pos" value="bottom-start"> למטה, בתחילת השורה</label>
+            <label class="radio"><input type="radio" name="pos" value="bottom-end"> למטה, בסוף השורה</label>
+            <label class="radio"><input type="radio" name="pos" value="top-start"> למעלה, בתחילת השורה</label>
+            <label class="radio"><input type="radio" name="pos" value="top-end"> למעלה, בסוף השורה</label>
+          </div>
+          <p class="hint" id="pos-hint">ארבעת האחרונים הולכים לפי כיוון הקריאה של העמוד: בעמוד בעברית תחילת השורה מימין, בעמוד באנגלית משמאל.</p>
+        </fieldset>
 
-  <!-- ================= AI PROMPT ================= -->
-  <section class="rule" aria-labelledby="ai-h">
-    <div class="wrap-text">
-      <h2 id="ai-h">פרומפט מוכן לעורך ה-AI שלכם</h2>
-      <p class="dim">
-        עובדים עם Claude&nbsp;Code, Cursor, Codex, Lovable, Base44, Windsurf או
-        Bolt? העתיקו את הפרומפט והדביקו. הוא מנוסח כך שהעוזר יתקין נכון, לא
-        יעשה יותר מדי, ולא יכתוב לכם טענות שיווקיות שאסור לפרסם.
-      </p>
-
-      <details style="margin-top:20px">
-        <summary>פתיחת הפרומפט המלא</summary>
-        <div class="details-body" style="padding:0">
-      <div class="code rtl" data-copy="הפרומפט">
-        <div class="code-bar"><span lang="en">prompt · paste into your agent</span></div>
-        <pre tabindex="0" role="region" aria-label="פרומפט להעתקה לעורך AI"><code>הוסף לאתר הזה את תוסף הנגישות "שקוף" (Shakuf).
-
-לפני שאתה מתחיל, שאל אותי את הפרטים הבאים ואל תמשיך עד שתקבל תשובה:
-
-  • מהי הכתובת של עמוד הצהרת הנגישות באתר? (למשל /accessibility)
-    אם עדיין אין עמוד כזה, אמור לי זאת במפורש, כי הדין מחייב אתרים רבים לפרסם אותו.
-  • מה שמו המלא של רכז הנגישות?
-  • מה מספר הטלפון שלו?
-  • מה כתובת הדוא״ל שלו?
-
-אל תמציא ערכים, אל תשתמש בערכי דוגמה ואל תשאיר סוגריים מרובעים בקוד.
-אם אני עונה שאין לי רכז נגישות, אמור לי שהדין הישראלי מחייב אתרים רבים
-למנות אחד ושכדאי לבדוק אם זה חל עליי, והתקן את התוסף בלי המאפיינים האלה
-במקום להמציא אותם.
-
-מה לעשות אחר כך:
-
-1. הוסף את התג הבא ממש לפני &lt;/body&gt; בתבנית הראשית של האתר, כך שייטען בכל עמוד,
-   כשהערכים מולאו מהתשובות שקיבלת:
-<span class="ltr">&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
-        data-statement-url="[כתובת הצהרת הנגישות]"
-        data-coordinator-name="[שם רכז הנגישות]"
-        data-coordinator-phone="[טלפון]"
-        data-coordinator-email="[דוא״ל]"
-        defer&gt;&lt;/script&gt;</span>
-2. אם זה פרויקט React / Next.js / Vue / Svelte, אל תוסיף את התג ל-JSX של
-   קומפוננטה בודדת. הוסף אותו ל-layout או ל-index.html הראשי, פעם אחת לכל
-   האפליקציה. ב-Next.js App Router השתמש ב-next/script עם
-   strategy="afterInteractive" בתוך app/layout.tsx.
-
-3. ודא שלא נותרו סוגריים מרובעים בקוד שהוספת. כל ערך חייב להגיע מתשובה שלי.
-
-4. אל תשנה שום דבר אחר באתר. אל תוסיף ARIA, אל תשנה כותרות, אל תוסיף alt
-   לתמונות ואל תשנה סמנטיקה. התוסף הזה נוגע בתצוגה בלבד, וכל שינוי אוטומטי
-   אחר עלול לפגוע דווקא במשתמשי טכנולוגיה מסייעת.
-
-5. אם יש באתר Content-Security-Policy, ודא ש-script-src מתיר את
-   cdn.jsdelivr.net, וש-style-src כולל 'unsafe-inline', כי התוסף מוסיף
-   גיליונות סגנון משלו. אין צורך ב-connect-src, כי התוסף לא מבצע בקשות רשת.
-
-חשוב מאוד, מה לא לכתוב:
-
-אל תוסיף לאתר, לתיעוד או לקוד שום טקסט שטוען שהאתר "עומד בתקן", "נגיש לפי
-ת״י 5568", "מוגן מתביעות" או "נגיש ב-100%". התוסף אינו הופך אתר לנגיש; הוא
-כלי עזר לתצוגה בלבד. הנגשה אמיתית מחייבת תיקונים בקוד ובתוכן האתר, פרסום
-הצהרת נגישות, מינוי רכז נגישות ובדיקה של מורשה נגישות.
-
-בסיום, דווח לי בדיוק אילו קבצים שינית.</code></pre>
-      </div>
-
-      <div class="callout">
-        <p>
-          סעיף 4 אינו ניסוח מקרי. עוזרי קוד נוטים ״לעזור״ ולהוסיף תיקוני נגישות
-          אוטומטיים, כמו הוספת ARIA, ניחוש טקסט חלופי או שינוי כותרות, וזו בדיוק
-          הפעולה שמקלקלת אתרים למשתמשי קורא מסך.
-        </p>
-      </div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ================= PLATFORMS ================= -->
-  <section class="rule" aria-labelledby="plat-h">
-    <div class="wrap-text">
-      <h2 id="plat-h">התקנה לפי פלטפורמה</h2>
-
-      <div data-tabs style="margin-top:26px">
-        <div class="tabs" role="tablist" aria-label="פלטפורמות">
-          <button class="tab" role="tab" id="t-wp"      aria-controls="p-wp"      aria-selected="true">WordPress</button>
-          <button class="tab" role="tab" id="t-wix"     aria-controls="p-wix"     aria-selected="false">Wix</button>
-          <button class="tab" role="tab" id="t-shopify" aria-controls="p-shopify" aria-selected="false">Shopify</button>
-          <button class="tab" role="tab" id="t-webflow" aria-controls="p-webflow" aria-selected="false">Webflow</button>
-          <button class="tab" role="tab" id="t-react"   aria-controls="p-react"   aria-selected="false">React</button>
-          <button class="tab" role="tab" id="t-html"    aria-controls="p-html"    aria-selected="false">HTML</button>
+        <div class="field">
+          <label for="cfg-lang">שפת התפריט</label>
+          <div class="select-wrap"><select class="select" id="cfg-lang" aria-describedby="cfg-lang-h">
+            <option value="" selected>לפי שפת העמוד (ברירת המחדל)</option>
+            <option value="he">עברית</option>
+            <option value="en" lang="en">English</option>
+          </select></div>
+          <span class="hint" id="cfg-lang-h">בלי בחירה התפריט עוקב אחרי <code>&lt;html lang&gt;</code>, ואם השפה לא עברית ולא אנגלית, הוא בעברית.</span>
         </div>
 
-        <div class="tabpanel" role="tabpanel" id="p-wp" aria-labelledby="t-wp" tabindex="0">
-          <ol class="steps">
-            <li><div><h3>פתחו את עורך התבנית</h3><p class="dim">לוח הבקרה ← <strong>עיצוב ← עורך קובצי ערכת עיצוב</strong>, ובחרו <code>footer.php</code>.</p></div></li>
-            <li><div><h3>הדביקו לפני <code>&lt;/body&gt;</code></h3><p class="dim">את תג ה-script מלמעלה.</p></div></li>
-            <li><div><h3>שמרו ורעננו</h3><p class="dim">הכפתור יופיע בפינת המסך.</p></div></li>
-          </ol>
-          <div class="callout" style="margin-top:24px;margin-bottom:0">
-            <p>עדיף להשתמש ב<strong>ערכת בת</strong> (child theme), אחרת עדכון התבנית ימחק את השינוי. לחלופין, כל תוסף מסוג ״Insert Headers and Footers״ יעשה את העבודה בלי לגעת בקוד.</p>
+        <div class="field">
+          <label for="cfg-theme">ערכת הצבעים של התפריט</label>
+          <div class="select-wrap"><select class="select" id="cfg-theme" aria-describedby="cfg-theme-h">
+            <option value="" selected>לפי הגדרת המכשיר (ברירת המחדל)</option>
+            <option value="light">בהירה</option>
+            <option value="dark">כהה</option>
+          </select></div>
+          <span class="hint" id="cfg-theme-h"><span class="tag">מגרסה 0.5</span> גרסה 0.4.2 מציגה תפריט בהיר ולא קוראת את ההגדרה הזו.</span>
+        </div>
+
+        <fieldset>
+          <legend>פרטי הנגישות של האתר</legend>
+          <p class="hint">הפרטים מוצגים בתפריט. כשאין אף אחד מהם, התפריט מציג הודעה שפרטי ההצהרה והרכז לא הוגדרו.</p>
+          <div class="field">
+            <label for="cfg-url">כתובת הצהרת הנגישות</label>
+            <input class="input" id="cfg-url" type="text" inputmode="url" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="cfg-url-h">
+            <span class="hint" id="cfg-url-h">כתובת מלאה שמתחילה ב־<span class="ltr">https://</span>, או נתיב באתר שמתחיל ב־<span class="ltr">/</span></span>
+            <p class="err" id="cfg-url-e" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>הכתובת לא נכנסה לתג: היא צריכה להתחיל ב־<span class="ltr">https://</span>, ב־<span class="ltr">http://</span> או ב־<span class="ltr">/</span>.</span></p>
+          </div>
+          <div class="field">
+            <label for="cfg-name">שם רכז הנגישות</label>
+            <input class="input" id="cfg-name" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cfg-phone">טלפון רכז הנגישות</label>
+            <input class="input" id="cfg-phone" type="tel" dir="ltr" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cfg-email">דוא״ל רכז הנגישות</label>
+            <input class="input" id="cfg-email" type="email" dir="ltr" autocomplete="off" spellcheck="false">
+            <p class="err" id="cfg-email-e" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>כתובת הדוא״ל לא נכנסה לתג: חסר בה <span class="ltr">@</span> או שם מתחם.</span></p>
+          </div>
+        </fieldset>
+
+      </div>
+    </div>
+
+    <div class="is-surface">
+      <div class="cfg">
+        <div id="cfg-look" hidden>
+          <h3>כך ייראו הצבעים</h3>
+          <div class="preview" aria-hidden="true">
+            <span class="pv-launch" id="pv-launch"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg></span>
+            <span class="pv-mark"><span class="pv-sw" id="pv-sw"></span><span class="pv-link" id="pv-link">קישור בתפריט</span></span>
+          </div>
+          <p class="hint">הכפתור, מתג פעיל וקישור, בתפריט הבהיר. השורות למטה מפרטות את שתי הערכות.</p>
+          <div class="result" id="acc-result" aria-live="polite">
+            <div data-theme-col="light">
+              <h3>תפריט בהיר</h3>
+              <span class="chipset" aria-hidden="true"><i data-chip="in"></i><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><i data-chip="accent"></i><i data-chip="text"></i></span>
+              <span data-said></span>
+              <span class="ratio" data-ratio></span>
+            </div>
+            <div class="is-dark" data-theme-col="dark">
+              <h3>תפריט כהה</h3>
+              <span class="chipset" aria-hidden="true"><i data-chip="in"></i><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg><i data-chip="accent"></i><i data-chip="text"></i></span>
+              <span data-said></span>
+              <span class="ratio" data-ratio></span>
+            </div>
           </div>
         </div>
 
-        <div class="tabpanel" role="tabpanel" id="p-wix" aria-labelledby="t-wix" tabindex="0">
-          <ol class="steps">
-            <li><div><h3><bdi dir="ltr" lang="en">Settings → Custom Code</bdi></h3><p class="dim">בלוח הבקרה של Wix.</p></div></li>
-            <li><div><h3>Add Custom Code</h3><p class="dim">הדביקו את התג, בחרו <strong>All pages</strong> ומיקום <strong>Body - end</strong>.</p></div></li>
-            <li><div><h3>Apply ואז Publish</h3><p class="dim">הקוד פועל רק באתר המפורסם, לא בעורך.</p></div></li>
-          </ol>
+        <div>
+          <span class="snip-l" id="snip-cfg">התג להדבקה, לפני <code>&lt;/body&gt;</code></span>
+          <div class="snip snip-out" id="cfg-snip" role="group" aria-labelledby="snip-cfg" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code id="cfg-code">&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;</code><button class="copy" type="button" aria-label="העתקה: התג להדבקה" hidden><span class="cl">העתקה</span></button></div>
+          <p class="hint" id="cfg-note">התג נטען מ־jsDelivr בכתובת בלי מספר גרסה, ולכן מקבל עדכונים לבד. לנעיצת גרסה ולאירוח עצמי: <a href="/setup/reference/#pin">עמוד ההגדרות</a>.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-        <div class="tabpanel" role="tabpanel" id="p-shopify" aria-labelledby="t-shopify" tabindex="0">
-          <ol class="steps">
-            <li><div><h3><bdi dir="ltr" lang="en">Online Store → Themes</bdi></h3><p class="dim">בתפריט <strong>Actions</strong> של התבנית הפעילה בחרו <strong>Edit code</strong>.</p></div></li>
-            <li><div><h3>פתחו <code>theme.liquid</code></h3><p class="dim">והדביקו את התג ממש לפני <code>&lt;/body&gt;</code>.</p></div></li>
-            <li><div><h3>Save</h3></div></li>
-          </ol>
-        </div>
+<!-- ================= PLATFORMS ================= -->
+<section class="row" aria-labelledby="plat-h"><div class="wrap"><div class="doc">
+  <h2 id="plat-h">התקנה לפי פלטפורמה</h2>
+  <p class="dim">בכל הפלטפורמות התג נכנס פעם אחת, במקום שנטען בכל עמוד, לפני <code>&lt;/body&gt;</code>.</p>
 
-        <div class="tabpanel" role="tabpanel" id="p-webflow" aria-labelledby="t-webflow" tabindex="0">
-          <ol class="steps">
-            <li><div><h3><bdi dir="ltr" lang="en">Project settings → Custom code</bdi></h3></div></li>
-            <li><div><h3>Footer code</h3><p class="dim">הדביקו את התג בשדה <strong>Before &lt;/body&gt; tag</strong>.</p></div></li>
-            <li><div><h3>Save ואז Publish</h3></div></li>
-          </ol>
-        </div>
+  <div data-tabs>
+    <div class="tabs" role="tablist" aria-label="פלטפורמות">
+      <button class="tab" type="button" role="tab" id="t-wp" aria-controls="p-wp" aria-selected="true">WordPress</button>
+      <button class="tab" type="button" role="tab" id="t-wix" aria-controls="p-wix" aria-selected="false">Wix</button>
+      <button class="tab" type="button" role="tab" id="t-shopify" aria-controls="p-shopify" aria-selected="false">Shopify</button>
+      <button class="tab" type="button" role="tab" id="t-webflow" aria-controls="p-webflow" aria-selected="false">Webflow</button>
+      <button class="tab" type="button" role="tab" id="t-react" aria-controls="p-react" aria-selected="false">React</button>
+      <button class="tab" type="button" role="tab" id="t-html" aria-controls="p-html" aria-selected="false">HTML</button>
+    </div>
 
-        <div class="tabpanel" role="tabpanel" id="p-react" aria-labelledby="t-react" tabindex="0">
-          <p class="dim">דרך npm, או פשוט להשאיר את תג ה-script ב-<code>index.html</code>.</p>
-          <div class="code wrap" data-copy="התקנה דרך npm">
-            <div class="code-bar"><span lang="en">shell</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="התקנה דרך npm"><code>npm install @shakuf-widget/widget</code></pre>
-          </div>
-          <div class="code" data-copy="שימוש ב-React">
-            <div class="code-bar"><span lang="en">App.tsx</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="קוד React"><code>// Mount once for the whole app, not per component.
+    <div class="tabpanel" role="tabpanel" id="p-wp" aria-labelledby="t-wp" tabindex="0">
+      <ol class="steps">
+        <li><h3>פותחים את עורך הקבצים של התבנית</h3><p>לוח הבקרה<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="sr-only">, </span>עיצוב<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="sr-only">, </span>עורך קובצי ערכת עיצוב, ובוחרים את <code>footer.php</code>.</p></li>
+        <li><h3>מדביקים את התג לפני <code>&lt;/body&gt;</code></h3><p>את התג ממחולל התג שלמעלה.</p></li>
+        <li><h3>שומרים ומרעננים את האתר</h3><p>הכפתור מופיע בפינת המסך.</p></li>
+      </ol>
+      <div class="callout">
+        <p>עדיף לערוך <strong>ערכת בת</strong> <span class="ltr">(child theme)</span>, כי עדכון של התבנית מחליף את הקבצים שלה ומוחק את השינוי. דרך בלי עריכת קוד: תוסף WordPress מהסוג <span lang="en" class="ltr">Insert Headers and Footers</span>, שמוסיף קוד לפני <code>&lt;/body&gt;</code> בכל העמודים.</p>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-wix" aria-labelledby="t-wix" tabindex="0">
+      <ol class="steps">
+        <li><h3><bdi dir="ltr" lang="en">Settings<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="sr-only">, </span>Custom Code</bdi></h3><p>בלוח הבקרה של Wix.</p></li>
+        <li><h3><span lang="en">Add Custom Code</span></h3><p>מדביקים את התג, בוחרים <strong lang="en">All pages</strong> ובמיקום <strong lang="en">Body - end</strong>.</p></li>
+        <li><h3><span lang="en">Apply</span> ואז <span lang="en">Publish</span></h3><p>הקוד רץ באתר המפורסם בלבד, לא בעורך.</p></li>
+      </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-shopify" aria-labelledby="t-shopify" tabindex="0">
+      <ol class="steps">
+        <li><h3><bdi dir="ltr" lang="en">Online Store<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="sr-only">, </span>Themes</bdi></h3><p>בתפריט <strong lang="en">Actions</strong> של התבנית הפעילה בוחרים <strong lang="en">Edit code</strong>.</p></li>
+        <li><h3>פותחים את <code>theme.liquid</code></h3><p>ומדביקים את התג לפני <code>&lt;/body&gt;</code>.</p></li>
+        <li><h3><span lang="en">Save</span></h3><p>הכפתור מופיע בחנות אחרי השמירה.</p></li>
+      </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-webflow" aria-labelledby="t-webflow" tabindex="0">
+      <ol class="steps">
+        <li><h3><bdi dir="ltr" lang="en">Project settings<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="sr-only">, </span>Custom code</bdi></h3><p>בהגדרות הפרויקט.</p></li>
+        <li><h3><span lang="en">Footer code</span></h3><p>מדביקים את התג בשדה <strong lang="en">Before &lt;/body&gt; tag</strong>.</p></li>
+        <li><h3><span lang="en">Save</span> ואז <span lang="en">Publish</span></h3><p>הקוד רץ באתר המפורסם.</p></li>
+      </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="p-react" aria-labelledby="t-react" tabindex="0">
+      <p>שתי דרכים: להשאיר את התג ב־<code>index.html</code> הראשי, או להתקין מ־npm ולהפעיל פעם אחת לכל האפליקציה.</p>
+      <div class="code" data-copy="התקנה מ־npm">
+        <div class="code-bar"><span lang="en">shell</span></div>
+        <pre tabindex="0" aria-label="התקנה מ־npm"><code>npm install @shakuf-widget/widget</code></pre>
+      </div>
+      <div class="code" data-copy="הפעלה ב־React">
+        <div class="code-bar"><span lang="en">App.tsx</span></div>
+        <pre tabindex="0" aria-label="הפעלה ב־React"><code>// Mount once for the whole app, not per component.
 import { useEffect } from 'react';
 import { mount, unmount } from '@shakuf-widget/widget';
 
 export default function App() {
   useEffect(() =&gt; {
-    mount({
-      statementUrl: '/accessibility',
-      coordinatorName: 'שם הרכז',
-      coordinatorEmail: 'access@example.co.il',
-    });
+    mount();
     return () =&gt; unmount();
   }, []);
 
-  return /* ... */;
+  return null;
 }</code></pre>
-          </div>
-          <div class="callout" style="margin-bottom:0">
-            <p><strong>Next.js App Router:</strong> הוסיפו <code>&lt;Script src="…" strategy="afterInteractive" /&gt;</code> בתוך <code>app/layout.tsx</code>. אין צורך ב-<code>'use client'</code> עבור תג script.</p>
-          </div>
-        </div>
+      </div>
+      <p><code>mount()</code> מקבל אובייקט עם אותן הגדרות כמו מאפייני התג, בכתיב <span class="ltr">camelCase</span>: <code>statementUrl</code>, <code>coordinatorName</code>, <code>coordinatorPhone</code>, <code>coordinatorEmail</code>, <code>accent</code>, <code>position</code>, <code>lang</code>. מכניסים רק ערכים אמיתיים של האתר. הרשימה המלאה: <a href="/setup/reference/#api">עמוד ההגדרות</a>.</p>
+      <div class="callout">
+        <p><strong><span lang="en">Next.js App Router</span>:</strong> רכיב <code>&lt;Script src="…" strategy="afterInteractive" /&gt;</code> מתוך <code>next/script</code>, בתוך <code>app/layout.tsx</code>. תג script לא צריך <code>'use client'</code>.</p>
+      </div>
+    </div>
 
-        <div class="tabpanel" role="tabpanel" id="p-html" aria-labelledby="t-html" tabindex="0">
-          <p class="dim">הדביקו לפני <code>&lt;/body&gt;</code> בכל עמוד:</p>
-          <div class="code wrap" data-copy="קוד HTML">
-            <div class="code-bar"><span lang="en">index.html</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="קוד HTML"><code>  &lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
-          data-statement-url="/accessibility"
-          defer&gt;&lt;/script&gt;
-&lt;/body&gt;
+    <div class="tabpanel" role="tabpanel" id="p-html" aria-labelledby="t-html" tabindex="0">
+      <p>מדביקים את התג לפני <code>&lt;/body&gt;</code> בכל עמוד, או פעם אחת בתבנית שכל העמודים חולקים. המאפיינים נוספים מהמחולל שלמעלה.</p>
+      <div class="code" data-copy="קוד HTML">
+        <div class="code-bar"><span lang="en">index.html</span></div>
+        <pre tabindex="0" aria-label="קוד HTML"><code>    &lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;
+  &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-          </div>
-        </div>
       </div>
     </div>
-  </section>
+  </div>
+</div></div></section>
 
-  <!-- ================= CONFIG ================= -->
-  <section class="rule" aria-labelledby="cfg-h">
-    <div class="wrap-text">
-      <h2 id="cfg-h">הגדרות</h2>
-      <p class="dim">כל ההגדרות אופציונליות ונקראות מתג ה-script עצמו.</p>
+<!-- ================= CHECK ================= -->
+<section class="row" aria-labelledby="check-h"><div class="wrap"><div class="doc">
+  <h2 id="check-h">בדיקה שזה עובד</h2>
+  <ol class="steps">
+    <li><h3>פותחים את האתר המפורסם בחלון פרטי</h3><p>חלון פרטי נפתח בלי המטמון של הדפדפן. בעורכים כמו Wix הקוד לא רץ בעורך עצמו, רק באתר המפורסם.</p></li>
+    <li><h3>מחפשים את הכפתור בפינה</h3><p>בפינה שנבחרה במחולל. בלי בחירה הוא למטה מימין.</p></li>
+    <li><h3>פותחים את התפריט</h3><p>בודקים שהקישור להצהרת הנגישות ופרטי הרכז מופיעים בו, ושהקישור מגיע לעמוד הנכון.</p></li>
+    <li><h3>מסתכלים במסוף של הדפדפן</h3><p>בכלי המפתחים <span class="ltr">(F12)</span>, בלשונית <span lang="en">Console</span>. הגדרה שהתוסף דחה מופיעה שם כאזהרה שמתחילה ב־<code>[shakuf]</code>: צבע לא תקין, מיקום לא מוכר, כתובת הצהרה שנדחתה, או סלקטור של <code>data-mount</code> שלא נמצא.</p></li>
+  </ol>
+</div></div></section>
 
-      <!-- tabindex+role: the wrapper scrolls horizontally on narrow screens, and a
-           scroll container that only a mouse can reach is unusable by keyboard. -->
-      <div class="tablewrap stack" style="margin-top:24px" tabindex="0" role="region"
-           aria-label="רשימת מאפייני ההגדרה של התוסף">
-        <!-- Explicit roles: under 640px the CSS stacks each row as a block, and
-             display:block strips a table's semantics in Chrome and Safari. -->
-        <table role="table">
-          <caption class="sr-only">רשימת מאפייני ההגדרה של התוסף</caption>
-          <thead><tr role="row"><th role="columnheader" scope="col" lang="en">attribute</th><th role="columnheader" scope="col" lang="en">default</th><th role="columnheader" scope="col">תיאור</th></tr></thead>
-          <tbody>
-            <tr role="row"><td role="cell" class="v">data-statement-url</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">קישור להצהרת הנגישות של האתר</td></tr>
-            <tr role="row"><td role="cell" class="v">data-coordinator-name</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">שם רכז הנגישות</td></tr>
-            <tr role="row"><td role="cell" class="v">data-coordinator-phone</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">טלפון רכז הנגישות</td></tr>
-            <tr role="row"><td role="cell" class="v">data-coordinator-email</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">דוא״ל רכז הנגישות</td></tr>
-            <tr role="row"><td role="cell" class="v">data-position</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>bottom-right</bdi></td><td role="cell">גם bottom-left · top-right · top-left. בנוסף ערכים <strong>לוגיים</strong>: bottom-start · bottom-end · top-start · top-end, שנצמדים לכיוון הקריאה ולכן מתהפכים יחד עם השפה, במקום להיות נעולים לפינה פיזית</td></tr>
-            <tr role="row"><td role="cell" class="v">data-offset</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>20</bdi></td><td role="cell">מרחק בפיקסלים משולי המסך, בין 0 ל-200</td></tr>
-            <tr role="row"><td role="cell" class="v">data-accent</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>#0b5fff</bdi></td><td role="cell">צבע ראשי בפורמט hex של 3 או 6 ספרות, למשל <code>#1e4fd8</code>. צבע הטקסט נבחר אוטומטית, לבן או כהה. בחרו צבע שמגיע לניגודיות 4.5:1 לפחות מול אחד מהם</td></tr>
-            <tr role="row"><td role="cell" class="v">data-mount</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>body</bdi></td><td role="cell">סלקטור CSS של האלמנט שאליו התוסף נטען. נדרש באפליקציות שמסמנות <code>inert</code> על צאצאי <code>body</code>, ראו למטה</td></tr>
-            <tr role="row"><td role="cell" class="v">data-motion-exclude</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">סלקטור CSS של אלמנטים ש״עצירת אנימציות״ לא תיגע בהם, <strong>כולל הצאצאים שלהם</strong>. לאתרים שכתבו בעצמם מצב <code>prefers-reduced-motion</code> ורוצים שה-CSS שלהם ימשיך לנהל את האלמנטים האלה. <a href="#motion-css">ראו למטה</a>, ורוב האתרים לא צריכים את זה</td></tr>
-            <tr role="row"><td role="cell" class="v">data-lang</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>מ-<code>&lt;html lang&gt;</code></bdi></td><td role="cell"><code>he</code> או <code>en</code>. בלי הערך הזה התוסף עוקב אחר שפת העמוד, כולל שינוי שפה בלי טעינה מחדש. ברירת המחדל היא עברית</td></tr>
-            <tr role="row"><td role="cell" class="v">data-hidden</td><td role="cell" class="v" data-label="ברירת מחדל"><bdi>—</bdi></td><td role="cell">הכפתור מתחיל מוסתר. לאתרים ששומרים בעצמם העדפה של ״להסתיר את כפתור הנגישות״, כדי שהכפתור לא יהבהב בכל טעינה. <code>data-hidden="false"</code> משאיר אותו גלוי</td></tr>
-          </tbody>
-        </table>
+<!-- ================= TROUBLESHOOTING ================= -->
+<section class="row" aria-labelledby="trouble-h"><div class="wrap"><div class="doc">
+  <h2 id="trouble-h">כשמשהו לא עובד</h2>
+
+  <details>
+    <summary><h3>הכפתור לא מופיע</h3></summary>
+    <div class="details-body">
+      <ul>
+        <li>בקוד המקור של העמוד המפורסם (<span lang="en">View source</span>) בודקים שהתג נמצא שם, לפני <code>&lt;/body&gt;</code>.</li>
+        <li>ב־Wix ובעורכים דומים הקוד רץ באתר המפורסם בלבד, לא בעורך ולא אחרי שמירה בלי פרסום.</li>
+        <li>תוסף מטמון באתר, או מטמון בשרת או ב־CDN של האתר, עלול להגיש עמוד ישן בלי התג. מנקים את המטמון שלהם ובודקים שוב.</li>
+        <li>אם באתר יש <span lang="en">Content-Security-Policy</span>, היא עלולה לחסום את הקובץ או את הסגנונות שלו, והדפדפן כותב על כך הודעה ב־Console. ההגדרה הנדרשת: <a href="/setup/reference/#csp"><span lang="en">CSP</span> בעמוד ההגדרות</a>.</li>
+        <li>אזהרה <code>Widget already mounted</code> ב־Console אומרת שהתג נטען פעמיים, למשל גם בתבנית וגם בתוסף. משאירים אחד.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>הכפתור בפינה אחרת או בצבע אחר</h3></summary>
+    <div class="details-body">
+      <ul>
+        <li>המאפיינים צריכים להיות על אותו תג <span class="ltr">script</span> שטוען את התוסף. ערך שלא מוכר לתוסף נדחה עם אזהרה ב־Console, והתוסף חוזר לברירת המחדל.</li>
+        <li>תג עם <code>type="module"</code>, או תג שמנהל תגים מוסיף לעמוד בדרך עקיפה, לא נותן לתוסף לקרוא את המאפיינים. ב־Console מופיעה אזהרה על <code>document.currentScript</code>. הפתרון: תג <span class="ltr">script</span> רגיל עם <code>defer</code>.</li>
+        <li>בלי <code>data-accent</code>, גרסה 0.4.2 מציגה כחול <span class="ltr">#0B5FFF</span>. הטורקיז <span class="ltr">#007C80</span> הוא ברירת המחדל מגרסה 0.5.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>בתפריט מופיעה הודעה שפרטי הנגישות חסרים</h3></summary>
+    <div class="details-body">
+      <p>ההודעה מופיעה כשאין בתג אף אחד מארבעת הפרטים: כתובת ההצהרה, ושם, טלפון ודוא״ל של רכז הנגישות. מוסיפים אותם במחולל שלמעלה ומחליפים את התג באתר.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>התפריט לא מגיב כשבאפליקציה פתוח מסך חוסם</h3></summary>
+    <div class="details-body">
+      <p>אפליקציות שמסמנות <code>inert</code> על כל הילדים של <code>body</code>, חוץ מהשורש שלהן, משביתות גם את התוסף. המאפיין <code>data-mount</code> טוען את התוסף בתוך השורש של האפליקציה: <a href="/setup/reference/#mount">הסבר ודוגמה בעמוד ההגדרות</a>.</p>
+    </div>
+  </details>
+</div></div></section>
+
+<!-- ================= AI PROMPT ================= -->
+<section class="row" aria-labelledby="ai-h"><div class="wrap"><div class="doc">
+  <h2 id="ai-h">פרומפט לעורכי AI</h2>
+  <p class="dim">לאתרים שנבנים עם Claude Code, ‏Cursor, ‏Codex, ‏Lovable, ‏Base44, ‏Windsurf או Bolt. הפרומפט מבקש מהעוזר לשאול על פרטי הנגישות לפני ההתקנה, לא להמציא ערכים, לא לשנות דבר אחר באתר, ולא לכתוב טענות על עמידה בתקן.</p>
+
+  <details>
+    <summary>פתיחת הפרומפט</summary>
+    <div class="details-body">
+      <div class="code rtl" data-copy="הפרומפט">
+        <div class="code-bar"><span lang="en">prompt</span></div>
+        <pre tabindex="0" aria-label="פרומפט להעתקה לעורך AI">הוסף לאתר הזה את תוסף הנגישות שקוף (Shakuf).
+
+לפני שאתה מתחיל, שאל אותי את ארבע השאלות האלה וחכה לתשובות:
+  • מה הכתובת של עמוד הצהרת הנגישות באתר? אם עדיין אין עמוד כזה, אמור לי את זה במפורש.
+  • מה השם של רכז הנגישות?
+  • מה מספר הטלפון של רכז הנגישות?
+  • מה כתובת הדוא״ל של רכז הנגישות?
+
+אל תמציא ערכים ואל תשתמש בערכי דוגמה. מאפיין שאין לו תשובה אמיתית ממני לא נכנס לתג.
+
+מה לעשות אחר כך:
+
+1. הוסף את התג הזה לפני <span class="ltr">&lt;/body&gt;</span> בתבנית הראשית של האתר, כך שייטען בכל עמוד:
+<span class="ltr">&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;</span>
+   הוסף לתג רק את המאפיינים שקיבלתי עליהם תשובה, עם הערכים שנתתי:
+   <span class="ltr">data-statement-url</span> לכתובת ההצהרה, <span class="ltr">data-coordinator-name</span> לשם, <span class="ltr">data-coordinator-phone</span> לטלפון, <span class="ltr">data-coordinator-email</span> לדוא״ל.
+
+2. בפרויקט React, ‏Next.js, ‏Vue או Svelte, אל תוסיף את התג ל־JSX של רכיב בודד. הוסף אותו פעם אחת ל־layout הראשי או ל־index.html. ב־Next.js App Router השתמש ב־next/script עם strategy="afterInteractive" בתוך app/layout.tsx.
+
+3. אל תשנה שום דבר אחר באתר. אל תוסיף ARIA, אל תשנה כותרות, אל תוסיף טקסט חלופי לתמונות ואל תשנה סמנטיקה. התוסף משנה את התצוגה בלבד, ושינויים אוטומטיים אחרים עלולים לפגוע במי שעובד עם טכנולוגיה מסייעת.
+
+4. אם יש באתר Content-Security-Policy, ודא ש־script-src מתיר את cdn.jsdelivr.net ושב־style-src יש 'unsafe-inline', כי התוסף יוצר גיליונות סגנון משלו. connect-src לא נדרש, כי התוסף לא שולח בקשות רשת.
+
+מה לא לכתוב: אל תוסיף לאתר, לתיעוד או לקוד טקסט שטוען שהאתר ”עומד בתקן”, ”נגיש לפי ת״י 5568”, ”מוגן מתביעות” או ”נגיש ב־100%”. התוסף לא הופך אתר לנגיש. הוא משנה את התצוגה בלבד, אצל מבקרים שבוחרים בכך.
+
+בסוף, כתוב לי אילו קבצים שינית.</pre>
       </div>
-
-      <!-- The long per-option sections ship closed, so a phone gets a short page.
-           app.js opens them on wide screens (data-open-wide); the row links above
-           and any #fragment into them open the group they land in. -->
-      <details data-open-wide style="margin-top:28px">
-        <summary><h3>מתי צריך <code>data-mount</code></h3></summary>
-        <div class="details-body">
-          <p class="dim">
-            כברירת מחדל התוסף נטען כילד ישיר של <code>body</code>. אפליקציות רבות
-            ב-React או ב-Vue מסמנות <code>inert</code> על כל ילדי <code>body</code>
-            כשמוצג מסך חוסם, כמו עדכון גרסה כפוי, ניתוק מהרשת או מודאל מסך מלא,
-            ומחריגות רק את אלמנט השורש שלהן. במצב כזה התוסף מושבת בדיוק ברגע שבו המבקר תקוע
-            מול מסך חוסם ואולי דווקא זקוק לניגודיות גבוהה או לעצירת אנימציות.
-          </p>
-          <p class="dim">
-            הפתרון הוא להפנות את התוסף אל תוך אותו שורש:
-          </p>
-          <div class="code wrap" data-copy="התקנה עם data-mount">
-            <div class="code-bar"><span lang="en">html · data-mount</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="דוגמת קוד: התקנה עם data-mount"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
-            data-mount="#root" defer&gt;&lt;/script&gt;</code></pre>
-          </div>
-          <p class="dim">
-            אם הסלקטור שגוי או לא מתאים לאף אלמנט, התוסף נטען ל-<code>body</code>
-            כרגיל ורושם אזהרה ב-console. הוא לא ייעלם בגלל טעות הגדרה.
-          </p>
-
-          <div class="callout" style="margin-top:24px">
-            <strong>אל תעצבו את <code>#shakuf-root</code> עם transform, filter,
-            perspective, contain או will-change.</strong>
-            כל אחת מהן הופכת אותו ל-containing block עבור כפתור הפתיחה, שממוקם
-            <code>fixed</code>. התוצאה: הכפתור זז למקום לא צפוי, גולל יחד עם העמוד
-            ולפעמים יוצא מהמסך, בלי שגיאה ובלי סיבה גלויה.
-            <code>position: relative</code> רגיל בטוח ואינו עושה זאת.
-          </div>
-
-          <p class="dim" style="margin-top:24px">
-            <strong>מיקום בערימה.</strong> החל מ-0.3.1 התוסף כותב
-            <code>position</code> ו-<code>z-index</code> ישירות על אלמנט השורש שלו,
-            כדי ש-reset גורף באתר המארח (למשל <code>* { z-index: auto }</code>) לא
-            יבטל אותם בשקט ויסתיר את הכפתור מאחורי שכבות של האתר. אם אתם רוצים בכל
-            זאת לשלוט במיקום שלנו בערימה, למשל להעלות אותנו מעל שכבה משלכם או
-            להוריד אותנו מתחתיה, אפשר לגבור על כך במפורש:
-          </p>
-          <div class="code wrap" data-copy="כלל הערימה">
-            <div class="code-bar"><span lang="en">css</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="דוגמת קוד: העלאת התוסף מעל שכבות האתר"><code>#shakuf-root { position: relative !important; z-index: 10001 !important; }</code></pre>
-          </div>
-
-          <div class="callout" style="margin-top:24px">
-            <strong>אם הרכבתם אותנו עם <code>data-mount</code> בתוך אלמנט שיוצר
-            stacking context משלו, הכלל שלמעלה לא יעזור.</strong>
-            כשההסתרה מגיעה משכבה שיושבת מחוץ לאותו context, כל תת-העץ שלנו נצבע
-            ברמת אלמנט האב, ולכן שום <code>z-index</code> על
-            <code>#shakuf-root</code> אינו יכול לחלץ אותנו. נמדד מול overlay חיצוני:
-            גם הערך המקסימלי לא שינה דבר.
-            <br>
-            התיקון שייך לאלמנט שאליו הרכבתם ולא לנו. שתי דרכים עובדות: להעלות את
-            <strong>יעד ההרכבה עצמו</strong> מעל אותה שכבה, או להעביר את השכבה אל
-            תוכו. זו גם הסיבה שאין ולא יהיה <code>data-z-index</code>: הוא נראה כמו
-            הפתרון ונכשל בשקט בדיוק במקרה הזה.
-          </div>
-
-        </div>
-      </details>
-      <details data-open-wide>
-        <summary><h3><span id="motion-css">אנימציות: כשלאתר כבר יש מצב <code>prefers-reduced-motion</code> משלו</span></h3></summary>
-        <div class="details-body">
-          <p class="dim">
-            אין דרך שדף יגרום ל-<code>prefers-reduced-motion: reduce</code> להתקיים
-            מתוך קוד. זו הגדרה של מערכת ההפעלה של המבקר, ו-JavaScript לא יכול להדליק
-            אותה. לכן כשמבקר מפעיל אצלנו את ״עצירת אנימציות״, כל בלוק
-            <code>@media (prefers-reduced-motion: reduce)</code> שכתבתם נשאר כבוי,
-            כולל בלוקים שנכתבו בדיוק למצב הזה.
-          </p>
-          <p class="dim">
-            <strong><code>html[data-shakuf-motion="off"]</code> הוא סלקטור ציבורי
-            ויציב.</strong> אנחנו כותבים את המאפיין הזה על תגית <code>&lt;html&gt;</code>
-            כשהמבקר מפעיל את הפקד ומסירים אותו כשהוא מכבה. מותר לכתוב עליו CSS משלכם,
-            והוא לא ישתנה בלי גרסה ראשית חדשה. הכלל שלנו נוגע רק ב-<code>animation-*</code>,
-            ב-<code>transition-*</code> וב-<code>scroll-behavior</code>, ולכן שאר
-            ההצהרות שלכם עוברות לצידו בלי התנגשות:
-          </p>
-          <div class="code" data-copy="מצב רגיעה לשני המסלולים">
-            <div class="code-bar"><span lang="en">css</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="מצב רגיעה שמשרת גם את הגדרת מערכת ההפעלה וגם את הפקד של שקוף"><code>/* the still state, once for the OS setting */
-    @media (prefers-reduced-motion: reduce) {
-      .logos-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center }
-      .logos-track &gt; :nth-child(n+12) { display: none }
-      .logos-marquee { mask-image: none }
-    }
-
-    /* and once for the Shakuf control. animation is already handled for you. */
-    html[data-shakuf-motion="off"] .logos-track { width: auto; flex-wrap: wrap; justify-content: center }
-    html[data-shakuf-motion="off"] .logos-track &gt; :nth-child(n+12) { display: none }
-    html[data-shakuf-motion="off"] .logos-marquee { mask-image: none }</code></pre>
-          </div>
-          <p class="dim">
-            שתי הרשימות זהות, ואם אתם עובדים עם Sass או PostCSS אפשר לגזור אותן
-            מ-mixin אחד. למה זה שווה את הטרחה: קרוסלת לוגואים היא לרוב מסילה ברוחב
-            אלפי פיקסלים עם כמה עותקים של הרשימה, בתוך חלון <code>overflow: hidden</code>
-            עם דהייה בקצוות, וכל המנגנון הזה קיים רק כדי שהלולאה תיראה רציפה. עצירה
-            של האנימציה לבדה משאירה כמה לוגואים שנמוגים לתוך הדהייה, וזה נראה כמו
-            קרוסלה תקועה ולא כמו פריסה מכוונת. זה בדיוק המצב שה-<code>@media</code>
-            שלכם נכתב כדי למנוע.
-          </p>
-
-          <p class="dim" style="margin-top:28px">
-            <strong>וכשה-CSS שלכם צריך לנהל את האנימציה עצמה.</strong>
-            ההצהרות שלנו הן <code>!important</code>, ולכן המתכון שלמעלה עובד כל עוד
-            מצב הרגיעה שלכם לא נלחם עלינו על אותן תכונות. אם הוא כן, למשל אם אתם
-            רוצים להאט אנימציה במקום לעצור אותה או להשאיר מחוון טעינה מסתובב, אפשר
-            לומר לתוסף לא לגעת באלמנטים האלה מלכתחילה:
-          </p>
-          <div class="code wrap" data-copy="data-motion-exclude">
-            <div class="code-bar"><span lang="en">html</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="דוגמת קוד: data-motion-exclude"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget"
-            data-motion-exclude=".logos-track, .status-spinner"
-            defer&gt;&lt;/script&gt;</code></pre>
-          </div>
-          <p class="dim">
-            <strong>ההחרגה כוללת את הצאצאים.</strong> מסילת קרוסלה והפריטים שבתוכה
-            הם יחידה אחת, והחרגה שנעצרת באלמנט עצמו הייתה משאירה את הילדים תחת הכלל
-            שלנו ומפספסת את הנקודה. סלקטור לא חוקי, או ערך שמכיל סוגריים מסולסלים,
-            נדחה עם אזהרה ב-console והתוסף מתנהג כאילו לא הוגדר כלום. הערך נכתב לתוך
-            גיליון הסגנון שאנחנו מזריקים, ולכן הוא נבדק לפני.
-          </p>
-          <div class="callout" style="margin-top:20px">
-            <strong>החרגה היא ויתור, לא שיפור.</strong> אלמנט מוחרג מפסיק להגיב לפקד
-            ״עצירת אנימציות״ לגמרי, אלא אם ה-CSS שלכם מטפל בו בעצמו תחת
-            <code>html[data-shakuf-motion="off"]</code>. השתמשו בזה רק כשהמתכון שלמעלה
-            באמת לא מספיק.
-          </div>
-
-        </div>
-      </details>
-      <details data-open-wide>
-        <summary><h3>שליטה מתוך קוד</h3></summary>
-        <div class="details-body">
-          <p class="dim">
-            התקנה דרך תג <code>script</code> מגדירה את <code>window.shakuf</code>.
-            כל הפעולות סינכרוניות ואינן מבצעות בקשות רשת:
-          </p>
-          <div class="tablewrap" style="margin:20px 0" tabindex="0" role="region"
-               aria-label="שיטות ה-API של התוסף">
-            <table>
-              <caption class="sr-only">שיטות ה-API של התוסף</caption>
-              <thead><tr><th scope="col" lang="en">method</th><th scope="col">תיאור</th></tr></thead>
-              <tbody>
-                <tr><td class="v">open() · close() · toggle()</td><td>פתיחה וסגירה של החלונית</td></tr>
-                <tr><td class="v">hide() · show()</td><td>הסתרה והצגה של כפתור הפתיחה. ההעדפות שהמבקר כבר הפעיל נשארות פעילות</td></tr>
-                <tr><td class="v">hidden</td><td>האם הכפתור מוסתר כרגע</td></tr>
-                <tr><td class="v">reset()</td><td>איפוס כל ההגדרות, כמו הכפתור בחלונית</td></tr>
-                <tr><td class="v">getPrefs()</td><td>ההעדפות הנוכחיות של המבקר, כמזהה־פיצ׳ר → רמה. מוחזר עותק</td></tr>
-                <tr><td class="v">setPrefs(prefs)</td><td>שחזור פרופיל שמור. <strong>מחליף</strong> את כל ההעדפות ומחיל את התוצאה: מה שלא נכלל מכובה. מזהים לא מוכרים ורמות מחוץ לטווח נזרקים. לשינוי הגדרה בודדת: פרישׂה מעל <code>getPrefs()</code></td></tr>
-                <tr><td class="v">setLanguage(lang)</td><td><code>he</code> או <code>en</code>. מקבע את השפה ומפסיק לעקוב אחר <code>&lt;html lang&gt;</code></td></tr>
-                <tr><td class="v">lang</td><td>השפה הפעילה</td></tr>
-                <tr><td class="v">destroy()</td><td>הסרה מלאה של התוסף וביטול כל מה שהחיל</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="dim">
-            בהתקנה דרך npm אין <code>window.shakuf</code>. <code>mount()</code>
-            מחזיר את המופע עצמו, עם אותן שיטות. שם גם אפשר להעביר
-            <code>mount({ initialPrefs })</code>: העדפות פתיחה למבקר שאין לו עדיין
-            שמורות אצלנו, לאתרים שמחליפים תוסף נגישות אחר ולא רוצים לאפס בשקט את מי
-            שכבר הגדיר טקסט גדול או ניגודיות גבוהה. זהו <em>זרע</em> ולא דריסה: הוא
-            חל רק כשהאחסון שלנו ריק, ולכן אינו דורס בחירות שהמבקר עשה אחר כך.
-          </p>
-          <div class="callout" style="margin-top:20px">
-            <strong>לפני שמסנכרנים העדפות לשרת.</strong> התוסף עצמו לא שולח כלום
-            לשום מקום, ואין לו שרת. אם אתם שומרים את הפלט של <code>getPrefs()</code>
-            בפרופיל משתמש, זו החלטה שלכם ותחת מדיניות הפרטיות שלכם. שווה לדעת
-            שערכים כמו ״ניגודיות גבוהה״ או ״גופן ידידותי לדיסלקציה״ ניתנים לפירוש
-            כמסקנה על מוגבלות, כלומר מידע רגיש. זו הסיבה שאנחנו לא נוגעים בהם.
-          </div>
-          <p class="dim">
-            כדי להחיל העדפה שמורה כבר בטעינה, האזינו לאירוע
-            <code>shakuf:ready</code> על <code>document</code>. האירוע נורה בתוך
-            הטעינה, לפני ש-<code>window.shakuf</code> קיים, ולכן המופע מגיע בתוך
-            <code>event.detail</code>:
-          </p>
-          <div class="code" data-copy="האזנה לאירוע shakuf:ready">
-            <div class="code-bar"><span lang="en">js</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="דוגמת קוד: האזנה לאירוע shakuf:ready"><code>document.addEventListener('shakuf:ready', function (e) {
-      if (userPrefersHidden) e.detail.hide();
-    });</code></pre>
-          </div>
-          <p class="dim">
-            אם אתם כבר יודעים מראש שהכפתור צריך להיות מוסתר, עדיף
-            <code>data-hidden</code>, שחוסך את ההבהוב.
-          </p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ================= TECHNICAL ================= -->
-  <section class="rule" aria-labelledby="tech-h">
-    <div class="wrap-text">
-      <h2 id="tech-h">פרטים טכניים</h2>
-
-      <details open>
-        <summary>מה התוסף עושה לעמוד</summary>
-        <div class="details-body">
-          <p>
-            מוסיף ל-<code>&lt;body&gt;</code> שני אלמנטים: התוסף עצמו, בתוך
-            <strong>Shadow DOM</strong> כך שהעיצוב שלו לא יכול לדלוף לאתר ולא יכול
-            להישבר ממנו, ואזור הכרזות סמוי לקוראי מסך. ל-<code>&lt;head&gt;</code>
-            הוא מוסיף גיליון סגנון אחד. ההתאמות מיושמות דרך מאפייני
-            <code>data-shakuf-*</code> על תגית <code>&lt;html&gt;</code>.
-          </p>
-          <p>
-            התוסף <strong>אינו</strong> משנה ARIA, roles או סמנטיקה, ואינו מתערב
-            בטכנולוגיה מסייעת של המבקר. כל שינוי הפיך לחלוטין בלחיצה על ״איפוס״.
-          </p>
-        </div>
-      </details>
-
-      <details>
-        <summary>בקשות רשת ופרטיות</summary>
-        <div class="details-body">
-          <p>
-            אפס. אין שרת, אין חשבון, אין מפתח רישוי, אין טלמטריה. ההעדפות נשמרות
-            ב-<code>localStorage</code> על הדומיין שלכם בלבד. משמעות מעשית: התוסף
-            עצמו אינו יוצר יחסי מעבד-מידע ואינו מוסיף דבר לבאנר הקוקיז.
-          </p>
-          <p>
-            <strong>אבל הקובץ עצמו מגיע מ-jsDelivr.</strong> התוסף לא מבצע
-            בקשות, ובכל זאת הדפדפן של המבקר פונה ל-<code>cdn.jsdelivr.net</code>
-            כדי להוריד את הסקריפט, ובפנייה הזו נחשפות כתובת ה-IP שלו ומחרוזת
-            הדפדפן. זה נכון לכל ספרייה שנטענת מ-CDN, אבל שווה לומר אותו במפורש:
-            <strong>אם מדיניות הפרטיות שלכם מונה צדדים שלישיים בשמם, jsDelivr
-            שייך לרשימה הזו.</strong> אתרים שמעדיפים לא להוסיף צד שלישי יכולים
-            לארח את הקובץ אצלם, ואז אין פנייה חיצונית כלל. ראו
-            <a href="#selfhost">אירוח עצמי</a> למטה.
-          </p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Content-Security-Policy</summary>
-        <div class="details-body">
-          <p>אם באתר יש CSP, צריך להתיר את מקור הסקריפט <strong>וגם</strong> סגנונות מוטמעים. התוסף יוצר שני גיליונות סגנון משלו, אחד בתוך ה-Shadow DOM ואחד ב-<code>&lt;head&gt;</code>, ו-<code>style-src</code> חל על שניהם. בלי זה החלונית מופיעה בלי עיצוב וההתאמות לא חלות.</p>
-          <div class="code wrap" data-copy="הנחיית CSP">
-            <div class="code-bar"><span lang="en">csp</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="דוגמת CSP"><code>script-src 'self' https://cdn.jsdelivr.net;
-style-src 'self' 'unsafe-inline';</code></pre>
-          </div>
-          <p>
-            אין צורך ב-<code>connect-src</code>, כי התוסף לא מבצע בקשות.
-            אם אתם מארחים את הקובץ אצלכם, <code>script-src 'self'</code> מספיק
-            ואפשר להשמיט את jsDelivr לגמרי. <code>style-src</code> נשאר כמו למעלה. ראו <a href="#selfhost">אירוח עצמי</a>.
-          </p>
-        </div>
-      </details>
-
-      <details>
-        <summary>גודל, ביצועים ונעיצת גרסה</summary>
-        <div class="details-body">
-          <p>
-            כ-15KB דחוס (gzip), ללא תלויות בזמן ריצה. נטען עם <code>defer</code>
-            ולכן אינו חוסם את הצגת העמוד. חלונית ההגדרות נבנית רק כשהמבקר פותח
-            אותה בפועל.
-          </p>
-
-          <p>
-            <strong>הכתובת בלי מספר גרסה מושכת תמיד את האחרונה, וזו ההמלצה.</strong>
-            כך תיקונים מגיעים אליכם בלי לגעת בקוד, וזה משנה: בגרסאות
-            0.1.0–0.2.0 ארבע הגדרות צבע לא עשו כלום כשהופעלו לבדן, בגרסאות שלפני 0.3.1
-            כפתור הפתיחה היה עלול להיעלם מאחורי שכבות של האתר, ובגרסאות שלפני
-            0.4.0 ״עצירת אנימציות״ הייתה עלולה להעלים תוכן שמופיע דרך אנימציה
-            במקום רק לעצור אותו. מי שנעץ גרסה נשאר עם התקלות עד שיעדכן ידנית.
-          </p>
-          <p class="dim">
-            כמה זמן לוקח לתיקון להגיע: הקובץ נשמר במטמון הדפדפן של המבקר לשבוע,
-            ובשרתי ה-CDN לכ-12 שעות. כלומר מבקר שכבר טען את הסקריפט יקבל גרסה
-            מתוקנת תוך ימים ולא מיידית. אנחנו מנקים את מטמון ה-CDN בכל שחרור,
-            כך שהחלק שבשליטתנו קורה מיד.
-          </p>
-
-          <p>
-            <strong>נעיצת גרסה</strong> נכונה אם אתם צריכים שליטה בשינויים:
-            סביבות מבוקרות, בדיקות רגרסיה, או מדיניות אבטחה שדורשת
-            <code>integrity</code> (אפשרי רק על כתובת עם גרסה מדויקת, כי התוכן
-            חייב להיות קבוע). המחיר: <strong>אתם אחראים לעדכן</strong>, כולל
-            תיקוני נגישות. עקבו אחרי <a href="/changelog/">היומן</a>.
-          </p>
-          <div class="code wrap" data-copy="נעיצת גרסה">
-            <div class="code-bar"><span lang="en">html · pinned</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2" defer&gt;&lt;/script&gt;</code></pre>
-          </div>
-          <p class="dim">
-            אפשר גם לנעוץ טווח: <code>@0.4</code> מקבל תיקוני תיקון בלבד ולא
-            פיצ׳רים חדשים. פשרה סבירה בין השניים.
-          </p>
-
-          <h3 id="selfhost" style="margin-top:32px;font-size:17px">אירוח עצמי</h3>
-          <p>
-            שתי סיבות טובות לארח את הקובץ אצלכם: מדיניות פרטיות שלא רוצה להוסיף
-            צד שלישי, ומדיניות אבטחה שדורשת <code>integrity</code>. שימו לב
-            שהשנייה מחייבת גם נעיצת גרסה, כי חישוב ה-hash אפשרי רק על תוכן קבוע,
-            ולכן היא סותרת את ההמלצה שלמעלה. זו החלטה לגיטימית, ובלבד שתדעו
-            שאתם לוקחים על עצמכם את העדכונים.
-          </p>
-          <div class="code" data-copy="אירוח עצמי">
-            <div class="code-bar"><span lang="en">shell</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="הורדת הקובץ לאירוח עצמי"><code>curl -o assets/shakuf.js \
-  https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2</code></pre>
-          </div>
-          <div class="code wrap" data-copy="תג לאירוח עצמי">
-            <div class="code-bar"><span lang="en">html · self-hosted</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="תג script לאירוח עצמי"><code>&lt;script src="/assets/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
-          </div>
-          <p class="dim">
-            ה-<code>script-src</code> הופך ל-<code>'self'</code> ואפשר להוריד את
-            <code>cdn.jsdelivr.net</code> ממנו. אין שינוי אחר בהתנהגות: כל
-            ההגדרות נקראות מתג ה-script בדיוק כמו קודם.
-          </p>
-          <p class="dim">
-            למי שנשאר על ה-CDN וצריך <code>integrity</code>, אפשר לחשב את
-            ה-hash מהגרסה הנעוצה:
-          </p>
-          <div class="code" data-copy="חישוב hash ל-SRI">
-            <div class="code-bar"><span lang="en">shell</span></div>
-            <pre dir="ltr" tabindex="0" role="region" aria-label="חישוב hash עבור Subresource Integrity"><code>curl -sL https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.4.2 \
-  | openssl dgst -sha384 -binary | openssl base64 -A</code></pre>
-          </div>
-          <p class="dim">
-            ואז <code>integrity="sha384-<em>התוצאה</em>"</code> יחד עם
-            <code>crossorigin="anonymous"</code> על התג. עדכון גרסה מחייב חישוב
-            מחדש, אחרת הדפדפן יסרב לטעון את הקובץ והתוסף פשוט לא יופיע.
-          </p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ================= AFTER ================= -->
-  <section class="rule" aria-labelledby="after-h">
-    <div class="wrap-text">
-      <h2 id="after-h">מה עוד צריך כדי באמת להיות נגישים</h2>
-      <p class="dim">
-        התוסף הוא הצעד הקטן. אלה הדברים שהוא <strong>לא</strong> עושה, ושהדין
-        מחייב בהם אתרים רבים:
-      </p>
-
-      <ol class="steps" style="margin-top:30px">
-        <li><div><h3>תיקון האתר עצמו</h3><p class="dim">ניווט מקלדת מלא, טקסט חלופי לתמונות, תוויות לשדות טופס, ניגודיות מספקת, מבנה כותרות תקין, לפי ת״י 5568 (WCAG 2.1 AA).</p></div></li>
-        <li><div><h3>פרסום הצהרת נגישות</h3><p class="dim">עמוד ייעודי ומתוארך שמפרט את מצב הנגישות באתר, את ההתאמות שבוצעו ואת המגבלות הידועות.</p></div></li>
-        <li><div><h3>מינוי רכז נגישות</h3><p class="dim">כשהחובה חלה על האתר: אדם בשם ובפרטי קשר, לא כתובת כללית.</p></div></li>
-        <li><div><h3>ערוץ פניות שעובד</h3><p class="dim">ושמישהו באמת עונה בו.</p></div></li>
-        <li><div><h3>בדיקה של מורשה נגישות</h3><p class="dim">בדיקה חיצונית מקצועית. שקוף אינו תחליף לה, ואיננו מורשי נגישות.</p></div></li>
-      </ol>
-
-      <div class="btn-row" style="margin-top:34px">
-        <a class="btn btn-line" href="/#limits">פירוט הדרישות והחשיפה</a>
+      <div class="callout">
+        <p>סעיף 3 נמצא שם בכוונה. עוזרי קוד נוטים להוסיף תיקוני נגישות אוטומטיים, כמו ARIA, טקסט חלופי מנוחש או שינוי של כותרות, ושינויים כאלה עלולים לקלקל את האתר למי שעובד עם קורא מסך.</p>
       </div>
     </div>
-  </section>
+  </details>
+</div></div></section>
+
+<!-- ================= MORE ================= -->
+<section class="row" aria-labelledby="more-h"><div class="wrap"><div class="doc">
+  <h2 id="more-h">עוד על ההתקנה</h2>
+  <p><a class="lnk" href="/setup/reference/">כל ההגדרות, ה־API, ‏CSP ואירוח עצמי</a></p>
+  <p class="dim">מה תוסף נגישות עושה ומה לא, לפי המקורות: <a href="/law/">האם תוסף נגישות מספיק?</a></p>
+</div></div></section>
 
 </main>
 
 <!-- FOOTER:START — generated from site/_partials/footer.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<footer class="site-footer">
-  <div class="wrap">
-    <nav aria-label="קישורי האתר">
-      <ul class="foot-links">
-        <li><a href="/setup/">מדריך התקנה</a></li>
-        <li><a href="/disclaimer/">הבהרה</a></li>
-        <li><a href="/terms/">תנאי שימוש</a></li>
-        <li><a href="/accessibility/">הצהרת נגישות</a></li>
-        <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a class="ext" href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a class="ext" href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-      </ul>
-    </nav>
-    <p>
-      שקוף מתאים את התצוגה בלבד ואינו מבטיח עמידה בת״י 5568. הנגשה מלאה מחייבת
-      תיקונים באתר עצמו, פרסום הצהרת נגישות, מינוי רכז נגישות ובדיקה של מורשה
-      נגישות. האחריות לעמידה בדין חלה על בעל האתר בלבד.
-    </p>
+<footer class="foot">
+  <div class="wrap cells c-foot">
+    <div>
+      <a class="brand" href="/"><svg aria-hidden="true" width="71" height="32" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+      <p class="about">תוסף נגישות חינמי בקוד פתוח. משנה את התצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר עצמו.</p>
+    </div>
+    <nav aria-labelledby="f-install"><h2 id="f-install">התקנה</h2><ul><li><a href="/setup/">מדריך התקנה</a></li><li><a href="/setup/reference/">כל ההגדרות</a></li><li><a href="/changelog/">יומן גרסאות</a></li></ul></nav>
+    <nav aria-labelledby="f-explain"><h2 id="f-explain">הסברים</h2><ul><li><a href="/law/">האם תוסף מספיק?</a></li><li><a href="/disclaimer/">הבהרה</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></nav>
+    <nav aria-labelledby="f-more"><h2 id="f-more">עוד</h2><ul><li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="/terms/">תנאי שימוש</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></nav>
   </div>
 </footer>
 <!-- FOOTER:END -->
 
-<script src="/app.js?v=f9478d54" defer></script>
-<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#1e4fd8" defer></script>
+<script src="/app.js?v=5c9c11ee" defer></script>
+<script src="/accent.js?v=50b434a5" defer></script>
+<script src="/setup.js?v=8e3eb2a5" defer></script>
+<script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" defer></script>
 </body>
 </html>
