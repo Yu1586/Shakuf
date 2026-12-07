@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 7 accepted, Phase 8 started
+
+Yuval: "move to phase 8". The three Phase 7 questions (remove "טיוטה" from `/law/`, the widget's `infoMissing` legal sentence, the npm README and panel em-dash labels) were not answered; they stay open and go into the final report. `/law/` stays draft. Phase 8 scope: full tests of widget and site (including after the demo resize, forced colours / Windows contrast themes, reduced motion, keyboard, hostile hosts, phones), a check of every hard constraint H1–H14, the NVDA test as far as it can be run here (otherwise a script for Yuval), fixes for what fails, and the final report.
+
 ## 2026-12-07 · Phase 7 built, at its gate
 
 Built and checked by a fresh reviewer (2 blockers and 9 should-fixes found, all fixed). Glossary in `glossary.md` (the menu is "תפריט הנגישות"). Copy lint runs in `build:site` and fails on a hit; 7 allowlisted lines, each with a reason. Site and docs are written as if widget 0.5 is on npm, since the site deploys only after it; the changelog date `[תאריך השחרור]` is set at release. JSON-LD on every page; IndexNow key at the site root and `scripts/indexnow.mjs` (dry run unless `--send`, Yuval runs it after a deploy). `/law/` is now questions and answers, still "טיוטה"; a lint rule keeps its three facts identical to the shared partial. Open for Yuval: approve the `/law/` wording; keep or soften the widget's `infoMissing` legal sentence (predates Phase 7, not in the verified facts); the npm README and the panel's em-dash aria-labels are not yet under the rules. Release gate: the NVDA test (H12) in Phase 8 before deploy.
