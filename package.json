@@ -12,7 +12,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "size": "npm run size --workspace=@shakuf-widget/widget",
     "test": "npm run test --workspace=@shakuf-widget/widget",
-    "build:site": "npm run build && node -e \"['shakuf.js','shakuf.js.map'].forEach(f=>require('fs').copyFileSync('packages/core/dist/'+f,'site/'+f))\" && node scripts/build-site-partials.mjs"
+    "build:site": "npm run build && node -e \"['shakuf.js','shakuf.js.map'].forEach(f=>require('fs').copyFileSync('packages/core/dist/'+f,'site/'+f))\" && node scripts/build-site-partials.mjs && node scripts/copy-lint.mjs --self-test && node scripts/copy-lint.mjs"
   },
   "engines": {
     "node": ">=20"

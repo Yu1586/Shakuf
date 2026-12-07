@@ -1,0 +1,6 @@
+[
+  { "file": "bad.html", "errors": ["compliance-claim:5", "first-person:6", "gershayim-quote:7", "gershayim-quote:7", "emdash-he:8", "compliance-claim:9", "compliance-claim:10", "first-person:11", "compliance-claim:12", "compliance-claim:13", "compliance-claim:14", "compliance-claim:15", "compliance-claim:16", "compliance-claim:17", "compliance-claim:18", "compliance-claim:19", "compliance-claim:20", "compliance-claim:21", "compliance-claim:22", "compliance-claim:23", "emdash-he:24", "emdash-he:25"] },
+  { "file": "good.html", "errors": [] },
+  { "file": "pack.ts", "as": "packages/core/src/i18n/he.ts", "errors": ["compliance-claim:4", "panel-term:4", "panel-term:4", "panel-term:5"] },
+  { "file": "doc.md", "errors": ["gershayim-quote:11", "gershayim-quote:11"] }
+]
