@@ -89,7 +89,7 @@ export const HE = {
   coordinatorPhone: 'טלפון',
   coordinatorEmail: 'דוא״ל',
   infoMissing:
-    'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
+    'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה.',
 
   // ---- Disclaimer — mandatory, not configurable ------------------------
   // Tightened deliberately. The two load-bearing claims are kept verbatim —

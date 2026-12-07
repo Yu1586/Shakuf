@@ -6,18 +6,6 @@
     "reason": "History: quotes, word for word, what the 0.4.1 panel announced. 0.5 changed the format to \"label: value\"."
   },
   {
-    "file": "packages/core/src/i18n/he.ts",
-    "rule": "panel-term",
-    "snippet": "הדין הישראלי מחייב אתרים רבים",
-    "reason": "infoMissing states a duty of site owners and makes no claim about the widget. Its legal sentence is not yet in research/_verification.md; open question for Yuval (phase7.md)."
-  },
-  {
-    "file": "packages/core/src/i18n/en.ts",
-    "rule": "panel-term",
-    "snippet": "Israeli law requires many websites",
-    "reason": "English twin of the Hebrew infoMissing entry above; same open question."
-  },
-  {
     "file": "packages/core/src/ui/panel.ts",
     "rule": "emdash-he",
     "snippet": "`${word} — ${f.label}`",

@@ -134,9 +134,10 @@ disclaimer and attribution text; printing never shows the widget.
   on this page" (Phase 8). An open list is refilled when the menu reopens.
 
 ### Text
-- The missing-details notice is impersonal: "פרטי הצהרת הנגישות ורכז הנגישות לא
-  הוגדרו באתר הזה. …" / "No accessibility statement or coordinator details are
-  set on this site. …". It used to start "בעל האתר לא הגדיר…" / "The site owner
+- The missing-details notice is impersonal and states no legal duty: "פרטי הצהרת
+  הנגישות ורכז הנגישות לא הוגדרו באתר הזה." / "No accessibility statement or
+  coordinator details are set on this site." The second sentence, about what
+  Israeli law requires, is removed (not in the verified sources). It used to start "בעל האתר לא הגדיר…" / "The site owner
   has not provided…".
 
 ### Motion
@@ -210,7 +211,7 @@ disclaimer and attribution text; printing never shows the widget.
     and others) no longer matches.
 - **Browser floor**: Safari 14.1, Chrome 88, Firefox 85. The panel CSS is built
   for those targets with lightningcss (a new devDependency, build time only).
-- **Size**: `dist/shakuf.js` is 21.26 KB gzip (18.77 KB brotli), measured on
+- **Size**: `dist/shakuf.js` is 21.15 KB gzip (18.77 KB brotli), measured on
   2026-12-07 after the Phase 8 fixes (focus-cover, sheet floor, toast, z-index,
   tab stop, singular counts), which cost 0.51 KB over the Phase 7 build's
   20.75 KB. Inline mode cost 0.52 KB gzip over the rebuild's 20.25 KB. 0.4.2 measured

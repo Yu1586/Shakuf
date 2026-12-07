@@ -702,7 +702,7 @@ describe('site accessibility section', () => {
     expect(tabs()[4]!.textContent).toBe('באתר');
     expect(infoRows()).toEqual([]);
     expect(infoSection().querySelector('.sk-missing')?.textContent).toBe(
-      'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה. הדין הישראלי מחייב אתרים רבים לפרסם הצהרת נגישות ולמנות רכז נגישות.',
+      'פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה.',
     );
   });
 
@@ -713,7 +713,7 @@ describe('site accessibility section', () => {
     w.open();
     expect(tabs()[4]!.textContent).toBe('Site');
     expect(infoSection().querySelector('.sk-missing')?.textContent).toBe(
-      'No accessibility statement or coordinator details are set on this site. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
+      'No accessibility statement or coordinator details are set on this site.',
     );
   });
 

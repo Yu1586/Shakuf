@@ -11,9 +11,9 @@ import type { Strings } from './index.js';
  *    the tool makes a site accessible, compliant, or protected from claims. The
  *    standard is named in English as "SI 5568", the official designation of
  *    ת״י 5568.
- * 2. `infoMissing` — states an Israeli legal requirement to an English reader
- *    who may not know it applies to them. It describes the site owner's duty,
- *    never ours, and never implies this widget discharges it.
+ * 2. `infoMissing` — says only that the details are not set. It states no
+ *    legal duty (Yuval's decision 2026-12-07: no legal sentence that is not
+ *    in the verified sources).
  *
  * One deliberate divergence from a literal reading: the Hebrew `textAlign` says
  * "align text right", which is correct in Hebrew because start-alignment *is*
@@ -93,7 +93,7 @@ export const EN: Strings = {
   coordinatorPhone: 'Phone',
   coordinatorEmail: 'Email',
   infoMissing:
-    'No accessibility statement or coordinator details are set on this site. Israeli law requires many websites to publish an accessibility statement and appoint an accessibility coordinator.',
+    'No accessibility statement or coordinator details are set on this site.',
 
   // ---- Disclaimer — mandatory, not configurable ------------------------
   disclaimerShort: 'This tool adjusts display only',

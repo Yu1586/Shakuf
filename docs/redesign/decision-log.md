@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Final report decisions 2, 4 and 5
+
+Yuval: "approve 2, 4 and keep inline mode".
+- **2:** `infoMissing` shortened in both packs to "פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה." / "No accessibility statement or coordinator details are set on this site." The legal sentence is gone, and so are its two copy-lint allowlist entries. Size 21.26 → 21.15 KB, updated on every page and doc.
+- **4:** approved: the hide toast and the phone sheet close when focus moves to the page; below about 550 px of height the sheet keeps at least 300 px.
+- **5:** inline mode (`data-inline`) stays as an installer option in 0.5.
+Still open: NVDA (release gate), `/law/` wording, the panel's em-dash labels and title.
+
 ## 2026-12-07 · Bytes logged (H8)
 
 Widget size per step: spike 20.19 KB; Phase 6 rebuild 20.25 KB; plus inline mode 20.77 KB (+0.52 KB, includes the motion bridge, whose own cost the spike measured at 47 B gzip); Phase 7 strings 20.75 KB (−0.02 KB); Phase 8 fixes 21.26 KB (+0.51 KB: focus-cover for sticky headers, the phone sheet closing on page focus, the short-screen floor, the toast closing on page focus, `data-z-index`, the early live region). 0.74 KB left under 22 KB.

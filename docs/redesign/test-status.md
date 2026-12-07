@@ -1,6 +1,6 @@
 # Test status
 
-**Current (2026-12-07, after the Phase 8 fixes):** `npm test` runs **13 files, 405 tests, all pass**; `npm run typecheck` passes; `npm run size` is **21.26 KB gzip** (18.77 KB brotli, 97% of the 22 KB budget, 0.74 KB headroom). `npm run build:site` passes with the copy lint at 0 errors. Details at the end of this file. The sections below are kept as history.
+**Current (2026-12-07, after the Phase 8 fixes):** `npm test` runs **13 files, 405 tests, all pass**; `npm run typecheck` passes; `npm run size` is **21.15 KB gzip** (18.69 KB brotli, 96% of the 22 KB budget, 0.85 KB headroom). `npm run build:site` passes with the copy lint at 0 errors. Details at the end of this file. The sections below are kept as history.
 
 ## Before any redesign change
 

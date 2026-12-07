@@ -12,7 +12,7 @@ Branch `redesign/phase-1`, 49 commits ahead of `main`, 113 files changed (+17.5k
 - The panel stays inside a shadow DOM with an inner wrapper, which fixes the live bug where host CSS leaked into the panel.
 - New options for installers: `data-theme`, `data-inline`, `data-z-index`.
 - Focus is never hidden: when focus is on the page, the panel, the phone sheet and the hide toast get out of the way. The panel stays usable at 400% zoom and on short screens.
-- 21.26 KB gzip in one file (limit 22 KB). 405 tests.
+- 21.15 KB gzip in one file (limit 22 KB). 405 tests.
 - Every user-visible change is listed in [widget-changes.md](widget-changes.md).
 
 **Site** (`site/`)
@@ -58,19 +58,16 @@ Full reports (local, gitignored) are in `after/phase8/`: `widget.md`, `site.md`,
 ## Decisions for Yuval
 
 1. **`/law/` wording.** Approve it, and four draft steps get reversed: the "טיוטה" mark, `noindex`, the sitemap entry and IndexNow, and the FAQPage JSON-LD.
-2. **The widget's `infoMissing` text.** It says Israeli law requires many sites to publish a statement and appoint a coordinator, and no verified source covers that. Both language versions are built into the widget file, so they must be settled before publishing. Proposed replacements: "פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה." and "No accessibility statement or coordinator details are set on this site."
+2. ~~The widget's `infoMissing` text.~~ **Decided 2026-12-07:** shortened to "פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה." / "No accessibility statement or coordinator details are set on this site." (no legal sentence).
 3. **Panel labels.** Em dashes in some screen-reader labels, and the panel title wording (widget nits N2 and N3).
-4. **Three behaviour changes made in Phase 8 to keep focus visible** (WCAG 2.4.11). Each one changes how a feature behaves, so each needs your OK:
-   - The "hide for this visit" toast now closes when focus moves to the page (design-system §7.13, amended).
-   - The phone sheet now closes when focus moves to the page (design-system §7, "3. Panel shell", "Focus leaving the sheet").
-   - Below about 550 px of height the sheet keeps at least 300 px, overriding the "leave 250 px of page" rule. The alternative is a menu too small to use; the trade-off is that little of the page shows behind it while it is open (same section, "Short screens").
-5. **Inline mode (`data-inline`).** It was built for the docked hero, which the scripted demo replaced. It has no launcher, which strains H13. Keep it as an installer option, or drop it before 0.5 ships? Dropping it removes a feature, so this is your decision.
+4. ~~Three behaviour changes made in Phase 8 to keep focus visible.~~ **Approved 2026-12-07:** the hide toast and the phone sheet close when focus moves to the page; below about 550 px of height the sheet keeps at least 300 px.
+5. ~~Inline mode (`data-inline`).~~ **Decided 2026-12-07:** kept as an installer option in 0.5.
 6. **The motion bridge (`html[data-motion]`).** It lets a host page's own pause stop the widget's motion. The site no longer uses it. It is kept, as a Phase 5 feature for host sites.
 
 ## Release order (you run every step)
 
 1. Run the NVDA script (`after/phase8/nvda-script.md`) and record the result (H12). Steps 1, 5 and 11 confirm fixes from this round.
-2. Settle decision 2. If either string changes, re-run `npm test` and `npm run size`.
+2. Decision 2 is settled and applied (tests and size re-run: 405 pass, 21.15 KB).
 3. Bump `packages/core/package.json` to 0.5.0. Rebuild with `npm run build:site` and check that the size on the pages still matches.
 4. Merge `redesign/phase-1` into `main`. Then `npm publish` from `packages/core`, and check that `cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0` loads.
 5. Replace `[תאריך השחרור]` in `/changelog/`.

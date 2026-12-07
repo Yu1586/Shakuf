@@ -18,7 +18,7 @@ There is no sign-up, no login, no onboarding, no dashboard, no roles, no plans a
 | Language | TypeScript 5.7 (widget); hand-written HTML, CSS and JS (site) |
 | Widget build | tsup 8 (esbuild). Two outputs: `dist/shakuf.js` IIFE for the script tag, and `dist/index.js` ESM with `.d.ts` for bundlers. The panel CSS is a string in `ui/styles.ts`, minified at build time with lightningcss for the browser floor (Safari 14.1, Chrome 88, Firefox 85). Class and custom-property names are shortened. The build fails if `dist/` has a `.css` file |
 | Runtime deps | None |
-| Size gate | `scripts/size.mjs`: 22 KB gzip budget on `shakuf.js`. Measured 21.26 KB (97%), 0.74 KB headroom |
+| Size gate | `scripts/size.mjs`: 22 KB gzip budget on `shakuf.js`. Measured 21.15 KB (96%), 0.85 KB headroom |
 | Tests | Vitest 5 + jsdom, `packages/core/test/`: 13 files, 405 tests. `npm test` = build, tests, size gate |
 | Site build | `npm run build:site` runs four steps: the widget build; a copy of `shakuf.js` into `site/`; `scripts/build-site-partials.mjs`, which injects partials, sets `aria-current`, writes `?v=<hash>` on CSS and JS, and regenerates the sitemap `lastmod` from git, skipping draft pages; and `scripts/copy-lint.mjs` (a self-test, then the lint), which fails the build on a hit |
 | Copy lint | `scripts/copy-lint.mjs` with `copy-lint-allow.json` and fixtures. It checks claims, quotes, dashes and voice, and keeps the law facts on every page identical to `_partials/law-facts.html` |
