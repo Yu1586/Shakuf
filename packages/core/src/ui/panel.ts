@@ -120,7 +120,9 @@ export class Panel {
       lang,
     });
 
-    const head = el('header', { class: 'sk-head' }, [markIcon(), this.title]);
+    // A div, not <header>: inside a region, Chrome exposes <header> as a second
+    // `banner` landmark on the page (Phase 8, widget S2).
+    const head = el('div', { class: 'sk-head' }, [markIcon(), this.title]);
     if (!this.view.inline) {
       const closeBtn = el('button', { type: 'button', class: 'sk-close' }, [closeIcon(), t().close]);
       closeBtn.addEventListener('click', () => this.handlers.close());
@@ -173,6 +175,10 @@ export class Panel {
         views[j]!.hidden = i !== j;
       });
       body.setAttribute('aria-labelledby', tabs[i]!.id);
+      // A tab panel with nothing focusable in it (the site tab with no details
+      // set) is a Tab stop itself, so its text is reached in focus mode (APG).
+      if (views[i]!.querySelector('a[href],button')) body.removeAttribute('tabindex');
+      else body.tabIndex = 0;
       if (focus) tabs[i]!.focus();
     };
 
@@ -455,9 +461,11 @@ export class Panel {
       btn.setAttribute('aria-expanded', String(open));
       list.hidden = !open;
     });
-    // Keep the counts honest without opening: refresh them on every sync.
+    // Keep the counts honest without opening: refresh them on every sync. A
+    // list left open is refilled, so it matches its count when the menu reopens.
     this.syncers.push(() => {
-      countEl.textContent = count(read().length);
+      if (btn.getAttribute('aria-expanded') === 'true') fill();
+      else countEl.textContent = count(read().length);
     });
     return el('div', {}, [btn, list]);
   }

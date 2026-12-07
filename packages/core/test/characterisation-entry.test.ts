@@ -215,6 +215,17 @@ describe('script tag: data-* attributes', () => {
     expect(window.shakuf!.hidden).toBe(hidden);
   });
 
+  // NEW IN PHASE 8: data-z-index (principle 17, Phase 3 gate)
+  it('data-z-index="1000" sets the host stacking level; a bad value warns once and keeps 2147483000', async () => {
+    await load({ 'data-z-index': ' 1000 ' });
+    expect(root().style.zIndex).toBe('1000');
+    expect(warnings()).toEqual([]);
+    window.shakuf!.destroy();
+    await load({ 'data-z-index': 'top' });
+    expect(root().style.zIndex).toBe('2147483000');
+    expect(warnings()).toEqual(['[shakuf] z-index ignored: top']);
+  });
+
   it('data-hidden absent → shown', async () => {
     await load({ 'data-position': 'top-left' });
     expect(launcher().hidden).toBe(false);

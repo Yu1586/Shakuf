@@ -45,7 +45,6 @@ const PAGES = {
   'site/index.html': '/',
   'site/setup/index.html': '/setup/',
   'site/setup/reference/index.html': '/setup/reference/',
-  'site/law/index.html': '/law/',
   'site/disclaimer/index.html': '/disclaimer/',
   'site/terms/index.html': '/terms/',
   'site/changelog/index.html': '/changelog/',
@@ -55,6 +54,11 @@ const PAGES = {
   'site/setup.md': '/setup.md',
   'site/setup.en.md': '/setup.en.md',
 };
+
+// Pages that exist but must not be sent while they are drafts. /law/ carries the "טיוטה" mark and is
+// noindex until Yuval approves its wording; when he removes the mark, move it back into PAGES (and drop
+// the noindex, restore its FAQPage JSON-LD and its sitemap entry; see the comment in site/law/index.html).
+const DRAFTS = new Set(['/law/']);
 
 function key() {
   const files = readdirSync(join(ROOT, 'site')).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
@@ -81,6 +85,8 @@ async function main() {
   const paths = explicit.length
     ? explicit.map((u) => (u.startsWith(ORIGIN) ? u.slice(ORIGIN.length) : u.replace(/^[A-Za-z]:[\\/].*?[\\/]Git(?=\/)/, '')))
     : changedSince(since);
+  const drafts = paths.filter((p) => DRAFTS.has(p));
+  if (drafts.length) { console.error(`draft, not sent until approved: ${drafts.join(', ')}`); process.exit(1); }
   const bad = paths.filter((p) => !Object.values(PAGES).includes(p));
   if (bad.length) { console.error(`not a page of this site: ${bad.join(', ')}`); process.exit(1); }
   if (!paths.length) { console.log(`Nothing changed under site/ since ${since}. Nothing to send.`); process.exit(1); }

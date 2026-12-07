@@ -60,7 +60,9 @@ const TARGETS = [
   { file: 'site/index.html', url: '/' },
   { file: 'site/setup/index.html', url: '/setup/' },
   { file: 'site/setup/reference/index.html', url: '/setup/reference/' },
-  { file: 'site/law/index.html', url: '/law/' },
+  // draft: kept out of sitemap.xml while /law/ carries the "טיוטה" mark (Phase 8). Remove the flag when
+  // Yuval approves the wording, together with the noindex, FAQPage and IndexNow changes noted in the page.
+  { file: 'site/law/index.html', url: '/law/', draft: true },
   { file: 'site/disclaimer/index.html', url: '/disclaimer/' },
   { file: 'site/terms/index.html', url: '/terms/' },
   { file: 'site/changelog/index.html', url: '/changelog/' },
@@ -139,7 +141,7 @@ function writeSitemap() {
     console.log('sitemap: skipped on Cloudflare Pages (shallow clone), serving the committed file.');
     return;
   }
-  const rows = TARGETS.filter((t) => t.url).map(
+  const rows = TARGETS.filter((t) => t.url && !t.draft).map(
     (t) => `  <url><loc>${ORIGIN}${t.url}</loc><lastmod>${lastmod(t.file)}</lastmod></url>`,
   );
   const xml =

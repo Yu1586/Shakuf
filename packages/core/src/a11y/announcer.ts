@@ -73,10 +73,16 @@ export const ANNOUNCE_QUIET_MS = 250;
  *
  * A visitor pressing "+" three times in a row hears the level they landed on,
  * not three levels queued behind each other. Each call replaces the pending
- * message and restarts the wait; nothing is spoken, and the region is not even
- * created, until the wait ends.
+ * message and restarts the wait; nothing is spoken until the wait ends.
+ *
+ * The region is created here, empty, at the first call, so it is in the
+ * accessibility tree for the whole 250 ms before its first text. A region
+ * added and filled one frame apart is often missed by NVDA with Chrome, which
+ * would silence the first message after a load (Phase 8, widget S4). Nothing
+ * is created on load, or before the visitor's first change.
  */
 export function announce(message: string): void {
+  ensureRegion();
   window.clearTimeout(quietTimer);
   quietTimer = window.setTimeout(() => speak(message), ANNOUNCE_QUIET_MS);
 }

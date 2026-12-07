@@ -193,7 +193,10 @@ describe('launcher button', () => {
     w = mount();
     w.open();
     const p = panel()!;
-    const head = p.querySelector('header')!;
+    // CHANGES IN PHASE 8: a div, so the page gets no second banner landmark (widget S2).
+    expect(p.querySelector('header')).toBeNull();
+    const head = p.querySelector<HTMLElement>('.sk-head')!;
+    expect(head.tagName).toBe('DIV');
     expect(head.firstElementChild!.tagName.toLowerCase()).toBe('svg');
     expect(head.firstElementChild!.getAttribute('aria-hidden')).toBe('true');
     const title = head.querySelector('h2')!;
@@ -552,7 +555,8 @@ describe('navigation lists', () => {
   });
 
   // KNOWN ISSUE: an expanded list is not refreshed on reopen or on a control press, so its items go stale while its count is fresh (observation 20)
-  it('counts refresh on every sync; expanded items do not', () => {
+  // CHANGES IN PHASE 8: an expanded list is refilled on every sync, so it matches its count on reopen (widget N6, was KNOWN ISSUE observation 20)
+  it('counts refresh on every sync; an expanded list is refilled too', () => {
     w = mount();
     w.open();
     navBtn('רשימת כותרות').click();
@@ -561,9 +565,11 @@ describe('navigation lists', () => {
     document.querySelector('main')!.appendChild(h3);
     toggle('גופן קריא').click(); // any press syncs
     expect(navCount('רשימת כותרות')).toBe('3 כותרות בעמוד');
-    expect(navItems('רשימת כותרות')).toEqual(['חנות לדוגמה', 'כותרת משנה']);
+    expect(navItems('רשימת כותרות')).toEqual(['חנות לדוגמה', 'כותרת משנה', 'חדשה']);
+    h3.remove();
     w.close();
     w.open();
+    expect(navCount('רשימת כותרות')).toBe('2 כותרות בעמוד');
     expect(navItems('רשימת כותרות')).toEqual(['חנות לדוגמה', 'כותרת משנה']);
   });
 
@@ -665,8 +671,8 @@ describe('navigation lists', () => {
       <a href="/a">קישור</a><a>בלי href</a><a href="/b"></a>`;
     w = mount();
     w.open();
-    expect(navCount('רשימת כותרות')).toBe('1 כותרות בעמוד');
-    expect(navCount('רשימת קישורים')).toBe('1 קישורים בעמוד');
+    expect(navCount('רשימת כותרות')).toBe('כותרת אחת בעמוד');
+    expect(navCount('רשימת קישורים')).toBe('קישור אחד בעמוד');
     // The panel's own h2/h3 and links are inside #shakuf-root's shadow root and never counted.
   });
 
@@ -677,7 +683,7 @@ describe('navigation lists', () => {
     w.open();
     navBtn('רשימת כותרות').click();
     expect(navItems('רשימת כותרות')).toEqual(['בתוך מוסתר']);
-    expect(navCount('רשימת קישורים')).toBe('1 קישורים בעמוד');
+    expect(navCount('רשימת קישורים')).toBe('קישור אחד בעמוד');
   });
 });
 
@@ -1244,14 +1250,16 @@ describe('isolation', () => {
   // CHANGES IN REBUILD: the panel stylesheet is replaced by panel.css: pinned card / side card / bottom sheet layouts (design-system §7.3)
   it('CSS text only (jsdom has no layout): sheet, short-wide, pin, motion, forced-colours and print rules exist (W-075, W-082 to W-084)', () => {
     const css = PANEL_STYLES.replace(/\/\*[\s\S]*?\*\//g, '');
-    // Phone sheet: at least 250 px of page stays visible, with a vh fallback before dvh.
-    expect(css).toMatch(/@media \(max-width: 480px\) \{[^@]*max-block-size: min\(70vh, calc\(100vh - 250px\)\);\s*max-block-size: min\(70dvh, calc\(100dvh - 250px\)\);/);
+    // Phone sheet: at least 250 px of page stays visible, with a vh fallback before dvh;
+    // on short screens (400% zoom) a floor of 300 px or the screen less 16 px wins (Phase 8, widget B1).
+    expect(css).toMatch(/@media \(max-width: 480px\) \{[^@]*max-block-size: max\(min\(70vh, calc\(100vh - 250px\)\), min\(calc\(100vh - 16px\), 300px\)\);\s*max-block-size: max\(min\(70dvh, calc\(100dvh - 250px\)\), min\(calc\(100dvh - 16px\), 300px\)\);/);
     // Short and wide: a full-height card beside the launcher.
     expect(css).toMatch(/@media \(max-height: 560px\) and \(min-width: 481px\) \{[^@]*max-block-size: calc\(100vh - 24px\)/);
     // The default layout scrolls the whole card; data-fit=pin scrolls the body.
     expect(css).toMatch(/\.sk-panel \{[^}]*overflow-y: auto/);
     expect(css).toMatch(/\.sk\[data-fit=pin\] \.sk-body \{[^}]*overflow-y: auto/);
-    expect(css).toMatch(/\.sk-panel \{[^}]*inline-size: min\(380px, calc\(100vw - 32px\)\)/);
+    // The card's width leaves its inline offset plus 16 px, so a large data-offset cannot push it off-screen (Phase 8, widget S1).
+    expect(css).toMatch(/\.sk-panel \{[^}]*inline-size: min\(380px, calc\(100vw - var\(--sk-pi\) - 16px\)\)/);
     // Motion: one token, zeroed by the OS setting or by the stop-motion feature.
     expect(css).toContain('@media (prefers-reduced-motion: reduce) { .sk { --sk-move: 0; } }');
     expect(css).toContain('.sk[data-motion=off] { --sk-move: 0; }');

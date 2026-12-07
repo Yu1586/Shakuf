@@ -185,6 +185,14 @@ export interface WidgetConfig {
    */
   inline: Element | string | null;
   /**
+   * The stacking level (`z-index`) of the launcher, the card and the hide toast,
+   * and in inline mode of the reading ruler. Default 2147483000. An integer from
+   * 0 to 2147483647; anything else warns once and the default applies. Lower it
+   * so the host's own dialogs or cookie banner sit above the widget. Script-tag
+   * installs pass `data-z-index`.
+   */
+  zIndex: number;
+  /**
    * Preferences to start from when this visitor has none stored yet.
    *
    * For hosts replacing another accessibility tool. Without it, everyone who

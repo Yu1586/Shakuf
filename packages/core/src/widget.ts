@@ -25,7 +25,7 @@ import type { Feature, HostContext, PrefState, WidgetConfig } from './types.js';
 import { accentVars } from './ui/accent.js';
 import { accessibilityIcon, el } from './ui/dom.js';
 import { Panel } from './ui/panel.js';
-import { HOST_Z_INDEX, PANEL_STYLES } from './ui/styles.js';
+import { PANEL_STYLES } from './ui/styles.js';
 
 const ROOT_ID = 'shakuf-root';
 
@@ -237,7 +237,7 @@ export class A11yWidget {
     // so a container shorter than the panel scrolls the panel inside it.
     s.position = inFlow ? 'relative' : 'fixed';
     if (inFlow) s.height = '100%';
-    else s.zIndex = String(HOST_Z_INDEX);
+    else s.zIndex = String(this.config.zIndex);
     s.setProperty('display', 'block', 'important');
     s.setProperty('opacity', '1', 'important');
     s.setProperty('visibility', 'visible', 'important');
@@ -461,6 +461,8 @@ export class A11yWidget {
 
     // Phone (Q5.4): the bottom sheet covers the page, so focus leaving it for
     // the page closes it and the launcher returns. Focus stays where it went.
+    // Focus that wraps through the browser's UI has no relatedTarget; the
+    // focus-cover watcher closes the sheet when it lands on the page instead.
     panel.root.addEventListener('focusout', (e) => {
       const to = e.relatedTarget;
       if (!this.inline && innerWidth <= 480 && to instanceof Node && !panel.root.contains(to)) this.closePanel(false);
@@ -512,7 +514,7 @@ export class A11yWidget {
     this.fit();
     this.launcher.setAttribute('aria-expanded', 'true');
     this.launcher.setAttribute('aria-label', t().launcherLabelClose);
-    this.cover = watchFocusCover(this.sk, this.host, panel.root);
+    this.cover = watchFocusCover(this.sk, this.host, panel.root, () => this.closePanel(false));
     addEventListener('resize', this.onResize, { passive: true });
   }
 
@@ -557,7 +559,9 @@ export class A11yWidget {
    * The panel's "הסתרת הכפתור": hides the launcher until the tab's session ends
    * and shows a toast where it was, with undo. The toast is not a live region;
    * its words go through the light-DOM announcer. It has no timer: it closes on
-   * its undo, on Escape, or on a press anywhere outside the widget.
+   * its undo, on Escape, on a press anywhere outside the widget, or when focus
+   * moves to the page, so it never sits over the focused element (H7, WCAG
+   * 2.4.11; Phase 8 widget B2). Closing it keeps the button hidden.
    */
   private hideForVisit(): void {
     const launcher = this.launcher;
@@ -577,12 +581,14 @@ export class A11yWidget {
     });
     this.toast = el('div', { class: 'sk-toast' }, [el('p', { text: t().hiddenToast }), undo]);
     this.sk.appendChild(this.toast);
-    document.addEventListener('pointerdown', this.onPointerDown, true);
+    document.addEventListener('pointerdown', this.onOutside, true);
     announce(t().hiddenToast);
     undo.focus();
+    document.addEventListener('focusin', this.onOutside, true);
   }
 
-  private onPointerDown = (e: PointerEvent): void => {
+  /** A press, or focus, anywhere outside the widget closes the toast. */
+  private onOutside = (e: Event): void => {
     if (!e.composedPath().includes(this.host)) this.closeToast(false);
   };
 
@@ -596,7 +602,8 @@ export class A11yWidget {
     const hadFocus = this.toast.contains(this.shadow.activeElement);
     this.toast.remove();
     this.toast = null;
-    document.removeEventListener('pointerdown', this.onPointerDown, true);
+    document.removeEventListener('pointerdown', this.onOutside, true);
+    document.removeEventListener('focusin', this.onOutside, true);
     const back = this.toastReturn;
     this.toastReturn = null;
     if (!refocus || !hadFocus) return;

@@ -72,9 +72,9 @@ export const EN: Strings = {
   navLinks: 'Links list',
   navEmpty: 'No items found on this page',
   navHint: 'Choosing an item jumps to it on the page',
-  navCountHeadings: (n: number) => `${n} headings on this page`,
-  navCountLandmarks: (n: number) => `${n} landmarks on this page`,
-  navCountLinks: (n: number) => `${n} links on this page`,
+  navCountHeadings: (n: number) => `${n} heading${n === 1 ? '' : 's'} on this page`,
+  navCountLandmarks: (n: number) => `${n} landmark${n === 1 ? '' : 's'} on this page`,
+  navCountLinks: (n: number) => `${n} link${n === 1 ? '' : 's'} on this page`,
   navJumped: (name: string) => `Jumped to ${name}`,
   landmarkNames: {
     banner: 'Header',

@@ -26,6 +26,7 @@ describe('normalizeConfig: one gate for data-* and mount()', () => {
       initialPrefs: null,
       theme: null,
       inline: null,
+      zIndex: 2147483000,
     });
     expect(console.warn).not.toHaveBeenCalled();
   });

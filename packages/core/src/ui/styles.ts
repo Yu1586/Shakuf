@@ -20,11 +20,9 @@
  * Write no backticks and no dollar-brace in this string: it is a template literal.
  */
 
-/** Stacking level for the widget host; also written inline (pinHostStacking). */
-export const HOST_Z_INDEX = 2147483000;
-
 export const PANEL_STYLES = /* css */ `
 :host { all: initial; position: fixed; z-index: 2147483000; }
+/* The host's z-index is also written inline from data-z-index (widget.ts pinHostStacking). */
 [hidden] { display: none !important; }
 
 /* ---- Tokens: light (default) ------------------------------------------ */
@@ -138,7 +136,7 @@ export const PANEL_STYLES = /* css */ `
 /* The default layout, which needs no script: the whole card scrolls, with the
    header and tabs stuck and scroll padding keeping focus clear of them. */
 .sk-panel {
-  inline-size: min(380px, calc(100vw - 32px));
+  inline-size: min(380px, calc(100vw - var(--sk-pi) - 16px));
   max-block-size: min(720px, calc(100vh - 2 * var(--sk-off) - 68px));
   display: flex; flex-direction: column;
   background: var(--sk-bg); border-radius: 20px; box-shadow: var(--sk-shadow);
@@ -159,20 +157,30 @@ export const PANEL_STYLES = /* css */ `
 }
 .sk[data-fit=pin] .sk-chips.sk-open { max-block-size: 148px; overflow-y: auto; }
 
-/* Bottom sheet: 480 wide or less, any position. At least 250 px of page stays visible. */
+/* Bottom sheet: 480 wide or less, any position. At least 250 px of page stays
+   visible, except on short screens (under 550 px, e.g. 400% zoom): there the
+   sheet keeps a usable 300 px, or the whole screen less 16 px, so the menu is
+   always reachable. The page can be seen again by closing it or tabbing out. */
 @media (max-width: 480px) {
   .sk[data-pos] .sk-launch, .sk[data-pos] .sk-toast {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)); top: auto;
   }
   .sk[data-pos] .sk-panel {
     inset: auto 0 0 0; inline-size: auto;
-    max-block-size: min(70vh, calc(100vh - 250px));
-    max-block-size: min(70dvh, calc(100dvh - 250px));
+    max-block-size: max(min(70vh, calc(100vh - 250px)), min(calc(100vh - 16px), 300px));
+    max-block-size: max(min(70dvh, calc(100dvh - 250px)), min(calc(100dvh - 16px), 300px));
     border-radius: 20px 20px 0 0;
     padding-block-end: env(safe-area-inset-bottom, 0px);
   }
   .sk[data-pos] .sk-toast { inset-inline: 16px; }
   .sk-launch[aria-expanded=true] { visibility: hidden; }
+}
+
+/* A very short sheet (400% zoom): the header and tabs (124 px) scroll with the
+   card instead of sticking, so every row can come fully into view, as in 0.4.2. */
+@media (max-width: 480px) and (max-height: 400px) {
+  .sk[data-pos] .sk-head, .sk[data-pos] .sk-tabs { position: static; }
+  .sk[data-pos] .sk-panel { scroll-padding-block: 8px; }
 }
 
 /* Short and wide: a full-height card beside the launcher, never over it. */
@@ -326,7 +334,7 @@ export const PANEL_STYLES = /* css */ `
 .sk-disc, .sk-by { font-size: 15px; color: var(--sk-muted); }
 .sk-disc strong { color: var(--sk-fg); }
 .sk-by a {
-  display: inline-flex; align-items: center; min-block-size: 44px; color: var(--sk-fg);
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; color: var(--sk-fg);
   font-weight: 700; text-underline-offset: 4px;
 }
 
@@ -352,6 +360,7 @@ export const PANEL_STYLES = /* css */ `
   .sk-panel, .sk-toast { border: 1px solid CanvasText; }
   .sk-tab { border-block-end-color: Canvas; }
   .sk-tab[aria-selected=true] { border-block-end-color: Highlight; }
+  .sk-btn[aria-disabled=true], .sk-fbtn[aria-disabled=true] { color: GrayText; border-color: GrayText; }
   .sk-meter i { border: 1px solid CanvasText; }
   .sk-meter i.sk-on, .sk-sw { forced-color-adjust: none; }
   .sk-meter i.sk-on { background: Highlight; }

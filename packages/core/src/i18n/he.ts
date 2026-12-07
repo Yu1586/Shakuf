@@ -68,9 +68,9 @@ export const HE = {
   navLinks: 'רשימת קישורים',
   navEmpty: 'לא נמצאו פריטים בעמוד זה',
   navHint: 'בחירת פריט תדלג אליו בעמוד',
-  navCountHeadings: (n: number) => `${n} כותרות בעמוד`,
-  navCountLandmarks: (n: number) => `${n} אזורים בעמוד`,
-  navCountLinks: (n: number) => `${n} קישורים בעמוד`,
+  navCountHeadings: (n: number) => `${n === 1 ? 'כותרת אחת' : `${n} כותרות`} בעמוד`,
+  navCountLandmarks: (n: number) => `${n === 1 ? 'אזור אחד' : `${n} אזורים`} בעמוד`,
+  navCountLinks: (n: number) => `${n === 1 ? 'קישור אחד' : `${n} קישורים`} בעמוד`,
   navJumped: (name: string) => `מעבר אל ${name}`,
   landmarkNames: {
     banner: 'כותרת עליונה',

@@ -113,6 +113,9 @@ export function safeSelector(raw: string | null, attr: string): string | null {
 
 const DEFAULT_OFFSET = 20;
 
+/** The host's stacking level unless the installer sets `data-z-index` (principle 17). */
+export const DEFAULT_Z_INDEX = 2147483000;
+
 /**
  * Resolves `data-mount` to an element, or null to mean `<body>`.
  *
@@ -228,6 +231,7 @@ const STRING_KEYS = [
   'lang',
   'theme',
   'inline',
+  'zIndex',
 ] as const;
 
 function text(v: unknown): string | null {
@@ -291,6 +295,11 @@ export function normalizeConfig(c: RawConfig): WidgetConfig {
     lang: text(c.lang),
     hidden: c.hidden === true,
     theme: themeOf(c.theme),
+    // An integer from 0 to 2147483647 (the CSS maximum); anything else warns.
+    zIndex: Number(
+      checked(c.zIndex, 'z-index', (v) => (v && /^\d{1,10}$/.test(v) && +v <= 2147483647 ? v : null)) ??
+        DEFAULT_Z_INDEX,
+    ),
     // An element from mount() passes as is; a selector is resolved at mount.
     inline: c.inline instanceof Element ? c.inline : text(c.inline),
     // Only the shape is checked here; the widget sanitises the levels against
