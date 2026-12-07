@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 5 open questions answered
+
+- **Decided by:** Yuval, on the questions in [design-system.md](design-system.md) §11 after the independent review (28 findings, all fixed).
+- **Bundle:** H8 raised from about 20 KB to about 22 KB gzip, one file, so undo, focus-cover and hide-for-visit all stay. Measured projection 19.2 to 21.5 KB (worst case 26.6); a size spike comes before the Phase 6 panel rebuild and every added KB is logged.
+- **Default accent:** turquoise #007C80 instead of blue #0B5FFF, with a changelog note for installs that never set a colour.
+- **Launcher:** rounded tile (16 px corners) in the installer's colour with a two-tone white and ink ring, instead of the disc.
+- **Every other recommendation accepted as written** (§11 Q1, Q2, Q5 to Q15): blue focus ring kept; errors in ink with ✕, no red; focus-cover (scroll, then flip side, then collapse); full-height side card on short screens; tabs and layer chips replace jump chips (NVDA test decides); announcements add the position; disclaimer 15 px always present; hide-for-visit in sessionStorage until the tab closes, the host's last show or hide call wins; panel in px; site drops JetBrains Mono; the ten small behaviour changes in Q13; no install-count placeholder until a source exists; host box unhideable.
+
 ## 2026-12-06 · Phase 4 gate approved
 
 - **Decided by:** Yuval ("Looks right") on `directions/c-premium/v2-light.html`.
