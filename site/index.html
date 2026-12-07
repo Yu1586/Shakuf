@@ -61,9 +61,9 @@
   ]
 }
 </script>
-<!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
+<!-- HEAD_ASSETS_HOME:START — generated from site/_partials/head-assets-home.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFDF9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -72,33 +72,30 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9b10e6ae">
-<!-- HEAD_ASSETS:END -->
+<link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playpen-sans-hebrew-he-2.000.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=3c5ccb87">
+<!-- HEAD_ASSETS_HOME:END -->
 </head>
-<body>
+<body class="home">
 
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <!-- HEADER:START — generated from site/_partials/header.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <header class="head">
   <div class="wrap">
-    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
     <label for="nav-open" class="hbtn menu-btn">תפריט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
-        <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
     </nav>
     <div class="head-end">
       <button class="hbtn a11y-open" type="button" data-shakuf-open hidden><svg class="a11y-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg><span class="pl">תפריט נגישות</span></button>
       <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
-      <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
     </div>
   </div>
 </header>
@@ -106,145 +103,116 @@
 
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-h"><div class="wrap">
-  <div class="cells c-7-5">
-    <div>
-      <h1 id="hero-h" class="display">המבקרים בוחרים <em>איך האתר נראה</em> להם</h1>
-      <p class="lead">שקוף מוסיף לאתר כפתור ותפריט נגישות: גודל טקסט, ניגודיות, עצירת אנימציות וניווט לפי כותרות. שורת קוד אחת, חינם ובקוד פתוח.</p>
-      <div class="ctas"><a class="btn btn-primary" href="/setup/">למדריך ההתקנה</a><a class="lnk" href="#law-h">האם תוסף מספיק לפי החוק?</a></div>
-      <p class="limit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="currentColor"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="currentColor"/></svg><span><strong>התוסף משנה רק את התצוגה,</strong> ורק אצל המבקרים שבוחרים בכך. הוא לא הופך אתר לנגיש ולא מבטיח עמידה בתקן.</span></p>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 id="hero-h">האתר שלכם. <em>התצוגה שלהם.<svg class="swash" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 5, 120 4, 196 10"/></svg></em></h1>
+      <p class="lead">כפתור נגישות חינמי: טקסט גדול, ניגודיות חזקה, בלי תנועה.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/setup/">להוספה בחינם</a>
+        <a class="quiet" href="#limits">משנה תצוגה. לא מתקן אתר.</a>
+      </div>
     </div>
-    <div class="side">
-      <ul class="facts">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בלי חשבון</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בלי הגבלת ביקורים</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>בלי מעקב</li>
-      </ul>
-      <div>
-        <span class="snip-l" id="snip-hero">התקנה בשורה אחת, לפני <code>&lt;/body&gt;</code></span>
-        <div class="snip" role="group" aria-labelledby="snip-hero" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code><span class="t">&lt;script</span> <span class="a">src=</span>"https://<wbr>cdn.jsdelivr.net/<wbr>npm/<wbr><span class="nb">@shakuf-widget/</span><wbr>widget" <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></code><button class="copy" type="button" aria-label="העתקה: שורת ההתקנה" hidden><span class="cl">העתקה</span></button></div>
+
+    <div class="stage">
+      <p class="stage-cap"><span>נסו כאן. כל בחירה משנה את העמוד.</span><svg class="doodle" viewBox="0 0 64 34" aria-hidden="true"><path d="M61 5 C 44 3, 22 7, 11 26"/><path d="M7 14 L 10.5 27 L 23 23"/></svg></p>
+      <div class="stage-in">
+        <div class="sample" aria-hidden="true">
+          <div class="s-bar"><b>סטודיו חימר</b><span>חוגים</span><span>שעות</span><span>הרשמה</span></div>
+          <p class="s-h">חוגי קרמיקה לכל הגילים</p>
+          <p>הסטודיו פתוח בימים א׳ עד ה׳. <span class="s-a">לוח החוגים</span> מתעדכן בתחילת כל חודש.</p>
+          <p class="s-hours"><b>שעות פתיחה</b><br>בוקר 9:00 עד 13:00<br>ערב 17:00 עד 21:00</p>
+          <span class="s-btn">להרשמה</span>
+          <div class="s-img"></div>
+        </div>
+        <!-- WIDGET-INTEGRATION
+             The real widget's own panel, docked beside the sample site: the script tag at the end of this page loads
+             site/shakuf.js with data-inline="#a11y-dock", so the panel renders inside .dock, open and in the page flow,
+             with no corner launcher (inline mode, packages/core, 320e09f). Every choice in it changes the whole page,
+             the sample site included. The dock gives it its height; the panel scrolls inside. The header's
+             "תפריט נגישות" button (data-shakuf-open) calls shakuf.open(), which focuses this panel's title and scrolls
+             to it, so the menu stays reachable from anywhere on the page. -->
+        <div class="dock" id="a11y-dock">
+          <p class="dock-off" id="dock-off" hidden>התוסף לא נטען, ולכן התפריט לא מוצג כאן.</p>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="stage-row">
-    <p class="stage-cap"><b>נסו כאן: כל בחירה בתפריט משנה את העמוד הזה, כולל האתר לדוגמה.</b><span>אתר לדוגמה, בגודל אמיתי. העדשה מראה אותו כפי שהוא נראה עם טקסט גדול וניגודיות גבוהה.</span></p>
-    <div class="stage" id="stage">
-      <div class="sample" id="sample" aria-hidden="true">
-        <div class="sample-bar"><b>סטודיו חימר</b><span>חוגים</span><span>שעות פתיחה</span><span>הרשמה</span><span>יצירת קשר</span></div>
-        <div class="sample-main"><p class="h4">חוגי קרמיקה לכל הגילים</p>
-          <div><p>הסטודיו פתוח בימים א׳ עד ה׳. <span class="sa">לוח החוגים המלא</span> מתעדכן בתחילת כל חודש.</p><p class="hours"><b>שעות פתיחה</b>בוקר 9:00 עד 13:00, ערב 17:00 עד 21:00.</p><span class="cta">להרשמה</span></div>
-          <div class="img"></div></div>
-        <div class="sample-row"><div><b>חוג ילדים</b><p>אחר הצהריים, בקבוצות קטנות.</p></div><div><b>חוג מבוגרים</b><p>בערב, למתחילים ולממשיכים.</p></div><div><b>סדנת שישי</b><p>פעם בחודש, בהרשמה מראש.</p></div></div>
-      </div>
-      <div class="lens" id="lens" aria-hidden="true" inert></div>
-      <span class="lens-tag" id="lens-tag" aria-hidden="true">העדשה: טקסט גדול וניגודיות גבוהה</span>
+<section class="does" aria-labelledby="does-h">
+  <div class="wrap">
+    <h2 id="does-h">מה אפשר לשנות</h2>
+    <ul class="feats">
+      <li><span class="blob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M5.8 14h6.4M15 18l3-7.5 3 7.5M15.9 16h4.2"/></svg></span><h3>טקסט גדול</h3><p>אותיות גדולות, שורות מרווחות.</p></li>
+      <li><span class="blob" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" class="fill"/></svg></span><h3>ניגודיות וצבע</h3><p>ניגודיות גבוהה, גווני אפור, קישורים מודגשים.</p></li>
+      <li><span class="blob" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg></span><h3>פחות תנועה</h3><p>אנימציות וסרטונים נעצרים.</p></li>
+      <li><span class="blob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h9M5 17.5h11"/></svg></span><h3>ניווט מהיר</h3><p>קפיצה ישירה לכותרות ולקישורים.</p></li>
+    </ul>
+    <p class="does-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg><span>הבחירות נשמרות רק בדפדפן. איפוס אחד מחזיר הכול.</span></p>
+  </div>
+</section>
 
-      <!-- WIDGET-INTEGRATION
-           The real widget's own panel, docked in the sample site's corner: the script tag at the end of this page loads
-           site/shakuf.js with data-inline="#a11y-dock", so the panel renders inside .dock, open and in the page flow,
-           with no corner launcher (inline mode, packages/core, 320e09f). Every choice in it changes the whole page, the
-           sample site and the lens included. The dock gives it its height; the panel scrolls inside. The header's
-           "תפריט נגישות" button (data-shakuf-open) calls shakuf.open(), which focuses this panel's title and scrolls
-           to it, so the menu stays reachable from anywhere on the page. -->
-      <div class="dock" id="a11y-dock">
-        <p class="dock-off" id="dock-off" hidden>התוסף לא נטען בעמוד, ולכן תפריט הנגישות לא מוצג כאן כרגע.</p>
-      </div>
+<section class="limits" id="limits" aria-labelledby="limits-h">
+  <div class="wrap">
+    <div class="limits-in">
+      <div><p class="pill-tag">חשוב לדעת</p><h2 id="limits-h">משנה תצוגה. לא מתקן אתר.</h2></div>
+      <div class="limits-body">
+        <p>רק אצל מי שבוחרים בכך. לא מבטיח עמידה בתקן.</p>
+        <p>אתר נגיש נבנה נכון מההתחלה: כותרות, טקסט לתמונות, ניווט במקלדת.</p>
+        <p class="law-line"><span>האם תוסף מספיק לפי החוק? <strong>לא.</strong></span> <a href="/law/">ההסבר, עם המקורות</a></p>
       </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="row" aria-labelledby="does-h"><div class="wrap">
-  <div class="cells open c-7-5 sec-h"><div><span class="label"><span class="no">01</span>מה התוסף עושה</span><h2 id="does-h">ארבע קבוצות של שינויים בתצוגה</h2></div><p>כל שינוי מתחיל בבחירה של המבקרים, חל מיד ונשמר רק בדפדפן שלהם. איפוס אחד מחזיר הכול.</p></div>
-  <div class="cells open c-4 does">
-    <div><h3>טקסט</h3><ul class="plain"><li>גודל טקסט, בארבע דרגות</li><li>מרווח שורות, אותיות ומילים</li><li>גופן קריא</li><li>ביטול יישור דו־צדדי</li></ul></div>
-    <div><h3>צבע וניגודיות</h3><ul class="plain"><li>ניגודיות גבוהה, צבעים הפוכים, גווני אפור</li><li>רוויית צבע</li><li>הדגשת קישורים</li><li>הסתרת תמונות</li></ul></div>
-    <div><h3>תנועה ומיקוד</h3><ul class="plain"><li>עצירת אנימציות וניגון אוטומטי</li><li>הדגשת מיקוד מקלדת</li><li>סמן עכבר גדול</li><li>סרגל קריאה</li></ul></div>
-    <div><h3>ניווט</h3><ul class="plain"><li>רשימת כותרות</li><li>רשימת אזורים</li><li>רשימת קישורים</li><li>בחירה ברשימה מעבירה לפריט בעמוד</li></ul></div>
-  </div>
-</div></section>
-
-<section class="row" aria-labelledby="not-h"><div class="wrap">
-  <div class="not-h"><span class="label"><span class="no">02</span>מה התוסף לא עושה</span><h2 id="not-h">תוסף נגישות <br>לא הופך אתר לנגיש.</h2><p>הוא שכבה מעל האתר, לא תיקון בתוכו: נותן למבקרים עוד דרך להתאים את התצוגה, בזמן שהאתר עצמו נבנה נכון.</p></div>
-  <div class="cells c-7-5">
-    <div class="is-surface"><h3>לא עושה</h3><ul class="marks is-no is-lead">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>לא מתקן את הקוד, הכותרות או הטקסט החלופי של האתר</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>לא מוסיף ARIA או תפקידים לעמוד, ואין בו מצב מיוחד לקורא מסך</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>לא קובע שהאתר עומד בתקן, ולא מחליף בדיקה של האתר עצמו</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>לא אוסף מידע ולא שולח דבר לשרת</span></li></ul></div>
-    <div><h3>עושה</h3><ul class="marks is-yes">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>משנה את התצוגה רק אצל המבקרים שבחרו בכך</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>מציג את הצהרת הנגישות ואת פרטי רכז הנגישות, כשבעלי האתר מגדירים אותם</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>שומר את הבחירות בדפדפן של המבקרים בלבד</span></li></ul>
-      <p class="std"><a class="lnk" href="/disclaimer/">ההבהרה המלאה: מה התוסף עושה ומה לא</a></p></div>
-  </div>
-</div></section>
-
-<section class="row" aria-labelledby="law-h" id="law"><div class="wrap">
-  <div class="cells c-5-7 law">
-    <div><p class="big" aria-hidden="true">לא.</p></div>
-    <div><span class="label"><span class="no">03</span>החוק בישראל</span>
-      <h2 id="law-h">האם תוסף נגישות מספיק? <span class="sr-only">לא.</span></h2>
-      <p class="intro">נציבות שוויון זכויות לאנשים עם מוגבלות עונה על כך בעמוד השאלות והתשובות שלה:</p>
-<!-- LAW_FACTS:START — generated from site/_partials/law-facts.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
-<ul class="ftab" aria-label="מה אומרת הנציבות">
-  <li><span>סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן.</span><b>הנציבות</b></li>
-  <li><span>אין חובה להתקין סרגל נגישות באתר.</span><b>הנציבות</b></li>
-  <li><span>הנציבות לא נותנת תו תקן לאתרים.</span><b>הנציבות</b></li>
-</ul>
-<p class="src">מקור: <a href="https://www.gov.il/he/pages/website_accessibility_faq">נציבות שוויון זכויות לאנשים עם מוגבלות, שאלות ותשובות בנושא נגישות אתרי אינטרנט</a>, עודכן ב־24.12.2025. אין כאן ייעוץ משפטי.</p>
-<p class="src std">בנוסף: התקן הישראלי, <span class="ltr">SI 5568-1:2023</span>, מפנה ל־<span class="ltr">WCAG 2.0</span> (<a href="https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf">נוסח התקן, ספטמבר 2023</a>).</p>
-<!-- LAW_FACTS:END -->
-      <p><a class="lnk" href="/law/">להסבר המלא, עם המקורות</a></p>
+<section class="install" aria-labelledby="inst-h">
+  <div class="wrap">
+    <h2 id="inst-h">שלושה צעדים</h2>
+    <p class="sub">כמה דקות. בלי הרשמה, בלי תשלום.</p>
+    <ol class="h-steps">
+      <li><span class="n" aria-hidden="true">1</span><h3>בוחרים צבע ומיקום</h3><p>במדריך. אפשר גם קישור להצהרת הנגישות.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>מעתיקים שורה אחת</h3><p>ומדביקים באתר. יש הוראות ל־WordPress, ל־Wix ועוד.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>בודקים</h3><p>בחלון פרטי: הכפתור בפינה. זהו.</p></li>
+    </ol>
+    <div class="code-row">
+      <div class="snip" role="group" aria-label="שורת ההתקנה" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code><span class="t">&lt;script</span> <span class="a">src=</span>"https://<wbr>cdn.jsdelivr.net/<wbr>npm/<wbr><span class="nb">@shakuf-widget/</span><wbr>widget" <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></code><button class="copy" type="button" aria-label="העתקה: השורה הבסיסית" hidden><span class="cl">העתקה</span></button></div>
     </div>
-  </div>
-</div></section>
-
-<section class="row" aria-labelledby="inst-h"><div class="wrap">
-  <div class="cells open c-7-5 sec-h"><div><span class="label"><span class="no">04</span>התקנה</span><h2 id="inst-h">שלושה צעדים, בלי הרשמה</h2></div><p>הכלי במדריך בונה את השורה מהערכים שמזינים בו, בלי שליחה לשרת.</p></div>
-  <ol class="cells open c-3 steps">
-    <li><h3>בונים את השורה</h3><p>במדריך ההתקנה: צבע, צד המסך, קישור להצהרת הנגישות ופרטי רכז הנגישות. שדות ריקים לא נכנסים לקוד.</p></li>
-    <li><h3>מדביקים לפני <code>&lt;/body&gt;</code></h3><p>הוראות ל־WordPress, ל־Wix, ל־Shopify, ל־Webflow, ל־React ול־HTML רגיל.</p></li>
-    <li><h3>בודקים שזה עובד</h3><p>באתר המפורסם, בחלון פרטי: הכפתור מופיע בפינה. אם לא, יש במדריך רשימת תקלות ופתרונות.</p></li>
-  </ol>
-  <div class="inst-end">
-    <div>
-      <span class="snip-l" id="snip-end">השורה הבסיסית, לפני <code>&lt;/body&gt;</code></span>
-      <div class="snip" role="group" aria-labelledby="snip-end" data-copy-text='&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget" defer&gt;&lt;/script&gt;'><code><span class="t">&lt;script</span> <span class="a">src=</span>"https://<wbr>cdn.jsdelivr.net/<wbr>npm/<wbr><span class="nb">@shakuf-widget/</span><wbr>widget" <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></code><button class="copy" type="button" aria-label="העתקה: השורה הבסיסית" hidden><span class="cl">העתקה</span></button></div>
-    </div>
+    <p class="code-note">מדביקים לפני <code>&lt;/body&gt;</code>. המדריך מראה איפה זה בכל פלטפורמה.</p>
     <a class="btn btn-primary" href="/setup/">למדריך ההתקנה</a>
   </div>
-</div></section>
-
-<section class="row" aria-labelledby="oss-h"><div class="wrap">
-  <div class="cells open c-7-5 sec-h"><div><span class="label"><span class="no">05</span>קוד פתוח</span><h2 id="oss-h">אפשר לקרוא כל שורה</h2></div><p><span>נבנה ומתוחזק בהתנדבות על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a>. אין מאחוריו שירות בתשלום.</span></p></div>
-  <div class="cells open c-2 oss">
-    <div><span class="fig ltr">Apache-2.0</span><p>הרישיון. מותר להשתמש, לשנות ולהפיץ, גם באתרים מסחריים.</p></div>
-    <!-- Measured 2026-12-07 with npm run size: dist/shakuf.js (rebuilt widget) = 20.25 KB gzip, 17.85 KB brotli. Re-measure on each release. -->
-    <div><span class="fig ltr">20.25 KB</span><p>גודל הקובץ אחרי gzip. קובץ אחד, בלי שרת ובלי קריאות רשת.</p></div>
-  </div>
-  <p class="oss-foot"><a class="lnk" href="https://github.com/Yu1586/Shakuf">לקוד המקור ב־GitHub</a><span>יצירת קשר: <a href="mailto:shakuf@yuvalrahamim.com" class="ltr">shakuf@yuvalrahamim.com</a></span></p>
-</div></section>
+</section>
 
 </main>
 
 <!-- FOOTER:START — generated from site/_partials/footer.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <footer class="foot">
-  <div class="wrap cells open c-foot">
-    <div>
-      <a class="brand" href="/"><svg aria-hidden="true" width="71" height="32" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p class="about">תוסף נגישות חינמי בקוד פתוח. משנה את התצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר עצמו.</p>
+  <div class="wrap foot-in">
+    <div class="foot-a">
+      <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
-    <nav aria-labelledby="f-install"><h2 id="f-install">התקנה</h2><ul><li><a href="/setup/">מדריך התקנה</a></li><li><a href="/setup/reference/">כל ההגדרות</a></li><li><a href="/changelog/">יומן גרסאות</a></li></ul></nav>
-    <nav aria-labelledby="f-explain"><h2 id="f-explain">הסברים</h2><ul><li><a href="/law/">האם תוסף מספיק?</a></li><li><a href="/disclaimer/">הבהרה</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></nav>
-    <nav aria-labelledby="f-more"><h2 id="f-more">עוד</h2><ul><li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="/terms/">תנאי שימוש</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></nav>
+    <nav class="foot-nav" aria-label="כל העמודים">
+      <ul>
+        <li><a href="/setup/">מדריך התקנה</a></li>
+        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/changelog/">יומן גרסאות</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
+        <li><a href="/disclaimer/">הבהרה</a></li>
+        <li><a href="/accessibility/">הצהרת נגישות</a></li>
+        <li><a href="/terms/">תנאי שימוש</a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור ב־GitHub<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון<span class="sr-only"> Apache 2.0 (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="mailto:shakuf@yuvalrahamim.com">יצירת קשר</a></li>
+        <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
 <!-- FOOTER:END -->
 
 <script src="/app.js?v=8ea48264" defer></script>
-<script src="/home.js?v=3acddacc" defer></script>
+<script src="/home.js?v=eedb1e88" defer></script>
 <script src="/shakuf.js" data-statement-url="/accessibility/" data-accent="#007C80" data-inline="#a11y-dock" defer></script>
 </body>
 </html>

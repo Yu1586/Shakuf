@@ -60,7 +60,8 @@
   Content-Type: text/plain; charset=utf-8
 
 # Fonts are cached for a year as immutable, so a font file must get a NEW NAME
-# whenever it changes (the Heebo subsets carry their upstream version, 5.2.8,
+# whenever it changes (each subset carries its upstream version: Secular One 1.002,
+# Playpen Sans Hebrew 2.000, Assistant 3.000,
 # for that reason). Before this they revalidated on every page view.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

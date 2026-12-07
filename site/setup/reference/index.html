@@ -37,7 +37,7 @@
 </script>
 <!-- HEAD_ASSETS:START — generated from site/_partials/head-assets.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFDF9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -46,9 +46,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/heebo-he-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/heebo-latin-5.2.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9b10e6ae">
+<link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/assistant-he-3.000.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=3c5ccb87">
 <!-- HEAD_ASSETS:END -->
 </head>
 <body>
@@ -58,21 +58,18 @@
 <!-- HEADER:START — generated from site/_partials/header.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <header class="head">
   <div class="wrap">
-    <a class="brand" href="/"><svg aria-hidden="true" width="62" height="28" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+    <a class="brand" href="/"><svg aria-hidden="true" width="66" height="30" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
     <input type="checkbox" id="nav-open" class="nav-state" aria-controls="site-nav">
     <label for="nav-open" class="hbtn menu-btn">תפריט</label>
     <nav class="nav" id="site-nav" aria-label="ראשי">
       <ul>
         <li><a href="/setup/">מדריך התקנה</a></li>
         <li><a href="/law/">האם תוסף מספיק?</a></li>
-        <li><a href="/changelog/">יומן גרסאות</a></li>
-        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
       </ul>
     </nav>
     <div class="head-end">
       <button class="hbtn a11y-open" type="button" data-shakuf-open hidden><svg class="a11y-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path fill="currentColor" d="M12 7.6c-2.3 0-4.4-.5-6.2-1.1a1.15 1.15 0 0 0-.7 2.19c1.4.47 2.9.85 4.5 1.05v2.5l-2.1 6.4a1.15 1.15 0 0 0 2.18.72L11.3 14h1.4l1.62 5.36a1.15 1.15 0 0 0 2.18-.72l-2.1-6.4v-2.5c1.6-.2 3.1-.58 4.5-1.05a1.15 1.15 0 0 0-.7-2.19c-1.8.6-3.9 1.1-6.2 1.1Z"/></svg><span class="pl">תפריט נגישות</span></button>
       <button class="hbtn pause" type="button" aria-pressed="false" data-pause hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span class="pl">עצירת תנועה</span></button>
-      <a class="hbtn hbtn-ink" href="/setup/">למדריך ההתקנה</a>
     </div>
   </div>
 </header>
@@ -83,9 +80,8 @@
 <div class="page-head"><div class="wrap">
   <div class="cells c-7-5">
     <div>
-      <span class="label"><span class="no">הגדרות</span>מדריך ההתקנה המלא</span>
-      <h1 class="display">כל ההגדרות של שקוף</h1>
-      <p class="lead">מאפייני התג, שליטה מתוך קוד, ופרטים טכניים: <span lang="en">CSP</span>, פרטיות, נעיצת גרסה ואירוח עצמי. להתקנה ראשונה מספיק <a href="/setup/">מדריך ההתקנה</a>.</p>
+      <h1 class="display">כל ההגדרות</h1>
+      <p class="lead">מאפייני התג, שליטה מקוד, <span lang="en">CSP</span>, פרטיות, נעיצת גרסה ואירוח עצמי. להתקנה ראשונה: <a href="/setup/">מדריך ההתקנה</a>.</p>
       <p class="limit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5H6A5 5 0 0 0 11 10V12.5A2.5 2.5 0 0 1 8.5 15H3.5A2.5 2.5 0 0 1 1 12.5V7.5A2.5 2.5 0 0 1 3.5 5Z" fill="currentColor"/><path d="M6 5A5 5 0 1 1 11 10V5Z" fill="currentColor"/></svg><span><strong>שקוף משנה רק את התצוגה,</strong> ורק אצל המבקרים שבוחרים בכך. הוא לא הופך אתר לנגיש ולא מבטיח עמידה בתקן.</span></p>
     </div>
     <div class="side">
@@ -365,14 +361,26 @@ img-src 'self' data:;</code></pre>
 
 <!-- FOOTER:START — generated from site/_partials/footer.html. Do not hand-edit; run `npm run build:site` after changing the source. -->
 <footer class="foot">
-  <div class="wrap cells open c-foot">
-    <div>
-      <a class="brand" href="/"><svg aria-hidden="true" width="71" height="32" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p class="about">תוסף נגישות חינמי בקוד פתוח. משנה את התצוגה בלבד, לא מבטיח עמידה בתקן ולא מחליף הנגשה של האתר עצמו.</p>
+  <div class="wrap foot-in">
+    <div class="foot-a">
+      <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">20.77 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
     </div>
-    <nav aria-labelledby="f-install"><h2 id="f-install">התקנה</h2><ul><li><a href="/setup/">מדריך התקנה</a></li><li><a href="/setup/reference/">כל ההגדרות</a></li><li><a href="/changelog/">יומן גרסאות</a></li></ul></nav>
-    <nav aria-labelledby="f-explain"><h2 id="f-explain">הסברים</h2><ul><li><a href="/law/">האם תוסף מספיק?</a></li><li><a href="/disclaimer/">הבהרה</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></nav>
-    <nav aria-labelledby="f-more"><h2 id="f-more">עוד</h2><ul><li><a href="https://github.com/Yu1586/Shakuf">קוד מקור<span class="sr-only"> (GitHub, קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון Apache 2.0<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li><li><a href="/terms/">תנאי שימוש</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></nav>
+    <nav class="foot-nav" aria-label="כל העמודים">
+      <ul>
+        <li><a href="/setup/">מדריך התקנה</a></li>
+        <li><a href="/setup/reference/">כל ההגדרות</a></li>
+        <li><a href="/changelog/">יומן גרסאות</a></li>
+        <li><a href="/law/">האם תוסף מספיק?</a></li>
+        <li><a href="/disclaimer/">הבהרה</a></li>
+        <li><a href="/accessibility/">הצהרת נגישות</a></li>
+        <li><a href="/terms/">תנאי שימוש</a></li>
+        <li><a href="https://github.com/Yu1586/Shakuf">קוד מקור ב־GitHub<span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget/LICENSE">רישיון<span class="sr-only"> Apache 2.0 (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+        <li><a href="mailto:shakuf@yuvalrahamim.com">יצירת קשר</a></li>
+        <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
 <!-- FOOTER:END -->

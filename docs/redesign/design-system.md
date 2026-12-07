@@ -1,5 +1,121 @@
 # Shakuf design system (Phase 5)
 
+> **Revised 2026-12-07: the simple p1 look.**
+> **What changed:** the site layer (sections 2.2, 3.1, 4 and 6). The panel layer (2.3, 2.4, 3.2, 7, 8, 9) is unchanged.
+> **Why:** Yuval found the v2 site too complex, with copy and fonts that did not land. He chose the simple homepage `directions/simple/p1.html` and the short, confident tone B (decision log, "Simple homepage p1, short and confident tone").
+> **What it replaces:** Heebo, the ruled 1 px grid, the lens and the dense v2 layout. Where this note and the older sections below disagree, this note wins.
+> **Where it lives:** the site implementation is `site/style.css`.
+
+### R1. Fonts (all OFL 1.1, self-hosted subsets, licences in `site/fonts/`)
+
+| Role | Face | Where | Files (woff2) |
+|---|---|---|---|
+| Headings, buttons, labels, tabs, table heads | **Secular One** 400 (Michal Sahar), one weight | every page | he 6.3 KB, lat 11.3 KB |
+| Short text | **Playpen Sans Hebrew** 400–800 (TypeTogether) | homepage only (`body.home`): hero sentence, card text, step text, nav, footer | he 9.9 KB, lat 24.5 KB |
+| Long text, the print body face | **Assistant** 200–800 (Ben Nathan) | every other page: /setup/, /setup/reference/, /law/, /terms/, /disclaimer/, /accessibility/, /changelog/, /en/, 404 | he 5.3 KB, lat 13.0 KB |
+| Code | system monospace | everywhere | none |
+
+- **Why Assistant for the long pages:**
+  - It is a plain humanist print sans on Source Sans proportions, so it stays calm over long legal and reference text.
+  - It sits quietly under Secular One's heavy display.
+  - Its open forms suit Playpen on the homepage.
+  - It has Hebrew and Latin in one family.
+  - It is about 18 KB once subset.
+  - It is not Rubik or Heebo, as the brief requires.
+- **How fonts load:**
+  - `unicode-range` lists exactly what each subset holds.
+  - Fallbacks are system faces only. A web font named as a fallback would be fetched for any character the first face lacks.
+  - `--f-text` is Playpen on `body.home` and Assistant elsewhere, so the homepage never loads Assistant and long pages never load Playpen.
+- **Preloads:** the head partials preload the two Hebrew files the page needs: `head-assets-home.html`, `head-assets.html`, and `head-assets-en.html`, which preloads the Latin files.
+- **Measured font bytes per page** (cache off, every woff2 fetched; `verify.mjs fonts`, 2026-12-07; budget ≤55 KB):
+
+  | Page type | Font bytes |
+  |---|---|
+  | Homepage | 52.8 KB |
+  | Hebrew long pages and 404 | 36.6 KB |
+  | /en/ | 30.2 KB |
+
+### R2. Colour: one hue, warm neutrals
+
+| Token | Value | Use | Contrast |
+|---|---|---|---|
+| `--bg` | #FFFDF9 | warm white page | |
+| `--fg` | #1F2D2B | text | 14.1:1 on bg |
+| `--fg-muted` | #4B5956 | secondary text | 7.2:1 on bg, 6.5:1 on sand and on mint |
+| `--accent` | #007C80 | buttons, small marks | 4.9:1 on bg |
+| `--accent-text` | #00676B | turquoise text | 6.6:1 on bg, 5.9:1 on mint and sand |
+| `--accent-deep` | #0B4F52 | the primary button's under-shadow | |
+| `--spark` | #45CFC8 | decoration only (the hero swash), never text | |
+| `--accent-soft` / `-2` | mint #E4F4F1 / #D3EEEA | hero stage, page heads, the limitation card, soft buttons, the law facts | |
+| `--surface` / `-2` | sand #F6F0E6 / #EFE6D7 | footer, notes, code rows, disclosures, tables, the generator card | |
+| `--edge` | #6F8287 | control borders (inputs, radios, swatches, code boxes) | 4.0:1, WCAG 1.4.11 |
+| `--focus` | #2A4FB5 | the 3 px focus ring, the one other hue | |
+
+### R3. Shape and layout
+
+- **Radius:** 8 / 14 / 20 / 28 / 40 px (`--r-1` to `--r-5`), plus pill.
+  - Big cards (stage, page head, limitation, notice, footer top) use 40 px with one 12 px corner, as in p1.
+  - Buttons, nav links, tabs and tags are pills.
+- **No grid:**
+  - There are no hairlines and no ruled frame.
+  - Grouping comes from space and from soft mint or sand cards.
+  - The only lines left are separators inside tables and the law-facts card.
+- **Column:** `.wrap` is `min(100% - 48px, 1160px)`, or `100% - 40px` under 520 px.
+- **Two-column heads:** 7fr/5fr, stacking under 1100 px.
+- **Homepage, five short parts:**
+  - hero with the docked panel;
+  - what can change;
+  - the limitation;
+  - three steps;
+  - footer.
+- **Long pages:**
+  - one mint page head;
+  - then prose sections, 40 rem measure, separated by space only.
+- **Header:**
+  - 84 px (72 px at 820 px and below);
+  - two nav links;
+  - the "תפריט נגישות" and pause buttons;
+  - a phone menu at 820 px and below.
+- **Footer:**
+  - one sand card;
+  - the meta line keeps the limitation;
+  - every page is linked.
+
+### R4. Type scale (rem, so browser and widget text sizing reach it)
+
+| Token | Size | Use |
+|---|---|---|
+| `--t-6` | 40–74 px | homepage H1 |
+| `--t-6b` | 36–60 px | page H1 |
+| `--t-5` | 30–46 px | H2 |
+| `--t-3` | 23 px | H3 |
+| `--t-4` | 21–24 px | lead |
+| `--t-2` | 19 px (Assistant), 20 px (Playpen on the homepage) | body |
+| `--t-ui` | 18 px | buttons, nav |
+| `--t-1` | 17 px, 18 px on the homepage | meta, hints |
+
+- **Line height:**
+  - headings 1.12–1.16;
+  - lead 1.6;
+  - body 1.7, or 1.8 on the homepage.
+- **Secular One has one weight:** headings are never bolded, and `font-synthesis: none` stops faux bold.
+
+### R5. Spacing
+
+- **Steps:** 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 72 / 96 / 128 px (`--s-1` to `--s-13`).
+- **Homepage section gap:** `--sec`, 88–148 px.
+- **Long-page section gap:** `--sec-y`, 56–112 px.
+- **Card padding:** `--pad`, 28–72 px.
+- **Column gap:** `--gap`, 20–44 px.
+- **Targets:** every target is 44 px or more. Header buttons are 48 px; primary buttons are 56 px.
+
+### R6. Motion
+
+- Unchanged (H10): `--move` is 0 under any of the three stop paths.
+- Nothing on the site animates. Colour transitions are 150 ms.
+
+---
+
 Built 2026-12-06 from the approved look, `directions/c-premium/v2-light.html`, together with the decision log entries "Site light only, one colour" and "Phase 4 gate approved". It answers the audit themes in [audit-summary.md](audit-summary.md) and stays inside H1–H14 in [constraints.md](constraints.md). Phase 6 builds from this page.
 
 **Revision 2 (same day).** An independent review reproduced the contrast, accent, launcher, font and bundle numbers, and found 28 problems (F01–F28). All of them are fixed below.
@@ -212,7 +328,7 @@ Default through the search instead of the preset (input #007C81): light `#007C81
 
 ## 3. Type
 
-### 3.1 Site: Heebo variable, self-hosted
+### 3.1 Site: Heebo variable, self-hosted (superseded 2026-12-07, see R1)
 
 | Token | Size (rem / clamp) | px at 390 → 1440 | Weight | Line height | Use |
 |---|---|---|---|---|---|
