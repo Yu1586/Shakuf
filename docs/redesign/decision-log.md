@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Site feedback: too complex; language and fonts not great
+
+- **Said by:** Yuval, after the density pass: "it's a bit too much, too complex, the language and fonts are also not so great."
+- **What is too complex (his picks):** too many sections, too much text, the demo area (sample site + lens + docked panel together), and the ruled lines and grid.
+- **What is wrong with the language (his picks):** too technical, stiff or formal, too long, and the message is not clear in five seconds.
+- **Fonts:** Heebo is not working; show three pairings side by side on the same page.
+- **Next:** a simplified homepage (fewer, shorter parts; warm plain Hebrew for site owners; a simpler demo; no ruled grid) in three font pairings, local mockups for Yuval to pick from before the site is changed. Copy rules and H1 still apply.
+
 ## 2026-12-07 · Hero: add an inline mode to the widget
 
 - **Decided by:** Yuval, choosing "Add an inline mode to the widget" over keeping a card that opens the corner panel, or opening the panel on load.
