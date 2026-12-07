@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Phase 7 built, at its gate
+
+Built and checked by a fresh reviewer (2 blockers and 9 should-fixes found, all fixed). Glossary in `glossary.md` (the menu is "תפריט הנגישות"). Copy lint runs in `build:site` and fails on a hit; 7 allowlisted lines, each with a reason. Site and docs are written as if widget 0.5 is on npm, since the site deploys only after it; the changelog date `[תאריך השחרור]` is set at release. JSON-LD on every page; IndexNow key at the site root and `scripts/indexnow.mjs` (dry run unless `--send`, Yuval runs it after a deploy). `/law/` is now questions and answers, still "טיוטה"; a lint rule keeps its three facts identical to the shared partial. Open for Yuval: approve the `/law/` wording; keep or soften the widget's `infoMissing` legal sentence (predates Phase 7, not in the verified facts); the npm README and the panel's em-dash aria-labels are not yet under the rules. Release gate: the NVDA test (H12) in Phase 8 before deploy.
+
 ## 2026-12-07 · Phase 6 accepted, Phase 7 started
 
 - **Decided by:** Yuval ("move to phase 7") after the smaller hero demo.

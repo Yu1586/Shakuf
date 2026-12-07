@@ -12,7 +12,7 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 | 4. Directions and mockups | Approved 2026-12-06: C chosen and refined over three rounds; homepage v2 picked (Heebo, ruled grid, docked panel with lens), site light only, turquoise only. Summary in [directions.md](directions.md) and the decision log; mockups local in `directions/` |
 | 5. Design system | Approved 2026-12-07: [design-system.md](design-system.md) |
 | 6. Rebuild | Accepted 2026-12-07: widget 0.5 and every site page (simple p1 design) |
-| 7. Copy, SEO, GEO | In progress |
+| 7. Copy, SEO, GEO | At gate |
 | 8. Test | Not started |
 
 Branch: `redesign/phase-1`. Nothing is pushed, merged or deployed without Yuval's approval. `main` deploys to the live site.
