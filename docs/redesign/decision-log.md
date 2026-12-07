@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Simple homepage p1, short and confident tone
+
+- **Decided by:** Yuval, on `directions/simple/` (p1, p2, p3, tones).
+- **Layout:** the simplified homepage (five short parts: hero with the real panel docked beside a short sample, what visitors can change, "חשוב לדעת" with the law line, three install steps, a short footer). No ruled grid on any page; whitespace and soft surfaces separate.
+- **Fonts:** p1. Secular One for headings, buttons and labels; Playpen Sans Hebrew for short homepage text. Long pages (setup, reference, law, terms, disclaimer, accessibility, changelog) use a plain print face for body text, because Playpen's Hebrew is cursive and slower to read at length. Fonts are self-hosted subsets; critical path ≤ 55 KB.
+- **Tone:** B, short and confident ("האתר שלכם. התצוגה שלהם."). Very few words, still under the copy rules (impersonal, plural or neutral, no gershayim as quotes, no em dashes in Hebrew, no compliance claims).
+- **Supersedes:** Heebo, the ruled grid, the lens and the dense v2 homepage layout. Turquoise stays the only colour; the warm white and sand surfaces are neutrals.
+- **Next:** apply to every site page and update design-system.md to match.
+
 ## 2026-12-07 · Fonts: Playpen Sans Hebrew and Secular One
 
 - **Decided by:** Yuval, from a sheet of 15 Hebrew fonts: "7 and 8" (Playpen Sans Hebrew, Secular One). None of the three earlier pairings (Fredoka; Suez One + Assistant; Bellefair + Noto Sans Hebrew) was liked, nor their wording or overall feel; the simpler structure was not rejected.
