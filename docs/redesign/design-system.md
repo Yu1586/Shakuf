@@ -3,37 +3,35 @@
 > **Revised 2026-12-07: the simple p1 look.**
 > **What changed:** the site layer (sections 2.2, 3.1, 4 and 6). The panel layer (2.3, 2.4, 3.2, 7, 8, 9) is unchanged.
 > **Why:** Yuval found the v2 site too complex, with copy and fonts that did not land. He chose the simple homepage `directions/simple/p1.html` and the short, confident tone B (decision log, "Simple homepage p1, short and confident tone").
+> **Fonts:** Secular One for headings, Noto Sans Hebrew for all body text (R1); Playpen and Assistant were tried and dropped the same day.
 > **What it replaces:** Heebo, the ruled 1 px grid, the lens and the dense v2 layout. Where this note and the older sections below disagree, this note wins.
 > **Where it lives:** the site implementation is `site/style.css`.
 
-### R1. Fonts (all OFL 1.1, self-hosted subsets, licences in `site/fonts/`)
+### R1. Fonts (both OFL 1.1, self-hosted subsets, licences in `site/fonts/`)
 
 | Role | Face | Where | Files (woff2) |
 |---|---|---|---|
 | Headings, buttons, labels, tabs, table heads | **Secular One** 400 (Michal Sahar), one weight | every page | he 6.3 KB, lat 11.3 KB |
-| Short text | **Playpen Sans Hebrew** 400–800 (TypeTogether) | homepage only (`body.home`): hero sentence, card text, step text, nav, footer | he 9.9 KB, lat 24.5 KB |
-| Long text, the print body face | **Assistant** 200–800 (Ben Nathan) | every other page: /setup/, /setup/reference/, /law/, /terms/, /disclaimer/, /accessibility/, /changelog/, /en/, 404 | he 5.3 KB, lat 13.0 KB |
+| All body text | **Noto Sans Hebrew** 3.001 (Noto Project), variable, instanced to 400–700 | every page, the homepage included | he 6.5 KB, lat 10.7 KB |
 | Code | system monospace | everywhere | none |
 
-- **Why Assistant for the long pages:**
-  - It is a plain humanist print sans on Source Sans proportions, so it stays calm over long legal and reference text.
-  - It sits quietly under Secular One's heavy display.
-  - Its open forms suit Playpen on the homepage.
-  - It has Hebrew and Latin in one family.
-  - It is about 18 KB once subset.
-  - It is not Rubik or Heebo, as the brief requires.
+- **Why Noto Sans Hebrew (revised again, 2026-12-07):** Yuval rejected the playful Playpen Sans Hebrew. Of the 8 body faces compared under Secular One headings (`directions/fonts/body.html`), it has the largest, sturdiest letters at body sizes and sits well under Secular One. It replaces both Playpen and Assistant.
 - **How fonts load:**
   - `unicode-range` lists exactly what each subset holds.
-  - Fallbacks are system faces only. A web font named as a fallback would be fetched for any character the first face lacks.
-  - `--f-text` is Playpen on `body.home` and Assistant elsewhere, so the homepage never loads Assistant and long pages never load Playpen.
-- **Preloads:** the head partials preload the two Hebrew files the page needs: `head-assets-home.html`, `head-assets.html`, and `head-assets-en.html`, which preloads the Latin files.
-- **Measured font bytes per page** (cache off, every woff2 fetched; `verify.mjs fonts`, 2026-12-07; budget ≤55 KB):
+  - Fallbacks are system faces only.
+  - `head-assets.html` preloads the two Hebrew files; `head-assets-en.html` preloads the two Latin files.
+- **Tuned for Noto's large x-height:**
+  - body 18 px, line-height 1.75;
+  - lead 20–22 px;
+  - meta 16 px;
+  - doc measure 38 rem;
+  - bold runs at 600.
+- **Measured font bytes per page** (cache off, every woff2 fetched; `verify.mjs fonts`; budget ≤55 KB):
 
   | Page type | Font bytes |
   |---|---|
-  | Homepage | 52.8 KB |
-  | Hebrew long pages and 404 | 36.6 KB |
-  | /en/ | 30.2 KB |
+  | Every Hebrew page, the homepage included | 35.5 KB |
+  | /en/ | 29.0 KB |
 
 ### R2. Colour: one hue, warm neutrals
 
@@ -89,15 +87,15 @@
 | `--t-6b` | 36–60 px | page H1 |
 | `--t-5` | 30–46 px | H2 |
 | `--t-3` | 23 px | H3 |
-| `--t-4` | 21–24 px | lead |
-| `--t-2` | 19 px (Assistant), 20 px (Playpen on the homepage) | body |
+| `--t-4` | 20–22 px | lead |
+| `--t-2` | 18 px | body |
 | `--t-ui` | 18 px | buttons, nav |
-| `--t-1` | 17 px, 18 px on the homepage | meta, hints |
+| `--t-1` | 16 px | meta, hints |
 
 - **Line height:**
   - headings 1.12–1.16;
   - lead 1.6;
-  - body 1.7, or 1.8 on the homepage.
+  - body 1.75.
 - **Secular One has one weight:** headings are never bolded, and `font-synthesis: none` stops faux bold.
 
 ### R5. Spacing

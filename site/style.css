@@ -16,23 +16,19 @@
  */
 
 /* ---- Fonts ---------------------------------------------------------------
- * All OFL 1.1, licences beside the files, self-hosted as subsets. File names
+ * Both OFL 1.1, licences beside the files, self-hosted as subsets. File names
  * carry the upstream version because /fonts/* is cached as immutable.
- *   Secular One (Michal Sahar): headings, buttons, labels. One weight.
- *   Playpen Sans Hebrew (TypeTogether): the short homepage text only
- *     (body.home). Variable, 400-800.
- *   Assistant (Ben Nathan): the plain print body of every long page.
- *     Variable, 200-800.
+ *   Secular One 1.002 (Michal Sahar): headings, buttons, labels. One weight.
+ *   Noto Sans Hebrew 3.001 (Noto Project): all body text on every page.
+ *     Variable, instanced to 400-700 (the weights the site uses).
  * unicode-range lists exactly what each subset holds, so a page downloads
  * only the files its text uses. The fallbacks are system faces only: a font
  * named as a fallback would be fetched for any character the first one lacks.
  */
 @font-face { font-family: "Secular One"; src: url("/fonts/secular-one-he-1.002.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+05B0-05BC,U+05BE,U+05C1-05C2,U+05C7,U+05D0-05EA,U+05F3-05F4,U+20AA; }
 @font-face { font-family: "Secular One"; src: url("/fonts/secular-one-lat-1.002.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0020-007E,U+00A0,U+00B7,U+2019,U+201C-201D,U+2026; }
-@font-face { font-family: "Playpen Sans Hebrew"; src: url("/fonts/playpen-sans-hebrew-he-2.000.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+05B0-05BC,U+05BE-05BF,U+05C1-05C2,U+05C7,U+05D0-05EA,U+05F0-05F4,U+20AA; }
-@font-face { font-family: "Playpen Sans Hebrew"; src: url("/fonts/playpen-sans-hebrew-lat-2.000.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0020-007E,U+00A0,U+00B7,U+2019,U+201C-201D,U+2026; }
-@font-face { font-family: "Assistant"; src: url("/fonts/assistant-he-3.000.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0020,U+002D,U+00A0,U+05B0-05BC,U+05BE-05C3,U+05C7,U+05D0-05EA,U+05F3-05F4,U+200E-2010,U+20AA; }
-@font-face { font-family: "Assistant"; src: url("/fonts/assistant-lat-3.000.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212; }
+@font-face { font-family: "Noto Sans Hebrew"; src: url("/fonts/noto-sans-hebrew-he-3.001.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0020,U+002D,U+00A0,U+05B0-05C7,U+05D0-05EA,U+05F3-05F4,U+200E-2010,U+20AA; }
+@font-face { font-family: "Noto Sans Hebrew"; src: url("/fonts/noto-sans-hebrew-lat-3.001.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212; }
 
 /* ---- Tokens ---------------------------------------------------------------- */
 :root {
@@ -65,21 +61,21 @@
   /* type */
   --f-head: "Secular One", system-ui, sans-serif;
   --f-ui: var(--f-head);
-  --f-text: "Assistant", system-ui, sans-serif;
+  --f-text: "Noto Sans Hebrew", system-ui, sans-serif;
   --font: var(--f-text);
   --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
-  --t-1: 1.0625rem;                                   /* 17: meta, hints, table heads */
-  --t-2: 1.1875rem;                                   /* 19: body on long pages */
+  --t-1: 1rem;                                        /* 16: meta, hints, table heads */
+  --t-2: 1.125rem;                                    /* 18: body (Noto's large x-height reads as 19-20 elsewhere) */
   --t-ui: 1.125rem;                                   /* 18: buttons, nav */
   --t-3: 1.4375rem;                                   /* 23: h3 */
-  --t-4: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5rem);   /* 21-24: lead */
+  --t-4: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);  /* 20-22: lead */
   --t-5: clamp(1.875rem, 1.3rem + 1.9vw, 2.875rem);   /* 30-46: h2 */
   --t-6: clamp(2.5rem, 1.4rem + 3.6vw, 4.625rem);     /* 40-74: homepage h1 */
   --t-6b: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);    /* 36-60: page h1 */
   --t-7: clamp(6rem, 3rem + 9vw, 11rem);              /* the /law/ "לא." */
-  --lh-display: 1.12; --lh-heading: 1.16; --lh-h3: 1.35; --lh-lead: 1.6; --lh-body: 1.7; --lh-ui: 1.25;
+  --lh-display: 1.12; --lh-heading: 1.16; --lh-h3: 1.35; --lh-lead: 1.6; --lh-body: 1.75; --lh-ui: 1.25;
   --w-regular: 400; --w-medium: 500; --w-semibold: 600; --w-bold: 700;
-  --measure: 36em; --measure-lead: 30em; --measure-doc: 40rem;
+  --measure: 34em; --measure-lead: 30em; --measure-doc: 38rem;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px; --s-11: 72px; --s-12: 96px; --s-13: 128px;
   /* rhythm */
   --gap: clamp(20px, 3vw, 44px);
@@ -99,8 +95,6 @@
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --move: 1;
 }
-/* the homepage: short text in Playpen Sans Hebrew, a step larger and looser */
-body.home { --f-text: "Playpen Sans Hebrew", system-ui, sans-serif; --t-2: 1.25rem; --t-1: 1.125rem; --lh-body: 1.8; }
 @media (max-width: 820px) { :root { --header-h: 72px; } }
 /* the three stop paths (H10) set the same token */
 @media (prefers-reduced-motion: reduce) { :root { --move: 0; } }
@@ -212,7 +206,7 @@ strong, b { font-weight: var(--w-semibold); }
 .code.rtl pre { direction: rtl; text-align: right; unicode-bidi: plaintext; font-family: var(--f-text); font-size: var(--t-1); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .code.rtl pre .ltr { font-family: var(--mono); }
 
-/* ---- Homepage (body.home): five short parts ---------------------------------- */
+/* ---- Homepage: five short parts ---------------------------------- */
 .hero { padding-block: clamp(24px, 4vw, 56px) var(--sec); }
 .hero-text { max-inline-size: 860px; }
 .hero h1, .display { font-size: var(--t-6); line-height: var(--lh-display); }
@@ -220,7 +214,7 @@ strong, b { font-weight: var(--w-semibold); }
 .swash { position: absolute; inset-inline: -2%; inset-block-end: -0.12em; inline-size: 104%; block-size: 0.32em; overflow: visible; pointer-events: none; }
 .swash path { fill: none; stroke: var(--spark); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .lead { font-size: var(--t-4); line-height: var(--lh-lead); color: var(--fg-muted); max-inline-size: var(--measure-lead); }
-.hero .lead { margin-block-start: var(--s-7); max-inline-size: 40ch; }
+.hero .lead { margin-block-start: var(--s-7); max-inline-size: 48ch; }
 .hero .ctas { gap: var(--s-4) var(--s-7); margin-block-start: var(--s-8); }
 .quiet { display: inline-flex; align-items: center; min-block-size: 48px; font-size: var(--t-1); color: var(--fg-muted); }
 

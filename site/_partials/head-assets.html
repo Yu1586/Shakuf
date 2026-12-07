@@ -1,11 +1,10 @@
 <!--
-  Head lines shared by every Hebrew page except the homepage: theme, icons,
-  sharing image, font preloads, stylesheet. Injected between
-  HEAD_ASSETS:START/END by scripts/build-site-partials.mjs. The homepage has
-  its own copy (head-assets-home.html) and /en/ another (head-assets-en.html),
-  because each preloads different fonts.
+  Head lines shared by every Hebrew page, the homepage included: theme,
+  icons, sharing image, font preloads, stylesheet. Injected between
+  HEAD_ASSETS:START/END by scripts/build-site-partials.mjs. /en/ has its own
+  copy (head-assets-en.html), because it preloads the Latin files.
 
-  Long pages set body text in Assistant and headings, buttons and labels in
+  Every page sets body text in Noto Sans Hebrew and headings, buttons and labels in
   Secular One (design system, revised 2026-12-07). Only the two Hebrew files
   are preloaded; the Latin files arrive through unicode-range when a page uses
   Latin characters. The preloads carry crossorigin because fonts are fetched
@@ -22,5 +21,5 @@
 <meta property="og:image:alt" content="שקוף: המבקרים בוחרים איך האתר נראה להם. תוסף נגישות חינמי בקוד פתוח לאתרים בעברית.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/secular-one-he-1.002.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/assistant-he-3.000.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-hebrew-he-3.001.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
