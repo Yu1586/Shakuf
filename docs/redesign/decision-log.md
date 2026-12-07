@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Size spike: the redesigned widget fits
+
+- **Measured:** a throwaway build with every decided feature is 20,677 B gzip (20.19 KB), against 16,617 today and the 22 KB limit (H8). Three safe savings bring it to 20,161 B. Production hardening is estimated at +150 to +400 B. Report in `spike/REPORT.md` (local).
+- **Decided by Claude (technical, within approved decisions; Yuval may overturn):**
+  - Adopt savings 1 to 3 (build-time short class and variable names, accent constants to 6 decimals, minified host styles); keep escaped Hebrew in the output (UTF-8 output needs UTF-8 serving on self-hosts).
+  - Browser floor for the widget: Safari 14.1, Chrome 88, Firefox 85 (what the design already needs); CSS built with those targets.
+  - CSS stays inside the one JS file; the build fails if `dist/` contains a `.css` file. `scripts/size.mjs` budget moves from 17 to 22 KB.
+  - Focus-cover: if collapsing to the header still covers the focused element, the card hides until focus returns to it (launcher stays expanded).
+  - Focus targets: toast → its undo button; after reset → "ביטול האיפוס"; after undo → reset; Escape on the hide toast → focus goes to where it was before the panel opened.
+  - During the undo window the footer shows only the done line and undo (as in the specimen). The contrast chip reads "ניגודיות גבוהה" (no repeated name). The text-size description stays.
+
 ## 2026-12-07 · Phase 5 gate approved
 
 - **Decided by:** Yuval ("Go"), after the specimen screenshots.
