@@ -39,3 +39,20 @@ From the 2026-12-04 wrap-up, not re-run today:
 - No performance baseline recorded for the site (Core Web Vitals, bytes per page). To be measured in Phase 3.
 
 The "before" screenshots are in [baseline/](baseline/INDEX.md).
+
+## Characterisation tests (added 2026-12-07, before the Phase 6 rebuild)
+
+Pin today's widget (0.4.2) exactly, so the rebuild can show what it kept and what it changed on purpose. `npm test`: **7 files, 281 tests, all pass** (96 before, 185 added). `npm run typecheck` passes. Nothing in `src/` changed.
+
+| File | Covers |
+|---|---|
+| `test/characterisation.test.ts` (35) | Every panel control clicked: host attribute or inline style, stored prefs, `aria-pressed`/stepper/choice state, reset clears it; every announcement verbatim in Hebrew and English; announcement timing; reset button; a feature that throws (rollback, log, `featureFailed`) |
+| `test/characterisation-panel.test.ts` (93) | Launcher: 8 positions × RTL/LTR, offsets 0/20/200, panel placement, labels, `aria-expanded`; open/close by click, X, Escape, API; focus on open and on return; chips; navigation lists (counts, labels, indent, landmarks, visibility filter, empty state, jump focus, temporary `tabindex`, announcement, instant scroll); site-info rows and missing-details notice; disclaimer and attribution; reload restores prefs; garbage in storage; `initialPrefs`; the `mount()` API, `hide`/`show`, `mount` target; language and `dir`; shadow root vs light DOM, live region, host-div inline styles |
+| `test/characterisation-entry.test.ts` (57) | `auto.ts` loaded with a real `<script data-*>` as `document.currentScript`: every key valid and invalid with the exact console warning, `data-hidden` variants, `data-lang`, no `currentScript`, `DOMContentLoaded` wait, a second copy not double-mounting, `window.shakuf` members and behaviour, `shakuf:ready`, storage blocked from the first probe, and the built `dist/shakuf.js` run as the CDN file |
+| `test/char-helpers.ts` | Shared helpers (not a test file) |
+
+**Markers.** `// CHANGES IN REBUILD: <decision>` on 44 test blocks (73 test cases, counting each `it.each` row) that pin something the rebuild changes deliberately (non-modal panel, focus on the title, `#007C80`, tabs, Escape closes a list first, reset undo and disabled state, new strings and announcement format, 250 ms quiet, hide-for-visit, `data-pos` placement, `data-theme`, host box `!important`, `panel.css`). `// KNOWN ISSUE: <line>` on 11 tests that pin behaviour that looks wrong. The saturation test is tagged with the conflict: the brief says stepper → choice, design-system §7.7 keeps it a stepper.
+
+**Selectors are 0.4.2 class names.** design-system §8 renames the panel classes to `sk-*` under a `.sk` wrapper, so most tests will fail on selectors alone. In the rebuild, remap the helpers in `test/char-helpers.ts` first, before reading any failure as lost behaviour.
+
+**Inventory coverage.** Of the 40 rows with no test (38 `untested` + 2 `n/a`), 35 are now covered. W-075, W-076, W-082, W-083 and W-084 are pinned only as stylesheet text, because jsdom has no layout, media queries or forced colours. The gaps named in the 13 partly tested rows are closed, except W-011's computed animation effect (its selector output is pinned).

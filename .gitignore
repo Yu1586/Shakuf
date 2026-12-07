@@ -58,3 +58,6 @@ docs/redesign/directions/
 # Phase 5 design-system working files (tokens, specimen, measuring script, shots) stay local;
 # the tracked result is docs/redesign/design-system.md (2026-12-06)
 docs/redesign/design-system/
+
+# Phase 6 bundle size spike (throwaway copy of the widget), local only (2026-12-07)
+docs/redesign/spike/
