@@ -334,7 +334,7 @@ export class Panel {
       const b = el('button', {
         type: 'button',
         class: 'sk-btn',
-        'aria-label': `${word} — ${f.label}`,
+        'aria-label': `${word}, ${f.label}`,
         'aria-describedby': valueId,
         text: `${glyph} ${word}`,
       });
@@ -552,7 +552,7 @@ export class Panel {
     const authorName = latin ? BRAND.authorNameLatin : BRAND.authorName;
     const byName = this.config.byName ?? (latin ? BRAND.nameLatin : BRAND.name);
     const link = (href: string, text: string): HTMLAnchorElement =>
-      el('a', { href, rel: 'noopener noreferrer', target: '_blank', 'aria-label': `${text} — ${s.newTab}`, text });
+      el('a', { href, rel: 'noopener noreferrer', target: '_blank', 'aria-label': `${text}, ${s.newTab}`, text });
     // The Hebrew line opens with a word ("תוסף שקוף"); the English one starts
     // with the name itself, so an empty prefix adds nothing.
     const line: Array<Node | string> = [];

@@ -451,7 +451,7 @@ describe('navigation lists', () => {
     ).toEqual(['10px', '22px']);
 
     navBtn('רשימת אזורים').click();
-    expect(navItems('רשימת אזורים')).toEqual(['כותרת עליונה', 'ניווט — ראשי', 'תוכן ראשי', 'כותרת תחתונה']);
+    expect(navItems('רשימת אזורים')).toEqual(['כותרת עליונה', 'ניווט: ראשי', 'תוכן ראשי', 'כותרת תחתונה']);
     navBtn('רשימת קישורים').click();
     expect(navItems('רשימת קישורים')).toEqual(['בית', 'אודות', 'לכאן']);
     expect(navList('רשימת קישורים').querySelector<HTMLElement>('.sk-item')!.hasAttribute('style')).toBe(false);
@@ -472,7 +472,7 @@ describe('navigation lists', () => {
     ]);
     expect(shadow().querySelector('.sk-hint')?.textContent).toBe('Choosing an item jumps to it on the page');
     navBtn('Landmarks list').click();
-    expect(navItems('Landmarks list')).toEqual(['Header', 'Navigation — ראשי', 'Main content', 'Footer']);
+    expect(navItems('Landmarks list')).toEqual(['Header', 'Navigation: ראשי', 'Main content', 'Footer']);
   });
 
   it('choosing an item closes the panel, focuses the target with a temporary tabindex, scrolls and announces', async () => {
@@ -640,8 +640,8 @@ describe('navigation lists', () => {
     expect(navItems('רשימת אזורים')).toEqual([
       'כותרת עליונה',
       'תוכן משלים',
-      'טופס — חיפוש באתר',
-      'אזור — מבצעים',
+      'טופס: חיפוש באתר',
+      'אזור: מבצעים',
       'חיפוש',
       'אזור',
       'כותרת תחתונה',
@@ -798,8 +798,8 @@ describe('footer', () => {
         a.getAttribute('aria-label'),
       ]),
     ).toEqual([
-      ['שקוף', 'https://shakuf.yuvalrahamim.com', '_blank', 'noopener noreferrer', 'שקוף — נפתח בכרטיסייה חדשה'],
-      ['יובל רחמים', 'https://yuvalrahamim.com/', '_blank', 'noopener noreferrer', 'יובל רחמים — נפתח בכרטיסייה חדשה'],
+      ['שקוף', 'https://shakuf.yuvalrahamim.com', '_blank', 'noopener noreferrer', 'שקוף, נפתח בכרטיסייה חדשה'],
+      ['יובל רחמים', 'https://yuvalrahamim.com/', '_blank', 'noopener noreferrer', 'יובל רחמים, נפתח בכרטיסייה חדשה'],
     ]);
   });
 
@@ -813,8 +813,8 @@ describe('footer', () => {
     const by = shadow().querySelector('.sk-by')!;
     expect(by.textContent).toBe('Shakuf built as a volunteer project by Yuval Rahamim');
     expect(Array.from(by.querySelectorAll('a')).map((a) => a.getAttribute('aria-label'))).toEqual([
-      'Shakuf — opens in a new tab',
-      'Yuval Rahamim — opens in a new tab',
+      'Shakuf, opens in a new tab',
+      'Yuval Rahamim, opens in a new tab',
     ]);
   });
 
@@ -824,7 +824,7 @@ describe('footer', () => {
     const [product, author] = Array.from(shadow().querySelectorAll('.sk-by a'));
     expect(product!.textContent).toBe('סוכנות דוגמה');
     expect(product!.getAttribute('href')).toBe('https://agency.example/');
-    expect(product!.getAttribute('aria-label')).toBe('סוכנות דוגמה — נפתח בכרטיסייה חדשה');
+    expect(product!.getAttribute('aria-label')).toBe('סוכנות דוגמה, נפתח בכרטיסייה חדשה');
     expect(author!.getAttribute('href')).toBe('https://yuvalrahamim.com/');
     expect(shadow().querySelector('.sk-by')!.textContent).toBe('תוסף סוכנות דוגמה נבנה בהתנדבות על ידי יובל רחמים');
   });

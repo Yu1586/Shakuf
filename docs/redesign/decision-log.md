@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-07 · Em dashes removed from screen-reader names
+
+Yuval: "fix the em-dash labels too". Stepper buttons now read "הגדלה, גודל טקסט" (comma, visible word first so the name starts with the visible label), links opening a new tab "…, נפתח בכרטיסייה חדשה", landmark list items "ניווט: ראשי". The three copy-lint allowlist entries for them are removed (one entry left: a quoted 0.4.1 announcement in the changelog). Tests updated; 405 pass; size unchanged at 21.15 KB.
+
 ## 2026-12-07 · Final report decisions 2, 4 and 5
 
 Yuval: "approve 2, 4 and keep inline mode".

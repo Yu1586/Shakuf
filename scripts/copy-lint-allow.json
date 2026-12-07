@@ -4,29 +4,5 @@
     "rule": "emdash-he",
     "snippet": "”גודל טקסט — גדול, 2 מתוך 4”",
     "reason": "History: quotes, word for word, what the 0.4.1 panel announced. 0.5 changed the format to \"label: value\"."
-  },
-  {
-    "file": "packages/core/src/ui/panel.ts",
-    "rule": "emdash-he",
-    "snippet": "`${word} — ${f.label}`",
-    "reason": "aria-label separator in panel code, outside Phase 7's edit scope (i18n only). Moving the separator into the string packs is an open question (phase7.md)."
-  },
-  {
-    "file": "packages/core/src/ui/panel.ts",
-    "rule": "emdash-he",
-    "snippet": "`${text} — ${s.newTab}`",
-    "reason": "Same as above: link aria-label separator in panel code."
-  },
-  {
-    "file": "site/home.js",
-    "rule": "emdash-he",
-    "snippet": "byLabel('הגדלה — גודל טקסט')",
-    "reason": "Not copy: the hero demo finds the widget's + button by its aria-label, which panel.ts builds with this separator. Changes when panel.ts does."
-  },
-  {
-    "file": "packages/core/src/nav/outline.ts",
-    "rule": "emdash-he",
-    "snippet": "`${roleName} — ${own}`",
-    "reason": "Same as above: landmark list label separator in navigation code."
   }
 ]

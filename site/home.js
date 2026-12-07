@@ -114,7 +114,7 @@
   function byText(text) { return all('button').filter(function (b) { return shown(b) && b.textContent.trim() === text; })[0] || null; }
   function launcher() { return all('button').filter(function (b) { return shown(b) && /נגישות/.test(b.getAttribute('aria-label') || '') && !b.closest('section'); })[0] || null; }
   function tab(name) { return all('[role="tab"]').filter(function (b) { return b.textContent.trim() === name; })[0] || null; }
-  function plus() { return byLabel('הגדלה — גודל טקסט'); }
+  function plus() { return byLabel('הגדלה, גודל טקסט'); }
   function contrast() { return byLabel('ניגודיות גבוהה'); }
   function links() { return byLabel('הדגשת קישורים'); }
   function reset() { return byText('איפוס כל ההגדרות'); }

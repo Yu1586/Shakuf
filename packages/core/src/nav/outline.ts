@@ -96,7 +96,7 @@ export function getLandmarks(): OutlineItem[] {
     const own = el.getAttribute('aria-label')?.trim();
 
     seen.add(el);
-    out.push({ label: own ? `${roleName} — ${own}` : roleName, element: el });
+    out.push({ label: own ? `${roleName}: ${own}` : roleName, element: el });
   }
   return out;
 }

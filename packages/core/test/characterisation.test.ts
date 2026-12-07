@@ -330,8 +330,8 @@ describe('steppers, clicked', () => {
     expect(shadow().getElementById(s.wrap.getAttribute('aria-describedby')!)?.textContent).toBe(
       'הגדלת הטקסט באתר בארבע רמות',
     );
-    expect(s.down.getAttribute('aria-label')).toBe('הקטנה — גודל טקסט');
-    expect(s.up.getAttribute('aria-label')).toBe('הגדלה — גודל טקסט');
+    expect(s.down.getAttribute('aria-label')).toBe('הקטנה, גודל טקסט');
+    expect(s.up.getAttribute('aria-label')).toBe('הגדלה, גודל טקסט');
     expect(s.down.textContent).toBe('− הקטנה');
     expect(s.up.textContent).toBe('+ הגדלה');
     expect(s.down.getAttribute('aria-describedby')).toBe(s.full.id);
