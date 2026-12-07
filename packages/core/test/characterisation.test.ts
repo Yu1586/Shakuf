@@ -222,10 +222,10 @@ describe('toggles, clicked', () => {
       'יישור טקסט לימין': 'ביטול יישור דו-צדדי, שעלול להקשות על הקריאה',
       'הדגשת קישורים': 'סימון כל הקישורים בקו תחתון ובמסגרת',
       'הסתרת תמונות': null,
-      'עצירת אנימציות': 'עצירת תנועה, הבהובים וניגון אוטומטי',
+      'עצירת אנימציות': 'עצירת אנימציות והשהיית וידאו ושמע',
       'הדגשת מיקוד מקלדת': 'מסגרת בולטת סביב הרכיב שנמצא במיקוד',
       'סמן עכבר גדול': null,
-      'סרגל קריאה': 'פס אופקי שעוקב אחר העכבר ומסייע במעקב אחר השורה',
+      'סרגל קריאה': 'פס אופקי שעוקב אחר העכבר והמיקוד ומסייע במעקב אחר השורה',
     });
     const btn = toggle('גופן קריא');
     expect(btn.tagName).toBe('BUTTON');
@@ -328,7 +328,7 @@ describe('steppers, clicked', () => {
     expect(s.wrap.getAttribute('role')).toBe('group');
     expect(shadow().getElementById(s.wrap.getAttribute('aria-labelledby')!)?.textContent).toBe('גודל טקסט');
     expect(shadow().getElementById(s.wrap.getAttribute('aria-describedby')!)?.textContent).toBe(
-      'הגדלת הטקסט באתר בלי לשנות את העיצוב שלו',
+      'הגדלת הטקסט באתר בארבע רמות',
     );
     expect(s.down.getAttribute('aria-label')).toBe('הקטנה — גודל טקסט');
     expect(s.up.getAttribute('aria-label')).toBe('הגדלה — גודל טקסט');

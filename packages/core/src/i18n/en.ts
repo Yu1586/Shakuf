@@ -36,7 +36,7 @@ export const EN: Strings = {
 
   // ---- Text ------------------------------------------------------------
   textSize: 'Text size',
-  textSizeDesc: "Enlarges the text without changing the site's design",
+  textSizeDesc: "Enlarges the site's text in four steps",
   lineHeight: 'Line spacing',
   letterSpacing: 'Letter spacing',
   wordSpacing: 'Word spacing',
@@ -59,12 +59,12 @@ export const EN: Strings = {
 
   // ---- Motion & focus --------------------------------------------------
   stopMotion: 'Stop animations',
-  stopMotionDesc: 'Stops movement, flashing and autoplay',
+  stopMotionDesc: 'Stops animations and pauses video and audio',
   focusOutline: 'Highlight keyboard focus',
   focusOutlineDesc: 'A prominent outline around the focused element',
   bigCursor: 'Large mouse cursor',
   readingGuide: 'Reading ruler',
-  readingGuideDesc: 'A horizontal bar that follows the pointer to help track the line',
+  readingGuideDesc: 'A horizontal bar that follows the pointer and focus to help track the line',
 
   // ---- Navigation ------------------------------------------------------
   navHeadings: 'Headings list',
@@ -123,7 +123,7 @@ export const EN: Strings = {
   tabInfo: 'Site',
   layer: 'Your layer',
   changes: (n: number) => (n ? (n > 1 ? `${n} changes` : '1 change') : 'No changes'),
-  layerEmpty: 'Each change chosen appears here and can be removed with one press.',
+  layerEmpty: 'Changes you choose appear here, and each one can be removed.',
   remove: (name: string) => `Remove: ${name}`,
   more: (n: number) => `${n} more`,
   fewer: 'Fewer',
