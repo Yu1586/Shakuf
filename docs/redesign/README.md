@@ -13,7 +13,7 @@ Living documents for the full redesign started 2026-12-06. Any session can resum
 | 5. Design system | Approved 2026-12-07: [design-system.md](design-system.md) |
 | 6. Rebuild | Accepted 2026-12-07: widget 0.5 and every site page (simple p1 design) |
 | 7. Copy, SEO, GEO | Accepted |
-| 8. Test | In progress |
+| 8. Test | At gate (final-report.md) |
 
 Branch: `redesign/phase-1`. Nothing is pushed, merged or deployed without Yuval's approval. `main` deploys to the live site.
 
