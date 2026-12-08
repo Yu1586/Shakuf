@@ -21,7 +21,7 @@ One name per thing, in Hebrew and English, for the site, the widget strings, the
 | Thing | Hebrew | English | Notes |
 |---|---|---|---|
 | The button on the page | כפתור הנגישות; after the first mention, "הכפתור" | the accessibility button; "the button" | Retire: הכפתור הצף, כפתור הפתיחה, הכפתור הכחול, launcher (in prose). Never point at it by colour |
-| What opens from it | תפריט הנגישות; after the first mention, "התפריט" | the accessibility menu; "the menu" | The panel's own title. Retire: החלונית, חלונית ההגדרות, the panel (in prose). "Panel" stays in code and in old changelog entries |
+| What opens from it | In running text: תפריט הנגישות; after the first mention, "התפריט". As a title or label (the panel title, the launcher, the site's header button): תפריט נגישות, without the article, as Hebrew titles are written | the accessibility menu; "the menu" | Retire: החלונית, חלונית ההגדרות, the panel (in prose). "Panel" stays in code and in old changelog entries |
 | The site's own navigation toggle (phones) | ניווט | Navigation | Not "תפריט", which is the accessibility menu |
 | One of the 14 things a visitor can turn on | הגדרה (plural הגדרות) | setting | As in "איפוס כל ההגדרות". Retire: התאמה, העדפה, פיצ׳ר, בקר, פקד, feature (in visitor copy), preference (in prose) |
 | A setting that is on, shown in "השכבה שלך" | שינוי | change | The panel's own count: "2 שינויים" |

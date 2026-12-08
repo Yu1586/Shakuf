@@ -59,7 +59,7 @@ Full reports (local, gitignored) are in `after/phase8/`: `widget.md`, `site.md`,
 
 1. **`/law/` wording.** Approve it, and four draft steps get reversed: the "טיוטה" mark, `noindex`, the sitemap entry and IndexNow, and the FAQPage JSON-LD.
 2. ~~The widget's `infoMissing` text.~~ **Decided 2026-12-07:** shortened to "פרטי הצהרת הנגישות ורכז הנגישות לא הוגדרו באתר הזה." / "No accessibility statement or coordinator details are set on this site." (no legal sentence).
-3. ~~Panel labels.~~ **Fixed 2026-12-07:** the em dashes in screen-reader names are gone (stepper buttons "הגדלה, גודל טקסט", links "…, נפתח בכרטיסייה חדשה", landmarks "ניווט: ראשי"). The panel title wording (N3) is still open.
+3. ~~Panel labels.~~ **Fixed 2026-12-07:** the em dashes in screen-reader names are gone (stepper buttons "הגדלה, גודל טקסט", links "…, נפתח בכרטיסייה חדשה", landmarks "ניווט: ראשי"). The panel title (N3) is settled in the glossary: titles and labels say "תפריט נגישות", running text says "תפריט הנגישות"; no code change.
 4. ~~Three behaviour changes made in Phase 8 to keep focus visible.~~ **Approved 2026-12-07:** the hide toast and the phone sheet close when focus moves to the page; below about 550 px of height the sheet keeps at least 300 px.
 5. ~~Inline mode (`data-inline`).~~ **Decided 2026-12-07:** kept as an installer option in 0.5.
 6. **The motion bridge (`html[data-motion]`).** It lets a host page's own pause stop the widget's motion. The site no longer uses it. It is kept, as a Phase 5 feature for host sites.
