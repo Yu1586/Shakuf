@@ -211,7 +211,7 @@ disclaimer and attribution text; printing never shows the widget.
     and others) no longer matches.
 - **Browser floor**: Safari 14.1, Chrome 88, Firefox 85. The panel CSS is built
   for those targets with lightningcss (a new devDependency, build time only).
-- **Size**: `dist/shakuf.js` is 21.15 KB gzip (18.77 KB brotli), measured on
+- **Size**: `dist/shakuf.js` is 21.14 KB gzip (18.77 KB brotli), measured on
   2026-12-07 after the Phase 8 fixes (focus-cover, sheet floor, toast, z-index,
   tab stop, singular counts), which cost 0.51 KB over the Phase 7 build's
   20.75 KB. Inline mode cost 0.52 KB gzip over the rebuild's 20.25 KB. 0.4.2 measured

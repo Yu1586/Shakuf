@@ -60,9 +60,7 @@ const TARGETS = [
   { file: 'site/index.html', url: '/' },
   { file: 'site/setup/index.html', url: '/setup/' },
   { file: 'site/setup/reference/index.html', url: '/setup/reference/' },
-  // draft: kept out of sitemap.xml while /law/ carries the "טיוטה" mark (Phase 8). Remove the flag when
-  // Yuval approves the wording, together with the noindex, FAQPage and IndexNow changes noted in the page.
-  { file: 'site/law/index.html', url: '/law/', draft: true },
+  { file: 'site/law/index.html', url: '/law/' },
   { file: 'site/disclaimer/index.html', url: '/disclaimer/' },
   { file: 'site/terms/index.html', url: '/terms/' },
   { file: 'site/changelog/index.html', url: '/changelog/' },

@@ -12,7 +12,7 @@ Branch `redesign/phase-1`, 49 commits ahead of `main`, 113 files changed (+17.5k
 - The panel stays inside a shadow DOM with an inner wrapper, which fixes the live bug where host CSS leaked into the panel.
 - New options for installers: `data-theme`, `data-inline`, `data-z-index`.
 - Focus is never hidden: when focus is on the page, the panel, the phone sheet and the hide toast get out of the way. The panel stays usable at 400% zoom and on short screens.
-- 21.15 KB gzip in one file (limit 22 KB). 405 tests.
+- 21.14 KB gzip in one file (limit 22 KB). 405 tests.
 - Every user-visible change is listed in [widget-changes.md](widget-changes.md).
 
 **Site** (`site/`)
@@ -67,7 +67,7 @@ Full reports (local, gitignored) are in `after/phase8/`: `widget.md`, `site.md`,
 ## Release order (you run every step)
 
 1. Run the NVDA script (`after/phase8/nvda-script.md`) and record the result (H12). Steps 1, 5 and 11 confirm fixes from this round.
-2. Decision 2 is settled and applied (tests and size re-run: 405 pass, 21.15 KB).
+2. Decision 2 is settled and applied (tests and size re-run: 405 pass, 21.14 KB).
 3. Bump `packages/core/package.json` to 0.5.0. Rebuild with `npm run build:site` and check that the size on the pages still matches.
 4. Merge `redesign/phase-1` into `main`. Then `npm publish` from `packages/core`, and check that `cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0` loads.
 5. Replace `[תאריך השחרור]` in `/changelog/`.

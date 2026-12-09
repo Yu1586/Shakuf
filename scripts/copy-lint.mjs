@@ -337,8 +337,7 @@ function lawFacts(root) {
   if (facts.length !== 3) hit(`expected 3 facts in _partials/law-facts.html, found ${facts.length}`);
   for (const f of facts) {
     if (!paras.includes(`לא. ${f}`)) hit(`visible answer "לא. ${f}" missing or changed`);
-    // No FAQPage while /law/ is a draft (noindex, Phase 8); checked again once it is restored.
-    if (answers.length && !answers.includes(`לא. ${f}`)) hit(`FAQPage answer "לא. ${f}" missing or changed`);
+    if (!answers.includes(`לא. ${f}`)) hit(`FAQPage answer "לא. ${f}" missing or changed`);
   }
   for (const a of answers) if (!visible.includes(a)) hit(`FAQPage answer not on the page word for word: "${a.slice(0, 60)}…"`);
   return out;

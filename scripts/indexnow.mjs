@@ -43,6 +43,7 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 // Source file -> public URL. Keep in step with TARGETS in build-site-partials.mjs.
 const PAGES = {
   'site/index.html': '/',
+  'site/law/index.html': '/law/',
   'site/setup/index.html': '/setup/',
   'site/setup/reference/index.html': '/setup/reference/',
   'site/disclaimer/index.html': '/disclaimer/',
@@ -55,10 +56,9 @@ const PAGES = {
   'site/setup.en.md': '/setup.en.md',
 };
 
-// Pages that exist but must not be sent while they are drafts. /law/ carries the "טיוטה" mark and is
-// noindex until Yuval approves its wording; when he removes the mark, move it back into PAGES (and drop
-// the noindex, restore its FAQPage JSON-LD and its sitemap entry; see the comment in site/law/index.html).
-const DRAFTS = new Set(['/law/']);
+// Pages that exist but must not be sent while they are drafts (noindex, no sitemap entry). Empty since
+// /law/ left draft on 2026-12-09.
+const DRAFTS = new Set([]);
 
 function key() {
   const files = readdirSync(join(ROOT, 'site')).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));

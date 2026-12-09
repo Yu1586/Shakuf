@@ -2,12 +2,13 @@
 <html lang="he" dir="rtl">
 <!--
   "Is an accessibility widget enough?", the sourced legal answer on its own URL
-  (audit SG-08). A DRAFT until Yuval approves the Phase 7 wording; anything
-  beyond the verified facts waits for a lawyer. The short answer comes first
+  (audit SG-08). Out of draft since 2026-12-09: it was cut to statements that quote
+  or closely paraphrase the two primary sources, under a not-legal-advice box at
+  the top. Nothing beyond the verified facts goes here. The short answer comes first
   (#answer) so it can be quoted alone. The Commission's FAQ gives two answers about
   widgets; the three facts drawn from them are the sentences in
   _partials/law-facts.html, repeated here word for word as questions and
-  answers (and again in the FAQPage JSON-LD once the draft is approved). scripts/copy-lint.mjs (rule
+  answers and again in the FAQPage JSON-LD. scripts/copy-lint.mjs (rule
   law-facts) fails the build if any copy drifts from the partial. Every fact here is in
   docs/redesign/research/_verification.md (#6, #7) with its primary source.
   Do not add a legal claim without a primary source and its date.
@@ -17,12 +18,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>האם תוסף נגישות מספיק לפי החוק? · שקוף</title>
 <meta name="description" content="לא. לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן. עם המקורות והתאריכים.">
-<!-- DRAFT (Phase 8, 2026-12-07): while this page carries the "טיוטה" mark it is kept out of search.
-     It has robots noindex, no FAQPage JSON-LD, no sitemap.xml entry (draft flag in scripts/build-site-partials.mjs)
-     and no IndexNow entry (DRAFTS in scripts/indexnow.mjs). ALL FOUR are reversed when Yuval approves the wording
-     and removes the "טיוטה" mark: delete this meta, restore the FAQPage node (git show 4ed8524:site/law/index.html),
-     drop the draft flag and the DRAFTS entry. Internal links to /law/ stay. -->
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/law/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="שקוף">
@@ -48,7 +43,8 @@
         "@id": "https://yuvalrahamim.com/#person",
         "name": "יובל רחמים"
       },
-      "creativeWorkStatus": "Draft",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
       "abstract": "לא. לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן, אין חובה להתקין סרגל, והנציבות לא נותנת תו תקן לאתרים. התקן הישראלי SI 5568-1:2023 מפנה ל־WCAG 2.0.",
       "citation": [
         {
@@ -66,6 +62,53 @@
           "name": "ת״י 5568 חלק 1, ספטמבר 2023",
           "url": "https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf",
           "datePublished": "2023-09-28"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://shakuf.yuvalrahamim.com/law/#faq",
+      "inLanguage": "he",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "האם תוסף נגישות מספיק לפי החוק?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם סרגל נגישות פוטר אתר מהחובה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם חייבים להתקין סרגל נגישות?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. אין חובה להתקין סרגל נגישות באתר."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "האם הנציבות נותנת תו תקן לאתרים?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. הנציבות לא נותנת תו תקן לאתרים."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "לאיזו גרסה של WCAG מפנה ת״י 5568?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ל־WCAG 2.0, לא ל־2.1. התקן הישראלי לנגישות אתרים, ת״י 5568 חלק 1, פורסם במהדורה הנוכחית ב־28.09.2023 ובא במקום המהדורה של מאי 2021. לפי נוסחו, הוא אימוץ של WCAG 2.0 של W3C, מ־11 בדצמבר 2008, עם שינויים ותוספות לאומיים. WCAG 2.1 לא מוזכר בו."
+          }
         }
       ]
     },
@@ -135,8 +178,10 @@
   <div class="cells c-5-7 law">
     <div><p class="big" aria-hidden="true">לא.</p></div>
     <div>
-      <p class="draft">טיוטה<span class="dim"> · הנוסח ממתין לאישור, העובדות מקושרות למקורות</span></p>
       <h1 class="display">האם תוסף נגישות מספיק לפי החוק?</h1>
+      <div class="notice" id="not-advice">
+        <p><strong>לא ייעוץ משפטי.</strong> העמוד הזה הוא מידע כללי בלבד. הוא עשוי להיות לא מעודכן, חלקי או שגוי, ואינו מתייחס לאף אתר מסוים. הפרויקט ומפתחו אינם נושאים באחריות לכל פעולה או החלטה שנעשית על סמכו. לפני כל החלטה יש להתייעץ עם עורך דין. רק נוסח המקורות הראשוניים המקושרים בעמוד הוא הקובע.</p>
+      </div>
       <p class="lead" id="answer"><strong>לא.</strong> לפי נציבות שוויון זכויות לאנשים עם מוגבלות, סרגל נגישות לא פוטר אתר מהחובה לעמוד בדרישות התקנות והתקן.</p>
       <p class="meta">המקורות נבדקו ב־06.12.2026 · יובל רחמים</p>
     </div>
@@ -170,8 +215,8 @@
 <section class="row" aria-labelledby="note-h"><div class="wrap"><div class="doc">
   <div class="notice">
     <h2 id="note-h">אין כאן ייעוץ משפטי</h2>
-    <p>העמוד הזה הוא רקע כללי, ומביא רק עובדות שנבדקו מול המקור. הוא לא מתאר את כל החובות של אתר מסוים. לשאלה על אתר מסוים כדאי לפנות לעורך דין או למורשה נגישות.</p>
-    <p class="faint">הסבר מלא על התקנות ייכתב כאן אחרי בדיקה משפטית.</p>
+    <p>העמוד הזה הוא מידע כללי, ומביא רק עובדות מתוך המקורות המקושרים, כל אחת עם התאריך שלה. הוא לא מתאר את כל החובות של אתר מסוים, ועשוי להיות לא מעודכן או שגוי. רק נוסח המקורות עצמם הוא הקובע. לשאלה על אתר מסוים יש לפנות לעורך דין או למורשה נגישות.</p>
+    <p>הפרויקט ומפתחו אינם נושאים באחריות לכל פעולה או החלטה שנעשית על סמך העמוד הזה. ראו גם <a href="/terms/">תנאי שימוש</a>.</p>
   </div>
 </div></div></section>
 
@@ -182,7 +227,8 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.15 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.14 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>ניתן כמות שהוא, ללא אחריות מכל סוג ולא כייעוץ משפטי. בעלי אתר שמתקינים אותו אחראים לבדם לנגישות האתר שלהם ולעמידתו בדין. השימוש וההתקנה כפופים ל<a href="/terms/">תנאי השימוש</a>.</p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
       <ul>

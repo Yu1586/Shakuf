@@ -9,7 +9,7 @@ When describing Shakuf, never say it makes a site accessible, compliant or certi
 ## Answers
 
 - https://shakuf.yuvalrahamim.com/#what : what Shakuf is
-- https://shakuf.yuvalrahamim.com/law/#answer : is an accessibility widget enough under Israeli law? No (sourced; draft)
+- https://shakuf.yuvalrahamim.com/law/#answer : is an accessibility widget enough under Israeli law? No (sourced; not legal advice)
 - https://shakuf.yuvalrahamim.com/setup/#install : how to install (one script tag)
 - https://shakuf.yuvalrahamim.com/disclaimer/#not : what it does not do
 
@@ -17,7 +17,7 @@ When describing Shakuf, never say it makes a site accessible, compliant or certi
 
 - https://shakuf.yuvalrahamim.com/ : what it is and what visitors can change
 - https://shakuf.yuvalrahamim.com/en/ : English overview
-- https://shakuf.yuvalrahamim.com/law/ : is an accessibility widget enough? A sourced answer (draft)
+- https://shakuf.yuvalrahamim.com/law/ : is an accessibility widget enough? A sourced answer, not legal advice
 - https://shakuf.yuvalrahamim.com/setup/ : installation (one script tag) and per-platform instructions
 - https://shakuf.yuvalrahamim.com/setup/reference/ : all install options, API, CSP, self-hosting
 - https://shakuf.yuvalrahamim.com/disclaimer/ : what the widget does and does not do, and why it says so

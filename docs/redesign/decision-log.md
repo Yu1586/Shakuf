@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, who decided, why, what it affects.
 
+## 2026-12-09 · Release 0.5.0 without the NVDA test; maximum disclaimers; /law/ out of draft
+
+Yuval: "file the NVDA test for later". This overrides H12 (NVDA before a new panel ships) by his decision; the test is filed on the Robells board, with the script in `after/phase8/nvda-script.md`.
+On /law/: "i dont have a lawyer… i rather be safe then sorry… claim no responsibility whatsoever". So: full as-is / no-liability / sole-responsibility / not-legal-advice / indemnity terms on /terms/, short versions on every public surface, and /law/ reduced to statements that quote or closely paraphrase its primary sources under a prominent not-legal-advice box. With that, /law/ leaves draft (the four draft steps reversed). No claim anywhere that these texts protect anyone.
+Then: version 0.5.0, changelog dated 9 בדצמבר 2026, merge to main, Yuval publishes to npm (web 2FA), push main (Cloudflare deploys), IndexNow.
+
 ## 2026-12-07 · Em dashes removed from screen-reader names
 
 Yuval: "fix the em-dash labels too". Stepper buttons now read "הגדלה, גודל טקסט" (comma, visible word first so the name starts with the visible label), links opening a new tab "…, נפתח בכרטיסייה חדשה", landmark list items "ניווט: ראשי". The three copy-lint allowlist entries for them are removed (one entry left: a quoted 0.4.1 announcement in the changelog). Tests updated; 405 pass; size unchanged at 21.15 KB.
