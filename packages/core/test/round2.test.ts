@@ -188,3 +188,52 @@ describe('TextScaler after a width change', () => {
     expect(document.querySelector('h1')!.hasAttribute('style')).toBe(false);
   });
 });
+
+describe('TextScaler puts the host style attribute back as written', () => {
+  let scaler: TextScaler;
+  const el = (): HTMLElement => document.body.firstElementChild as HTMLElement;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    scaler = new TextScaler();
+  });
+
+  afterEach(() => {
+    scaler.reset();
+    vi.useRealTimers();
+  });
+
+  it('restores an inline font-size with its original spelling', () => {
+    document.body.innerHTML = '<h1 style="font-size:70px">כותרת</h1>';
+    scaler.set(2);
+    expect(el().style.fontSize).not.toBe('70px');
+    scaler.reset();
+    expect(el().getAttribute('style')).toBe('font-size:70px');
+  });
+
+  it('restores a style attribute that never had a font-size', () => {
+    document.body.innerHTML = '<p style="color:red;margin:0">טקסט</p>';
+    scaler.set(1);
+    scaler.reset();
+    expect(el().getAttribute('style')).toBe('color:red;margin:0');
+  });
+
+  it('keeps the original spelling across a width change', () => {
+    document.body.innerHTML = '<h1 style="font-size:70px">כותרת</h1>';
+    scaler.set(1);
+    Object.defineProperty(window, 'innerWidth', { value: window.innerWidth + 300, configurable: true });
+    window.dispatchEvent(new Event('resize'));
+    vi.advanceTimersByTime(250);
+    scaler.reset();
+    expect(el().getAttribute('style')).toBe('font-size:70px');
+  });
+
+  it('keeps a change the host made while the text was scaled', () => {
+    document.body.innerHTML = '<p style="color:red">טקסט</p>';
+    scaler.set(1);
+    el().style.color = 'blue';
+    scaler.reset();
+    expect(el().style.color).toBe('blue');
+    expect(el().style.fontSize).toBe('');
+  });
+});
