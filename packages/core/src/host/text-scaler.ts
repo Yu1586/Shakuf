@@ -41,7 +41,12 @@ interface Original {
   priority: string;
   /** Unscaled computed size in px, measured once at first sight. */
   basePx: number;
+  /** The `style` attribute exactly as the host wrote it, or null if absent. */
+  attr: string | null;
 }
+
+/** Parses an original `style` text, to compare it with a live element's. */
+let scratch: HTMLElement | null = null;
 
 export class TextScaler {
   private original = new Map<HTMLElement, Original>();
@@ -71,7 +76,7 @@ export class TextScaler {
     this.resizeTimer = window.setTimeout(() => {
       if (!this.level || window.innerWidth === this.width) return;
       this.width = window.innerWidth;
-      this.undoWrites();
+      this.undoWrites(true);
       this.forgetAll();
       this.apply(this.level);
     }, 200);
@@ -128,7 +133,7 @@ export class TextScaler {
    * Measurement therefore only ever happens with the page in its unscaled state,
    * and each element's base size is cached the first time it is seen.
    */
-  private undoWrites(): void {
+  private undoWrites(exact = false): void {
     for (const [el, o] of this.original) {
       if (o.inline === null) el.style.removeProperty('font-size');
       // Restore the priority too. Reading `style.fontSize` drops it, so an
@@ -139,6 +144,17 @@ export class TextScaler {
       // Drop the attribute entirely if we left it empty, so we don't litter
       // the host's DOM with `style=""`.
       if (el.getAttribute('style') === '') el.removeAttribute('style');
+      // Writing through `el.style` makes the browser re-serialise the whole
+      // attribute, so `font-size:70px` came back as `font-size: 70px;`: the
+      // same declarations, but not the host's markup. When the originals are
+      // about to be forgotten, put the host's own text back. Only if the
+      // declarations still match it, though: a site script may have changed
+      // the element's style since, and that change is the host's to keep.
+      else if (exact && o.attr !== null && el.getAttribute('style') !== o.attr) {
+        scratch ??= document.createElement('i');
+        scratch.setAttribute('style', o.attr);
+        if (scratch.style.cssText === el.style.cssText) el.setAttribute('style', o.attr);
+      }
       // Forget nodes the host has removed. The map holds strong references, so
       // on an SPA or infinite scroll every element ever resized stayed in memory.
       if (!el.isConnected) this.original.delete(el);
@@ -155,6 +171,7 @@ export class TextScaler {
         inline: inline === '' ? null : inline,
         priority: el.style.getPropertyPriority('font-size'),
         basePx: Number.isFinite(px) ? px : 0,
+        attr: el.getAttribute('style'),
       });
     }
   }
@@ -235,7 +252,7 @@ export class TextScaler {
   reset(): void {
     this.level = 0;
     this.stopObserving();
-    this.undoWrites();
+    this.undoWrites(true);
     this.forgetAll();
   }
 }
