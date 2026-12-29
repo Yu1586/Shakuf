@@ -11,14 +11,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>יומן הגרסאות של שקוף</title>
-<meta name="description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.0. שינויים שוברים מסומנים.">
+<meta name="description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.1. שינויים שוברים מסומנים.">
 <link rel="canonical" href="https://shakuf.yuvalrahamim.com/changelog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="שקוף">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://shakuf.yuvalrahamim.com/changelog/">
 <meta property="og:title" content="יומן הגרסאות של שקוף">
-<meta property="og:description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.0. שינויים שוברים מסומנים.">
+<meta property="og:description" content="כל גרסה של שקוף ומה השתנה בה, מ־0.1.0 ועד 0.5.1. שינויים שוברים מסומנים.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,10 +103,34 @@
     </div>
     <div>
       <p class="faint">מתפרסם ב־npm בשם <a href="https://www.npmjs.com/package/@shakuf-widget/widget"><span class="ltr">@shakuf-widget/widget</span><span class="sr-only"> (קישור חיצוני)</span><svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>. התקנה עם מספר גרסה מפורש נועצת אותה; בלי מספר מקבלים את האחרונה.</p>
-      <nav class="toc" aria-label="גרסאות"><ul><li><a href="#v-0-5-0"><span class="ltr">0.5.0</span></a></li><li><a href="#v-0-4-2"><span class="ltr">0.4.2</span></a></li><li><a href="#v-0-4-1"><span class="ltr">0.4.1</span></a></li><li><a href="#v-0-4-0"><span class="ltr">0.4.0</span></a></li><li><a href="#v-0-3-1"><span class="ltr">0.3.1</span></a></li><li><a href="#v-0-3-0"><span class="ltr">0.3.0</span></a></li><li><a href="#v-0-2-1"><span class="ltr">0.2.1</span></a></li><li><a href="#v-0-2-0"><span class="ltr">0.2.0</span></a></li><li><a href="#v-0-1-1"><span class="ltr">0.1.1</span></a></li><li><a href="#v-0-1-0"><span class="ltr">0.1.0</span></a></li></ul></nav>
+      <nav class="toc" aria-label="גרסאות"><ul><li><a href="#v-0-5-1"><span class="ltr">0.5.1</span></a></li><li><a href="#v-0-5-0"><span class="ltr">0.5.0</span></a></li><li><a href="#v-0-4-2"><span class="ltr">0.4.2</span></a></li><li><a href="#v-0-4-1"><span class="ltr">0.4.1</span></a></li><li><a href="#v-0-4-0"><span class="ltr">0.4.0</span></a></li><li><a href="#v-0-3-1"><span class="ltr">0.3.1</span></a></li><li><a href="#v-0-3-0"><span class="ltr">0.3.0</span></a></li><li><a href="#v-0-2-1"><span class="ltr">0.2.1</span></a></li><li><a href="#v-0-2-0"><span class="ltr">0.2.0</span></a></li><li><a href="#v-0-1-1"><span class="ltr">0.1.1</span></a></li><li><a href="#v-0-1-0"><span class="ltr">0.1.0</span></a></li></ul></nav>
     </div>
   </div>
 </div></div>
+
+<section class="row" aria-labelledby="v-0-5-1"><div class="wrap"><div class="doc">
+      <h2 id="v-0-5-1"><span class="ltr">0.5.1</span></h2>
+      <p class="faint">29 בדצמבר 2026</p>
+      <p>
+        תיקון אחד, מהבדיקה הראשונה של התוסף על אתר צד שלישי, עמוד וורדפרס
+        אמיתי. אין שינוי בהתקנה ובהעדפות שנשמרו.
+      </p>
+
+      <h3>תוקן</h3>
+      <ul>
+        <li>
+          <strong>אחרי איפוס, מאפיין ה־<code>style</code> של רכיבי העמוד חוזר
+          בדיוק כפי שהאתר כתב אותו.</strong> הגדלת הטקסט כותבת גודל גופן על
+          כל רכיב ומסירה אותו באיפוס, אבל הדפדפן כותב מחדש את המאפיין כולו
+          בדרך: <code>style="font-size:70px"</code> חזר
+          כ־<code>style="font-size: 70px;"</code>. אותן הצהרות, ולכן שום דבר לא
+          נראה אחרת, אבל ה־HTML של האתר לא היה זהה למה שהיה לפני ההגדלה, ואתר
+          שמשווה את הטקסט הזה היה רואה שינוי. עכשיו התוסף שומר את הטקסט המקורי
+          ומחזיר אותו. אם סקריפט של האתר שינה את הסגנון של אותו רכיב בזמן
+          שההגדלה פעילה, השינוי של האתר נשמר ולא נדרס.
+        </li>
+      </ul>
+</div></div></section>
 
 <section class="row" aria-labelledby="v-0-5-0"><div class="wrap"><div class="doc">
       <h2 id="v-0-5-0"><span class="ltr">0.5.0</span></h2>
@@ -823,7 +847,7 @@
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.14 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.22 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
       <p>ניתן כמות שהוא, ללא אחריות מכל סוג ולא כייעוץ משפטי. בעלי אתר שמתקינים אותו אחראים לבדם לנגישות האתר שלהם ולעמידתו בדין. השימוש וההתקנה כפופים ל<a href="/terms/">תנאי השימוש</a>.</p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
