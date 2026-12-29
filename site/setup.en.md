@@ -83,4 +83,4 @@ To fill these: `data-statement-url="<the site's accessibility statement URL>"`, 
 
 ## Self-hosting and pinning
 
-The pinned file for 0.5.0, served as published and not re-minified by the CDN, is `https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.0/dist/shakuf.js`. Download it to self-host, or use it with `integrity` and `crossorigin="anonymous"` for Subresource Integrity. A pinned site must update itself, including accessibility fixes; see https://shakuf.yuvalrahamim.com/changelog/
+The pinned file for 0.5.1, served as published and not re-minified by the CDN, is `https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.1/dist/shakuf.js`. Download it to self-host, or use it with `integrity` and `crossorigin="anonymous"` for Subresource Integrity. A pinned site must update itself, including accessibility fixes; see https://shakuf.yuvalrahamim.com/changelog/
