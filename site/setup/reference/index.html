@@ -357,7 +357,7 @@ img-src 'self' data:;</code></pre>
       <p><strong>נעיצת גרסה</strong> מתאימה כשצריך שליטה בשינויים: סביבות מבוקרות, בדיקות רגרסיה, או מדיניות אבטחה שדורשת <code>integrity</code>, שאפשרי רק על כתובת של גרסה מדויקת. המחיר: <strong>העדכונים באחריות האתר</strong>, כולל תיקוני נגישות. <a href="/changelog/">יומן הגרסאות</a> מפרט כל שינוי.</p>
       <div class="code" data-copy="נעיצת גרסה">
         <div class="code-bar"><span lang="en">html</span> · נעיצת גרסה</div>
-        <pre tabindex="0" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.1/dist/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
+        <pre tabindex="0" aria-label="נעיצת גרסה"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.2/dist/shakuf.js" defer&gt;&lt;/script&gt;</code></pre>
       </div>
       <p>אפשר גם לנעוץ טווח: <code>@0.5</code> מקבל עדכונים בתוך 0.5 ולא עובר לגרסה 0.6. זו פשרה בין השניים.</p>
     </div>
@@ -370,7 +370,7 @@ img-src 'self' data:;</code></pre>
       <div class="code" data-copy="הורדת הקובץ">
         <div class="code-bar"><span lang="en">shell</span></div>
         <pre tabindex="0" aria-label="הורדת הקובץ לאירוח עצמי"><code>curl -o assets/shakuf.js \
-  https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.1/dist/shakuf.js</code></pre>
+  https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.2/dist/shakuf.js</code></pre>
       </div>
       <div class="code" data-copy="תג לאירוח עצמי">
         <div class="code-bar"><span lang="en">html</span> · אירוח עצמי</div>
@@ -380,7 +380,7 @@ img-src 'self' data:;</code></pre>
       <p id="sri">באתר שנשאר על ה־CDN וצריך <code>integrity</code>, מחשבים את ה־hash מהקובץ הנעוץ:</p>
       <div class="code" data-copy="חישוב hash ל־SRI">
         <div class="code-bar"><span lang="en">shell</span></div>
-        <pre tabindex="0" aria-label="חישוב hash עבור Subresource Integrity"><code>curl -sL https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.1/dist/shakuf.js \
+        <pre tabindex="0" aria-label="חישוב hash עבור Subresource Integrity"><code>curl -sL https://cdn.jsdelivr.net/npm/@shakuf-widget/widget@0.5.2/dist/shakuf.js \
   | openssl dgst -sha384 -binary | openssl base64 -A</code></pre>
       </div>
       <p>ומוסיפים לתג הנעוץ את <code>integrity</code> עם הקידומת <code>sha384-</code> ואחריה התוצאה, יחד עם <code>crossorigin="anonymous"</code>. בכל עדכון גרסה מחשבים מחדש, אחרת הדפדפן לא יטען את הקובץ והתוסף לא יופיע.</p>
@@ -400,7 +400,7 @@ img-src 'self' data:;</code></pre>
   <div class="wrap foot-in">
     <div class="foot-a">
       <a class="brand" href="/"><svg aria-hidden="true" width="58" height="26" viewBox="0 0 358 162" fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M269 11V61A28 28 0 0 0 297 89H319A28 28 0 0 0 347 61V11"/><path d="M308 89V32"/><path d="M167 11H197A28 28 0 0 1 225 39V89"/><path d="M113 11H125V89"/><path d="M11 11H41A28 28 0 0 1 69 39V150"/><path d="M11 11V42H30"/></g><path class="leg" d="M172 50V150"/></svg><span class="sr-only">שקוף, לעמוד הבית</span></a>
-      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.22 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
+      <p>משנה תצוגה בלבד, לא מבטיח עמידה בתקן · קוד פתוח, <span class="ltr">Apache 2.0</span> · קובץ אחד, <span class="ltr">21.51 KB</span> · בלי שרת, בלי מעקב · נבנה על ידי <a href="https://yuvalrahamim.com/">יובל רחמים</a></p>
       <p>ניתן כמות שהוא, ללא אחריות מכל סוג ולא כייעוץ משפטי. בעלי אתר שמתקינים אותו אחראים לבדם לנגישות האתר שלהם ולעמידתו בדין. השימוש וההתקנה כפופים ל<a href="/terms/">תנאי השימוש</a>.</p>
     </div>
     <nav class="foot-nav" aria-label="כל העמודים">
