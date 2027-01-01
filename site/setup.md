@@ -49,7 +49,7 @@
 
 ## לפי פלטפורמה
 
-**WordPress:** לוח הבקרה, עיצוב, עורך קובצי ערכת עיצוב. בוחרים `footer.php`, מדביקים את התג לפני `</body>` ושומרים. עדיף ערכת בת (child theme), כי עדכון של התבנית מוחק את השינוי. דרך בלי עריכת קוד: תוסף WordPress מהסוג Insert Headers and Footers.
+**WordPress:** מתקינים ומפעילים תוסף WordPress בשם Insert Headers and Footers (מופיע בשם WPCode). ב־Code Snippets ואז Header & Footer מדביקים את התג בשדה Footer, ואז Save Changes. בלי תוסף WordPress, בתבנית קלאסית בלבד: לוח הבקרה, עיצוב, עורך קובצי ערכת עיצוב. בוחרים `footer.php`, מדביקים את התג לפני `</body>` ושומרים. עדיף ערכת בת (child theme), כי עדכון של התבנית מוחק את השינוי. בתבנית בלוקים, כמו תבניות ברירת המחדל של WordPress, אין `footer.php` עם `</body>`.
 
 **Wix:** בלוח הבקרה, Settings ואז Custom Code. ב־Add Custom Code מדביקים את התג, בוחרים All pages ובמיקום Body - end. אחר כך Apply ו־Publish. הקוד רץ באתר המפורסם בלבד, לא בעורך.
 

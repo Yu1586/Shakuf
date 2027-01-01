@@ -58,7 +58,7 @@ To fill these: `data-statement-url="<the site's accessibility statement URL>"`, 
 
 ## By platform
 
-**WordPress:** Appearance, Theme File Editor, `footer.php`; paste the tag before `</body>` and save. Prefer a child theme, since a theme update overwrites the file. Without editing code: a plugin of the Insert Headers and Footers kind.
+**WordPress:** Install and activate the Insert Headers and Footers plugin (listed as WPCode). Under Code Snippets, Header & Footer, paste the tag in the Footer field and choose Save Changes. Without a plugin, classic themes only: Appearance, Theme File Editor, `footer.php`; paste the tag before `</body>` and save. Prefer a child theme, since a theme update overwrites the file. Block themes, including the WordPress default themes, have no `footer.php` with a `</body>`.
 
 **Wix:** Settings, Custom Code, Add Custom Code. Paste the tag, choose All pages and Body - end, then Apply and Publish. Custom code runs on the published site only, not in the editor.
 
