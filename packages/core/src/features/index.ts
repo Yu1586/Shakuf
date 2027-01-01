@@ -29,14 +29,80 @@ const spacingLabel = (level: number): string => {
  */
 const autoplayCleared = new WeakSet<HTMLMediaElement>();
 
+/**
+ * Keeps media paused while "stop animations" is on.
+ *
+ * Pausing once is not enough: sites start video again from a scroll observer,
+ * a slider, or a `pause` handler, and add new autoplay video later. Each of
+ * those fires `play`, so that is what we listen for. Media events do not
+ * bubble, but they do reach a capture listener on `window`.
+ *
+ * Playback the visitor asks for is left alone: a `play` within a second of a
+ * real click, tap or key press on the page exempts that element until the
+ * setting goes off. `navigator.userActivation` would not do, because it also
+ * counts the click on our own toggle and lasts for several seconds.
+ *
+ * Out of reach: media inside iframes or a site's shadow roots, and `new Audio()`
+ * that is never added to the page. Their events do not get here.
+ */
+const GESTURE_MS = 1000;
+const MEDIA_EVENTS = ['play', 'pause', 'pointerup', 'click', 'keydown'] as const;
+let holding = false;
+let gestureAt = -Infinity;
+let visitorStarted = new WeakSet<EventTarget>();
+let restarts = new WeakMap<EventTarget, { n: number; at: number }>();
+
+function onMediaEvent(e: Event): void {
+  const el = e.target;
+  const now = performance.now();
+
+  if (e.type !== 'play' && e.type !== 'pause') {
+    // Space and Enter count only on a focused control: on the body, Space scrolls.
+    const asks =
+      e.type !== 'keydown' || (el !== document.body && /^( |Enter)$/.test((e as KeyboardEvent).key));
+    if (e.isTrusted && asks && (el as Element).id !== 'shakuf-root') gestureAt = now;
+    return;
+  }
+
+  if (!(el instanceof HTMLMediaElement) || visitorStarted.has(el)) return;
+  const last = restarts.get(el);
+
+  if (e.type === 'pause') {
+    // A site that answers every `pause` with `play()` would loop with us for
+    // ever. From the third restart in a row it is not told about our pause.
+    if (last && last.n > 2) e.stopImmediatePropagation();
+    return;
+  }
+
+  if (now - gestureAt < GESTURE_MS) {
+    visitorStarted.add(el);
+    return;
+  }
+  restarts.set(el, { n: last && now - last.at < GESTURE_MS ? last.n + 1 : 1, at: now });
+  el.pause();
+}
+
+function holdMedia(on: boolean): void {
+  if (on === holding) return;
+  holding = on;
+  gestureAt = -Infinity;
+  visitorStarted = new WeakSet();
+  restarts = new WeakMap();
+  for (const type of MEDIA_EVENTS) {
+    if (on) window.addEventListener(type, onMediaEvent, true);
+    else window.removeEventListener(type, onMediaEvent, true);
+  }
+}
+
 /** Pauses playing media. Autoplay cannot be stopped with CSS alone. */
 function pauseMedia(paused: boolean): void {
+  holdMedia(paused);
   const media = document.querySelectorAll<HTMLMediaElement>('video, audio');
   for (const el of media) {
     if (el.closest('#shakuf-root')) continue;
     try {
       if (paused) {
-        if (!el.paused) el.pause();
+        if (!el.paused && !visitorStarted.has(el)) el.pause();
         // Stop it starting again on its own. We deliberately do not resume
         // playback when the toggle goes off — restarting a video the visitor
         // did not ask for would be worse than leaving it paused. Restoring the
