@@ -161,7 +161,8 @@ describe('toggles, clicked', () => {
     expect(video.hasAttribute('autoplay')).toBe(false);
     expect(pause).toHaveBeenCalledTimes(1);
 
-    // Media added after the click is not touched (W-011).
+    // The markup of media added later is not touched (W-011); its playback is
+    // held, see hold-media.test.ts.
     const late = document.createElement('video');
     late.autoplay = true;
     document.body.appendChild(late);
