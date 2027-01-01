@@ -1,6 +1,6 @@
 {
   "name": "@shakuf-widget/widget",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "כלי עזר נגישות לאתרים ישראליים, תוסף צד-לקוח, ללא שרת וללא איסוף מידע. אינו מבטיח עמידה בת״י 5568 ואינו תחליף להנגשת האתר.",
   "keywords": [
     "accessibility",
@@ -46,8 +46,8 @@
     "./dist/shakuf.js"
   ],
   "scripts": {
-    "//prepack": "npm requires these beside package.json to include them in the tarball, and the npm page shows the README only if it is there. Copied at pack time rather than committed, so the published copies can never drift from the originals at the repo root.",
-    "prepack": "node -e \"['LICENSE','NOTICE','DISCLAIMER.md','README.md'].forEach(f=>require('fs').copyFileSync('../../'+f,f))\"",
+    "//prepack": "npm requires these beside package.json to include them in the tarball, and the npm page shows the README only if it is there. Copied at pack time rather than committed, so the published copies can never drift from the originals at the repo root. It first refuses to pack without dist/, which is gitignored: a fresh clone would otherwise publish a package with no widget in it.",
+    "prepack": "node -e \"['shakuf.js','index.js','index.d.ts'].forEach(f=>{if(!require('fs').existsSync('dist/'+f))throw new Error('dist/'+f+' is missing: run npm test from the repo root first')});['LICENSE','NOTICE','DISCLAIMER.md','README.md'].forEach(f=>require('fs').copyFileSync('../../'+f,f))\"",
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
