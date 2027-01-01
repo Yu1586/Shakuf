@@ -276,10 +276,15 @@ the site describes the version that is about to exist. Then:
 > genuinely is that version, only the publish is missing.
 
 ```bash
-npm publish --dry-run --workspace @shakuf-widget/widget
+npm test && npm publish --dry-run --workspace @shakuf-widget/widget
 ```
 
-Confirm the payload before the real publish — expect **10 files, ~172 kB** (0.4.2 measured 172.4 kB; 0.4.1 was 167.9 kB, the maps grow with the source): the
+`npm test` builds first, and the build is not optional: `dist/` is gitignored, so
+a fresh clone has none. On 2027-01-01 a publish command without it packed 5 files
+and no widget, and only a missing npm login stopped it. `prepack` now refuses to
+pack when `dist/` is missing, but it cannot tell a stale `dist/` from a new one.
+
+Confirm the payload before the real publish — expect **10 files, ~217 kB** (0.5.2 measured 217.5 kB; 0.4.2 was 172.4 kB, the maps grow with the source): the
 two bundles **and their two `.map` files**, `dist/index.d.ts`, `package.json`,
 and `LICENSE` / `NOTICE` / `DISCLAIMER.md` / `README.md` copied in by
 `prepack`. The README joined on 2026-10-10 so the npm page shows it; notes
@@ -324,9 +329,18 @@ command.** Do not keep retrying; the failure is structural, not transient.
 > install trusts. If you hit it, do not treat the release as minutes away: ship
 > the holding commit from 5.3 and record the block in the handoff.
 
-```bash
-npm publish --workspace @shakuf-widget/widget
+Hand over every command for the user's computer as **one line** that starts with
+the `cd` to their clone, and say whether it needs an admin terminal (publishing
+does not). Ask for the folder if you do not know it, and never write their path
+in this file. Their shell is Windows PowerShell 5.1, which has no `&&`, so nest
+`if ($?)` to stop at the first failure, and quote package names with a version:
+
+```powershell
+cd "<their clone>"; if ($?) { git checkout main; if ($?) { git pull --ff-only; if ($?) { npm ci; if ($?) { npm test; if ($?) { npm publish --workspace @shakuf-widget/widget } } } } }
 ```
+
+Success ends with `+ @shakuf-widget/widget@<version>`. If the registry does not
+show the version yet, wait and check again before asking for a second run.
 
 ### 5.4 — Verify it actually propagated
 
@@ -339,6 +353,23 @@ Publishing is not shipping. Check, and report the results:
   string unique to this release. **Never settle for a 200**: the CDN serves the
   previous build with a perfectly healthy 200, and the byte count barely moves.
   Pick a discriminator that only exists in the new code and grep the response.
+- **Before any purge, confirm npm serves the package file itself**, not only the
+  version listing. It must be 200, and its SHA-1 must match the `shasum` from the
+  publish output:
+
+  ```bash
+  curl -sf https://registry.npmjs.org/@shakuf-widget/widget/-/widget-<version>.tgz | sha1sum
+  ```
+
+  On 2027-01-01 npm listed 0.5.2 as `latest` while this file returned 404 for
+  several minutes. The purge dropped jsDelivr's good copy of 0.5.1, it could not
+  fetch 0.5.2, and the install URL returned 502 for every site without a pinned
+  version. Left alone, it would have kept serving 0.5.1.
+
+  If that happens anyway, the user points `latest` back with
+  `npm dist-tag add "@shakuf-widget/widget@<previous>" latest`; then purge, and
+  confirm the install URL is 200. Move `latest` forward again once the file
+  checks out. Never unpublish: npm does not allow a version number to be reused.
 - **Then purge, because it will be stale.** Measured on the 0.3.1 release:
   `latest` was already 0.3.1 on npm while the unversioned URL kept serving
   0.3.0 with `age: 1843`, `s-maxage=43200` (12h at the edge) and
